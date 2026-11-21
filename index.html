@@ -1,5 +1,3 @@
-Index
-
 
 <!DOCTYPE html>
 <html lang="en">
@@ -128,19 +126,103 @@ function imageUrlForProduct(p){const raw=p.image_url||p.image_path||p.image||"";
 function safeFileExt(file){const ext=(file.name.split(".").pop()||"").toLowerCase();return ["jpg","jpeg","png","webp"].includes(ext)?ext:"jpg";}
 
 function imageUrl(v){if(!v)return "";if(/^https?:\/\//i.test(v))return v;return db.storage.from(STORAGE_BUCKET).getPublicUrl(v).data.publicUrl;}
-async function loadProducts(){
-  const root=$("productList");root.textContent="Loading collection...";
-  let result=await db.from(PRODUCT_TABLE).select("*").eq("is_active",true).order("created_at",{ascending:false});
-  if(result.error){
-    console.error("Product query with sorting failed:",result.error);
-    result=await db.from(PRODUCT_TABLE).select("*").eq("is_active",true);
-  }
-  if(result.error){
-    console.error("Product loading failed:",result.error);
-    root.textContent="Unable to load products: "+result.error.message+" ("+(result.error.code||"no code")+"). Check the store_products SELECT permission and column/table names.";
+
+
+async function loadProducts() {
+  const root = $("productList");
+
+  if (!root) {
+    alert("Product list section was not found.");
     return;
   }
-  products=result.data||[];const cat=$("categoryFilter"),old=cat.value;cat.innerHTML='<option value="">All Collections</option>';[...new Set(products.map(p=>p.category).filter(Boolean))].sort().forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;cat.append(o);});cat.value=old;renderProducts(products);}
+
+  root.textContent = "Connecting to the collection...";
+
+  try {
+    if (!window.supabase || !db) {
+      throw new Error("Supabase connection is not available. Please check the Supabase setup.");
+    }
+
+    let result = await db
+      .from(PRODUCT_TABLE)
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    // Retry without sorting if created_at is unavailable.
+    if (result.error) {
+      result = await db
+        .from(PRODUCT_TABLE)
+        .select("*");
+    }
+
+    if (result.error) {
+      throw new Error(
+        "Database error: " + result.error.message +
+        (result.error.code ? " (Code: " + result.error.code + ")" : "")
+      );
+    }
+
+    let loadedProducts = result.data || [];
+
+    // Show active products when the table has an is_active column.
+    if (
+      loadedProducts.length > 0 &&
+      Object.prototype.hasOwnProperty.call(loadedProducts[0], "is_active")
+    ) {
+      loadedProducts = loadedProducts.filter(
+        p => p.is_active === true ||
+             p.is_active === "true" ||
+             p.is_active === 1
+      );
+    }
+
+    products = loadedProducts;
+
+    const cat = $("categoryFilter");
+
+    if (cat) {
+      const old = cat.value;
+
+      cat.innerHTML = '<option value="">All Collections</option>';
+
+      [...new Set(
+        products.map(p => p.category).filter(Boolean)
+      )].sort().forEach(category => {
+        const option = document.createElement("option");
+        option.value = category;
+        option.textContent = category;
+        cat.appendChild(option);
+      });
+
+      cat.value = old;
+    }
+
+    renderProducts(products);
+
+    if (!products.length) {
+      root.textContent =
+        "No active products found. Please check your product records.";
+    }
+
+  } catch (error) {
+    console.error("Zyra product loading error:", error);
+
+    root.innerHTML = "";
+
+    const message = document.createElement("div");
+    message.className = "empty";
+    message.style.cssText =
+      "padding:25px;text-align:center;color:#842d40;line-height:1.8;";
+
+    message.textContent =
+      "Unable to load the collection. " +
+      (error.message || String(error)) +
+      " Please contact Zyra support.";
+
+    root.appendChild(message);
+  }
+}
+
 function renderProducts(items){const root=$("productList");root.replaceChildren();if(!items.length){root.innerHTML='<div class="empty">No products found.</div>';return;}items.forEach(p=>{const card=document.createElement("article");card.className="product-card";const src=imageUrlForProduct(p);if(src){const img=document.createElement("img");img.className="product-image";img.alt=p.name||"Zyra product";img.loading="lazy";img.src=src;img.onerror=()=>{const ph=document.createElement("div");ph.className="image-placeholder";ph.textContent="IMAGE UNAVAILABLE";img.replaceWith(ph);};card.append(img);}else{const ph=document.createElement("div");ph.className="image-placeholder";ph.textContent="IMAGE COMING SOON";card.append(ph);}const info=document.createElement("div");info.className="product-info";const h=document.createElement("h3");h.textContent=p.name||"Product";const d=document.createElement("p");d.textContent=p.description||"";const price=document.createElement("div");price.className="price";price.textContent="LKR "+money(p.price);const b=document.createElement("button");b.className="add-button";b.textContent="ADD TO BAG";b.onclick=()=>addToCart(p.id);info.append(h,d,price);if(isCustomisableProduct(p)){const c=document.createElement("p");c.textContent=productPhotoCount(p)>0?(p.customization_photo_required===false?"Photo upload optional":"Photo upload required"):"Customisable";c.style.color="var(--wine)";info.append(c);}info.append(b);card.append(info);root.append(card);});}
 function filterProducts(){const q=$("searchInput").value.toLowerCase(),c=$("categoryFilter").value;renderProducts(products.filter(p=>(p.name||"").toLowerCase().includes(q)&&(!c||p.category===c)));}
 function createCustomisationUnit(){return {details:{},photoFiles:[]};}
