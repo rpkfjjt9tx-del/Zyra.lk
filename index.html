@@ -49,8 +49,6 @@ header{padding:15px 6%;box-shadow:0 4px 18px #2a171008}
 .benefits h3{font:22px Georgia,serif;color:#fff}
 .benefits p{color:#d9cbc3;line-height:1.7}
 footer{background:#211b19;padding:42px 7%}
-
-footer{background:#211b19;padding:42px 7%}
 .care-content{box-shadow:0 10px 30px #2a171008}
 .modal-content{box-shadow:0 20px 70px #0002}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding:55px 6%;gap:28px;min-height:auto}.hero-art{min-height:245px}.hero h1{font-size:48px}.custom-intro{grid-template-columns:1fr;padding:38px 6%}.section{padding:52px 5%}.products{gap:12px}.product-image,.image-placeholder{height:190px}.nav{gap:10px}.nav a{display:none}}
@@ -59,6 +57,7 @@ footer{background:#211b19;padding:42px 7%}
 :root{--radius-card:22px;--radius-pill:999px}
 button,.btn,.checkout-button,.add-button,.cart-button,.invoice-button,.copy-account{border-radius:var(--radius-pill)!important}
 .toolbar input,.toolbar select,.form-group input,.form-group textarea,.form-group select,.tracking input,.custom-fields input,.custom-fields textarea,.custom-fields select{border-radius:14px!important}
+
 .product-card{border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 8px 24px #3b21100a}
 .product-image,.image-placeholder{border-radius:0;overflow:hidden}
 .product-info{padding:19px}
@@ -96,19 +95,19 @@ button,.btn,.checkout-button,.add-button,.cart-button,.invoice-button,.copy-acco
 <div class="form-group"><label>Email Address</label><input name="email" type="email" maxlength="254" autocomplete="email"></div>
 <div class="form-group full"><label>Mobile Number *</label><input name="phone" type="tel" required maxlength="10" minlength="10" pattern="07[0-9]{8}" inputmode="numeric" autocomplete="tel-national" placeholder="0771234567"><small class="fine">Enter exactly 10 digits, including the first 0. Example: 0771234567</small></div>
 <div class="form-group full"><label>Delivery Address *</label><textarea name="delivery_address" required maxlength="1000" autocomplete="street-address"></textarea></div>
-<div class="form-group"><label>District *</label><select name="district" id="districtInput" required><option value="">Select district</option><option>Colombo</option><option>Gampaha</option><option>Kalutara</option><option>Kandy</option><option>Matale</option><option>Nuwara Eliya</option><option>Galle</option><option>Matara</option><option>Hambantota</option><option>Jaffna</option><option>Kilinochchi</option><option>Mannar</option><option>Vavuniya</option><option>Mullaitivu</option><option>Batticaloa</option><option>Ampara</option><option>Trincomalee</option><option>Kurunegala</option><option>Puttalam</option><option>Anuradhapura</option><option>Polonnaruwa</option><option>Badulla</option><option>Monaragala</option><option>Ratnapura</option><option>Kegalle</option></select></div>
-<div class="form-group"><label>City / Town *</label><input name="city" id="cityInput" required maxlength="100" autocomplete="address-level2" oninput="applyTownAutofill()"></div>
-<div class="form-group"><label>Postal Code *</label><input name="postal_code" id="postalCodeInput" required maxlength="10" pattern="[0-9]{5}" inputmode="numeric" placeholder="e.g. 60000"><small class="fine" id="postalHint">Enter your 5-digit postal code.</small></div>
-<div class="form-group full"><label>Payment Method *</label><select name="payment_method" id="paymentMethod" required onchange="syncPaymentFields()"><option value="">Select payment method</option><option value="Cash on Delivery">Cash on Delivery</option><option value="Bank Transfer">Bank Transfer</option></select><div class="payment-note" id="paymentRestrictionNote">Customised orders require bank transfer for the entire order.</div></div>
-<div class="form-group full" id="bankGroup" style="display:none"><label>Select Bank *</label><select id="selectedBank" name="selected_bank"><option value="">Choose your bank</option><option>Commercial Bank</option><option>Nations Trust Bank</option><option>Amana Bank PLC</option><option>HNB</option></select><div class="bank-box" id="bankDetails"></div></div>
-<div class="form-group full" id="referenceGroup" style="display:none"><label>Bank Transaction Reference *</label><input name="bank_transaction_reference" id="bankReference" maxlength="120"></div>
-<div class="form-group full" id="slipGroup" style="display:none"><label>Payment Slip *</label><input type="file" id="paymentSlip" accept="image/jpeg,image/png,image/webp,application/pdf"><small class="fine">JPG, PNG, WEBP or PDF. Maximum 5MB.</small></div>
-<div class="form-group full"><label><input type="checkbox" id="giftOrder"> This is a gift order</label></div>
-<div class="form-group full" id="giftMessageGroup" style="display:none"><label>Gift Message *</label><textarea id="giftMessage" maxlength="500" placeholder="Write your gift message"></textarea></div>
-<div class="form-group full"><label>Order Notes (Optional)</label><textarea name="customer_notes" maxlength="1000" placeholder="Any special instructions for your order?"></textarea></div>
-</div><div class="delivery-summary" id="checkoutDeliverySummary"></div><div class="cart-total" id="checkoutTotal"></div><button class="checkout-button" id="placeOrderButton" type="submit">PLACE ORDER</button><div class="message" id="checkoutMessage" role="status"></div></form></div></div>
-<div class="modal" id="successModal"><div class="modal-content" style="text-align:center"><h2>Thank You!</h2><p style="margin:20px 0">Your order has been submitted successfully.</p><p id="trackingNumber" style="font-weight:bold;color:#842d40"></p><p class="muted" style="margin:12px 0">Please keep your order number for reference.</p><button class="invoice-button" onclick="downloadInvoice()">DOWNLOAD / PRINT INVOICE</button><br><button class="btn" onclick="finishOrder()">CONTINUE SHOPPING</button></div></div>
+<div class="form-group"><label>District *</label><select name="district" id="districtInput" required><option value="">Select district</option><option>Ampara</option><option>Anuradhapura</option><option>Badulla</option><option>Batticaloa</option><option>Colombo</option><option>Galle</option><option>Gampaha</option><option>Hambantota</option><option>Jaffna</option><option>Kalutara</option><option>Kandy</option><option>Kegalle</option><option>Kilinochchi</option><option>Kurunegala</option><option>Mannar</option><option>Matale</option><option>Matara</option><option>Monaragala</option><option>Mullaitivu</option><option>Nuwara Eliya</option><option>Polonnaruwa</option><option>Puttalam</option><option>Ratnapura</option><option>Trincomalee</option><option>Vavuniya</option></select></div>
 
+<div class="form-group"><label>City / Town *</label><input name="city" id="cityInput" list="sriLankaTownOptions" required maxlength="120" autocomplete="address-level2" placeholder="Type or select your town"><datalist id="sriLankaTownOptions"><option value="Colombo 1–15"></option><option value="Dehiwala"></option><option value="Mount Lavinia"></option><option value="Moratuwa"></option><option value="Nugegoda"></option><option value="Maharagama"></option><option value="Kottawa"></option><option value="Pannipitiya"></option><option value="Homagama"></option><option value="Battaramulla"></option><option value="Malabe"></option><option value="Kaduwela"></option><option value="Wattala"></option><option value="Negombo"></option><option value="Ja-Ela"></option><option value="Gampaha"></option><option value="Kadawatha"></option><option value="Kelaniya"></option><option value="Kiribathgoda"></option><option value="Ragama"></option><option value="Minuwangoda"></option><option value="Katunayake"></option><option value="Kalutara"></option><option value="Panadura"></option><option value="Horana"></option><option value="Beruwala"></option><option value="Galle"></option><option value="Hikkaduwa"></option><option value="Ambalangoda"></option><option value="Matara"></option><option value="Weligama"></option><option value="Hambantota"></option><option value="Kandy"></option><option value="Peradeniya"></option><option value="Matale"></option><option value="Nuwara Eliya"></option><option value="Hatton"></option><option value="Kurunegala"></option><option value="Kuliyapitiya"></option><option value="Puttalam"></option><option value="Chilaw"></option><option value="Anuradhapura"></option><option value="Polonnaruwa"></option><option value="Jaffna"></option><option value="Kilinochchi"></option><option value="Vavuniya"></option><option value="Mannar"></option><option value="Mullaitivu"></option><option value="Trincomalee"></option><option value="Batticaloa"></option><option value="Ampara"></option><option value="Ratnapura"></option><option value="Embilipitiya"></option><option value="Kegalle"></option><option value="Badulla"></option><option value="Bandarawela"></option><option value="Monaragala"></option></datalist><small class="fine">Start typing to see common towns. You can also enter another town manually.</small></div>
+<div class="form-group"><label>Postal Code *</label><input name="postal_code" id="postalCodeInput" required maxlength="5" minlength="5" pattern="[0-9]{5}" inputmode="numeric" placeholder="5-digit postal code"><small class="fine" id="postalHint">Known town codes may fill automatically. Please verify before submitting.</small></div>
+<div class="form-group"><label>Payment Method *</label><select name="payment_method" id="paymentMethod" required><option value="">Select payment method</option><option value="Cash on Delivery">Cash on Delivery</option><option value="Bank Transfer">Bank Transfer</option></select><small class="payment-note" id="paymentRestrictionNote">Payment methods shown depend on the products in your bag.</small></div>
+<div class="form-group full" id="bankGroup" style="display:none"><label>Select Bank *</label><select name="selected_bank" id="selectedBank"><option value="">Select bank</option><option>Commercial Bank</option><option>Nations Trust Bank</option><option>Amana Bank PLC</option><option>HNB</option></select><div class="bank-box" id="bankDetails"></div><div class="form-group full" id="slipGroup" style="display:none;margin-top:12px"><label>Upload Payment Slip *</label><input type="file" id="paymentSlip" accept="image/jpeg,image/png,image/webp,application/pdf"><small class="fine">Accepted: JPG, PNG, WEBP or PDF. Maximum 5MB.</small></div></div>
+<div class="form-group full" id="referenceGroup" style="display:none"><label>Bank Transaction Reference (if already paid)</label><input name="bank_transaction_reference" maxlength="120" placeholder="Enter transaction reference"></div>
+<div class="form-group full"><label><input type="checkbox" id="giftOrder" style="width:auto;margin-right:8px"> This order is a gift</label><small class="fine">Add a gift message for the recipient. The Zyra team will see it with your order.</small></div>
+<div class="form-group full" id="giftMessageGroup" style="display:none"><label>Gift Message *</label><textarea id="giftMessage" maxlength="300" placeholder="Write a short message for the recipient..."></textarea></div>
+<div class="form-group full"><label>Order Notes (optional)</label><textarea name="customer_notes" maxlength="1500" placeholder="Any delivery or order instructions..."></textarea></div>
+</div><p class="fine">For bank transfers, upload your payment slip. Payment remains pending until Zyra verifies the transfer.</p>
+<div class="delivery-summary" id="checkoutDeliverySummary"><div class="delivery-line"><span>Delivery fee</span><strong>Enter your district and postal code</strong></div></div><div class="cart-total" id="checkoutTotal"></div><button class="checkout-button" type="submit" id="placeOrderButton">PLACE ORDER</button><p class="message" id="checkoutMessage" role="status"></p></form></div></div>
+<div class="modal" id="successModal"><div class="modal-content" style="text-align:center"><h2>Thank You!</h2><p style="margin:20px 0">Your order has been submitted successfully.</p><p id="trackingNumber" style="font-weight:bold;color:#842d40"></p><p class="muted" style="margin:12px 0">Please keep your order number for reference.</p><button class="invoice-button" onclick="downloadInvoice()">DOWNLOAD / PRINT INVOICE</button><br><button class="btn" onclick="finishOrder()">CONTINUE SHOPPING</button></div></div>
 <script>
 const SUPABASE_URL="https://rouysaipjmzmvoegtign.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_XmZ0RqmzN4uAEtAhJcFgMg_CQ-HWv2D";
@@ -134,6 +133,7 @@ function productTextFields(p){const raw=p?.customization_fields;let fields=[];if
 function productHasCustomisation(p){if(!p)return false;return normaliseCustomType(p)!=="none"||p.customization_required===true||productPhotoCount(p)>0||productTextFields(p).length>0||legacyPhotoProduct(p.name)||isLegacyNameCustomisable(p.name);}
 function isLegacyNameCustomisable(name){const n=String(name||"").toLowerCase();return /name necklace|name bracelet|couple name|infinity|customised ring|initial couple ring|engraved bracelet|engraving bracelet|engraved bangle/.test(n);}
 function isCustomisableProduct(product,flag=false){const p=typeof product==="object"?product:products.find(x=>String(x.name||"")===String(product||""));return p?productHasCustomisation(p):!!flag||legacyPhotoProduct(product)||isLegacyNameCustomisable(product);}
+
 function productAllowsCOD(p){const setting=String(p?.payment_option||"").toLowerCase().replace(/[_-]+/g," ").trim();if(!setting)return true;if(setting.includes("bank")&&!setting.includes("cash")&&!setting.includes("cod"))return false;if(setting.includes("cash")||setting.includes("cod")||setting.includes("both")||setting.includes("all"))return true;return true;}
 function cartHasCustomisedItems(){return cart.some(item=>isCustomisableProduct(item.product||item,item.is_customisable));}
 function codAllowedForCart(){return cart.length>0&&!cartHasCustomisedItems()&&cart.every(item=>productAllowsCOD(item.product||item));}
@@ -219,6 +219,7 @@ function photoUploadControl(unit,product,unitNumber){
   const label=document.createElement("label");label.textContent=(required?"Upload":"Optional upload of")+" "+count+" photo"+(count===1?"":"s")+" for Piece "+unitNumber+(required?" *":"");
   const input=document.createElement("input");input.type="file";input.accept="image/jpeg,image/png,image/webp";input.multiple=count>1;input.required=required;
   const preview=document.createElement("div");preview.style.cssText="display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;margin-top:10px";
+
   function renderPhotoPreview(files){preview.replaceChildren();files.forEach((file,index)=>{const tile=document.createElement("div");tile.style.cssText="font-size:10px;overflow:hidden;color:#6f5d55";const img=document.createElement("img");img.alt="Selected photo "+(index+1);img.style.cssText="width:100%;height:76px;object-fit:cover;border-radius:8px;border:1px solid #eadfe0";const url=URL.createObjectURL(file);img.src=url;img.onload=()=>URL.revokeObjectURL(url);const name=document.createElement("div");name.textContent="Photo "+(index+1);name.style.marginTop="3px";tile.append(img,name);preview.append(tile);});}
   input.onchange=()=>{const files=Array.from(input.files||[]);if(files.length&&files.length!==count){alert("Please select exactly "+count+" photo(s) for piece "+unitNumber+".");input.value="";return;}unit.photoFiles=files;renderPhotoPreview(files);};
   const help=document.createElement("div");help.className="photo-help";help.textContent="JPG, PNG or WEBP. Maximum 5MB per photo. Select the full set together; you can replace the selection before checkout.";wrap.append(label,input,help,preview);
@@ -255,7 +256,6 @@ function appendUnitCustomisationFields(fields,item,unit,unitNumber){
   else if(!productTextFields(p).length&&normaliseCustomType(p)!=="photo"){const text=document.createElement("textarea");text.className="wide";text.placeholder="Enter customisation details";text.value=unit.details.instructions||"";text.maxLength=1000;text.oninput=()=>unit.details.instructions=text.value;fields.append(text);}
   const photoControl=photoUploadControl(unit,p.name?p:{...p,name:item.name},unitNumber);if(photoControl)fields.append(photoControl);
 }
-
 function renderCart(){
   $("cartCount").textContent=cart.reduce((s,x)=>s+x.quantity,0);
   const root=$("cartItems");root.replaceChildren();
@@ -284,19 +284,18 @@ function renderCart(){
   });
   $("cartTotal").textContent="Subtotal: LKR "+money(total());updateDeliveryDisplay();
 }
-function openCart(){$("cartModal").style.display="block";}
-function closeModal(id){$(id).style.display="none";}
-function showCheckout(){if(!cart.length){alert("Please add a product first.");return;}closeModal("cartModal");$("checkoutModal").style.display="block";updateDeliveryDisplay();updatePaymentOptions();}
+function openCart(){$("cartModal").style.display="block";}function closeModal(id){$(id).style.display="none";}function showCheckout(){if(!cart.length){alert("Please add a product first.");return;}closeModal("cartModal");$("checkoutModal").style.display="block";updateDeliveryDisplay();updatePaymentOptions();}
 function finishOrder(){cart=[];renderCart();closeModal("successModal");}
 $("checkoutForm").elements.district.addEventListener("change",updateDeliveryDisplay);$("checkoutForm").elements.postal_code.addEventListener("input",updateDeliveryDisplay);$("checkoutForm").elements.city.addEventListener("change",applyTownAutofill);$("checkoutForm").elements.city.addEventListener("blur",applyTownAutofill);$("checkoutForm").elements.city.addEventListener("input",()=>{if(TOWN_DATA[$("cityInput").value.trim().toLowerCase()])applyTownAutofill();else updateDeliveryDisplay();});
 $("paymentMethod").addEventListener("change",()=>{if(cartHasCustomisedItems()&&$("paymentMethod").value!=="Bank Transfer"){alert("Customised orders must be paid by bank transfer.");$("paymentMethod").value="Bank Transfer";}syncPaymentFields();});
 $("selectedBank").addEventListener("change",()=>{const v=$("selectedBank").value;const box=$("bankDetails");if(v&&BANK_INFO[v]){const match=BANK_INFO[v].match(/Account Number: ([0-9]+)/);const accountNumber=match?match[1]:"";box.innerHTML="<strong>Transfer details — "+v+"</strong><br>"+BANK_INFO[v]+(accountNumber?'<br><button type="button" class="copy-account" id="copyBankAccount">COPY ACCOUNT NUMBER</button>':"");box.style.display="block";const copyButton=$("copyBankAccount");if(copyButton)copyButton.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(accountNumber);copyButton.textContent="COPIED";}catch(e){const temp=document.createElement("textarea");temp.value=accountNumber;document.body.appendChild(temp);temp.select();document.execCommand("copy");temp.remove();copyButton.textContent="COPIED";}});}else{box.style.display="none";box.innerHTML="";}});
-async function uploadItemPhotos(item,unit,unitNumber){
+async function uploadItemPhotos(item,unit,unitNumber,uploadedCustomerPhotoPaths){
+
   const product=item.product||{name:item.name},required=photoCountFor(product);if(!required)return null;
   const files=unit.photoFiles||[];if(!files.length&&product.customization_photo_required===false)return null;
   if(files.length!==required)throw new Error(item.name+" — Piece "+unitNumber+": please upload exactly "+required+" photo(s).");
   const paths=[],names=[];
-  for(let i=0;i<files.length;i++){const file=files[i];if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("Only JPG, PNG or WEBP photos are accepted.");if(file.size>PHOTO_MAX_BYTES)throw new Error("Each photo must be 5MB or smaller.");const ext=safeFileExt(file);const path=`customer-orders/${Date.now()}-${Math.random().toString(36).slice(2,10)}-piece${unitNumber}-${i+1}.${ext}`;const {error}=await db.storage.from(CUSTOMER_PHOTO_BUCKET).upload(path,file,{contentType:file.type,upsert:false});if(error)throw new Error("Photo upload failed for "+file.name+": "+error.message);paths.push(path);names.push(file.name);}
+  for(let i=0;i<files.length;i++){const file=files[i];if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("Only JPG, PNG or WEBP photos are accepted.");if(file.size>PHOTO_MAX_BYTES)throw new Error("Each photo must be 5MB or smaller.");const ext=safeFileExt(file);const path=`customer-orders/${Date.now()}-${Math.random().toString(36).slice(2,10)}-piece${unitNumber}-${i+1}.${ext}`;const {error}=await db.storage.from(CUSTOMER_PHOTO_BUCKET).upload(path,file,{contentType:file.type,upsert:false});if(error)throw new Error("Photo upload failed for "+file.name+": "+error.message);paths.push(path);names.push(file.name);if(Array.isArray(uploadedCustomerPhotoPaths))uploadedCustomerPhotoPaths.push(path);}
   return {photo_path:paths[0],photo_paths:paths,photo_count:paths.length,photo_file_names:names};
 }
 function validateCustomisationUnit(item,unit,unitNumber){
@@ -319,7 +318,6 @@ function validateCustomisationUnit(item,unit,unitNumber){
   const photoCount=photoCountFor(p.name?p:{...p,name:item.name});if(photoCount){const required=p.customization_photo_required!==false;const count=(unit.photoFiles||[]).length;if(required&&count!==photoCount)throw new Error(item.name+" — Piece "+unitNumber+": please upload exactly "+photoCount+" photo(s) before checkout.");if(count&&count!==photoCount)throw new Error(item.name+" — Piece "+unitNumber+": please upload exactly "+photoCount+" photo(s).");}
 }
 $("giftOrder").addEventListener("change",()=>{$("giftMessageGroup").style.display=$("giftOrder").checked?"block":"none";$("giftMessage").required=$("giftOrder").checked;});
-
 $("checkoutForm").addEventListener("submit",async function(e){
   e.preventDefault();if(!cart.length)return;
   updatePaymentOptions();
@@ -338,6 +336,7 @@ $("checkoutForm").addEventListener("submit",async function(e){
   try{
     let selectedPayment=String(form.get("payment_method")||"");
     if(cartHasCustomisedItems()&&selectedPayment!=="Bank Transfer")throw new Error("Customised products can only be paid by bank transfer. Please select Bank Transfer.");
+    if(selectedPayment==="Bank Transfer"&&!String(form.get("selected_bank")||"").trim())throw new Error("Please select the bank account you used for payment.");
     if(selectedPayment==="Cash on Delivery"&&!codAllowedForCart())throw new Error("Cash on Delivery is not available for the products in this bag. Please select Bank Transfer.");
     if(!["Cash on Delivery","Bank Transfer"].includes(selectedPayment))throw new Error("Please select a valid payment method.");
     const orderItems=[];
@@ -348,9 +347,9 @@ $("checkoutForm").addEventListener("submit",async function(e){
         const unit=item.units[i],unitDetails={...(unit.details||{})};
         if(photoCountFor(item.product||item.name)>0&&(unit.photoFiles||[]).length){
           button.textContent=`UPLOADING PHOTOS — ${item.name}, PIECE ${i+1}...`;
-          const photoMeta=await uploadItemPhotos(item,unit,i+1);
+          const photoMeta=await uploadItemPhotos(item,unit,i+1,uploadedCustomerPhotoPaths);
           Object.assign(unitDetails,photoMeta||{});
-          if(photoMeta){allPhotoPaths.push(...photoMeta.photo_paths);allPhotoNames.push(...photoMeta.photo_file_names);uploadedCustomerPhotoPaths.push(...photoMeta.photo_paths);}
+          if(photoMeta){allPhotoPaths.push(...photoMeta.photo_paths);allPhotoNames.push(...photoMeta.photo_file_names);}
         }
         savedUnits.push({unit_number:i+1,...unitDetails});
       }
@@ -387,7 +386,7 @@ $("checkoutForm").addEventListener("submit",async function(e){
       city:String(form.get("city")||"").trim(),
       district:String(form.get("district")||"").trim(),
       postal_code:postal,
-      payment_method:selectedPayment,
+      payment_method:selectedPayment==="Cash on Delivery"?"COD":selectedPayment,
       selected_bank:String(form.get("selected_bank")||"").trim()||null,
       bank_transaction_reference:String(form.get("bank_transaction_reference")||"").trim()||null,
       payment_slip_path:paymentSlipPath,
@@ -408,6 +407,7 @@ $("checkoutForm").addEventListener("submit",async function(e){
     lastInvoice={
       order_number:data.order_number,date:new Date().toLocaleString("en-LK"),
       customer_name:String(form.get("customer_name")||"").trim(),
+
       email:String(form.get("email")||"").trim(),phone,
       delivery_address:String(form.get("delivery_address")||"").trim(),
       city:String(form.get("city")||"").trim(),district:String(form.get("district")||"").trim(),postal_code:postal,
@@ -443,20 +443,7 @@ $("checkoutForm").addEventListener("submit",async function(e){
 });
 
 function invoiceEscape(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function downloadInvoice(){
-  if(!lastInvoice){alert("Invoice details are not available. Please contact Zyra with your order number.");return;}
-  const o=lastInvoice;
-  const rows=o.items.map(item=>{
-    const units=Array.isArray(item.details?.units)?item.details.units:[];
-    const details=units.length?units.map((unit,index)=>{
-      const values=Object.entries(unit).filter(([k,v])=>k!=="unit_number"&&v&&!k.toLowerCase().includes("photo")&&typeof v!=="object");
-      return `<div class="detail"><b>Piece ${unit.unit_number||index+1}:</b> ${values.map(([k,v])=>`${invoiceEscape(k.replaceAll("_"," "))}: ${invoiceEscape(v)}`).join(" · ")||"Customised"}</div>`;
-    }).join(""):(item.details&&Object.keys(item.details).length?Object.entries(item.details).filter(([k,v])=>v&&!k.toLowerCase().includes("photo")&&typeof v!=="object").map(([k,v])=>`<div class="detail">${invoiceEscape(k.replaceAll("_"," "))}: ${invoiceEscape(v)}</div>`).join(""):"");
-    return `<tr><td>${invoiceEscape(item.name)}${details}</td><td>${item.quantity}</td><td>LKR ${money(item.price)}</td><td>LKR ${money(item.price*item.quantity)}</td></tr>`;
-  }).join("");
-  const w=window.open("","_blank");
-  if(!w){alert("Please allow pop-ups to open your Zyra invoice.");return;}
-  const html=`<!doctype html><html><head><meta charset="utf-8"><title>Zyra Invoice ${invoiceEscape(o.order_number)}</title><style>body{font-family:Arial,sans-serif;color:#292522;margin:35px auto;max-width:760px;padding:20px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #842d40;padding-bottom:18px}header img{max-width:150px;max-height:65px;object-fit:contain}.wine{color:#842d40}h1{font:30px Georgia,serif}.meta,.customer{line-height:1.7;font-size:13px;margin:20px 0}table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid #e9e1dc;padding:12px 7px;text-align:left;vertical-align:top}th{background:#faf7f2}.detail{font-size:11px;color:#746963;margin-top:5px}.totals{margin:20px 0 20px auto;max-width:300px}.totals div{display:flex;justify-content:space-between;padding:6px}.grand{font-weight:bold;border-top:2px solid #842d40;color:#842d40;font-size:17px}.actions{margin:25px 0}button{background:#842d40;color:white;border:0;padding:12px 22px;cursor:pointer}.foot{text-align:center;border-top:1px solid #e9e1dc;margin-top:35px;padding-top:18px;color:#82766f;font-size:12px}@media print{.actions{display:none}body{margin:0;padding:10px}}
+function downloadInvoice(){if(!lastInvoice){alert("Invoice details are not available. Please contact Zyra with your order number.");return;}const o=lastInvoice;const rows=o.items.map(item=>{const units=Array.isArray(item.details?.units)?item.details.units:[];const details=units.length?units.map((unit,index)=>{const values=Object.entries(unit).filter(([k,v])=>k!=="unit_number"&&v&&!k.toLowerCase().includes("photo")&&typeof v!=="object");return `<div class="detail"><b>Piece ${unit.unit_number||index+1}:</b> ${values.map(([k,v])=>`${invoiceEscape(k.replaceAll("_"," "))}: ${invoiceEscape(v)}`).join(" · ")||"Customised"}</div>`;}).join(""):(item.details&&Object.keys(item.details).length?Object.entries(item.details).filter(([k,v])=>v&&!k.toLowerCase().includes("photo")&&typeof v!=="object").map(([k,v])=>`<div class="detail">${invoiceEscape(k.replaceAll("_"," "))}: ${invoiceEscape(v)}</div>`).join(""):"");return `<tr><td>${invoiceEscape(item.name)}${details}</td><td>${item.quantity}</td><td>LKR ${money(item.price)}</td><td>LKR ${money(item.price*item.quantity)}</td></tr>`;}).join("");const w=window.open("","_blank");if(!w){alert("Please allow pop-ups to open your Zyra invoice.");return;}const html=`<!doctype html><html><head><meta charset="utf-8"><title>Zyra Invoice ${invoiceEscape(o.order_number)}</title><style>body{font-family:Arial,sans-serif;color:#292522;margin:35px auto;max-width:760px;padding:20px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #842d40;padding-bottom:18px}header img{max-width:150px;max-height:65px;object-fit:contain}.wine{color:#842d40}h1{font:30px Georgia,serif}.meta,.customer{line-height:1.7;font-size:13px;margin:20px 0}table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid #e9e1dc;padding:12px 7px;text-align:left;vertical-align:top}th{background:#faf7f2}.detail{font-size:11px;color:#746963;margin-top:5px}.totals{margin:20px 0 20px auto;max-width:300px}.totals div{display:flex;justify-content:space-between;padding:6px}.grand{font-weight:bold;border-top:2px solid #842d40;color:#842d40;font-size:17px}.actions{margin:25px 0}button{background:#842d40;color:white;border:0;padding:12px 22px;cursor:pointer}.foot{text-align:center;border-top:1px solid #e9e1dc;margin-top:35px;padding-top:18px;color:#82766f;font-size:12px}@media print{.actions{display:none}body{margin:0;padding:10px}}
 /* Rounded boutique finish + clearer care/delivery panels */
 :root{--radius-card:22px;--radius-pill:999px}
 button,.btn,.checkout-button,.add-button,.cart-button,.invoice-button,.copy-account{border-radius:var(--radius-pill)!important}
@@ -479,39 +466,47 @@ button,.btn,.checkout-button,.add-button,.cart-button,.invoice-button,.copy-acco
 .care-tip span{font-size:13px;color:var(--muted);line-height:1.7}
 .payment-note{background:#f8f1ec;border:1px solid #eadbd2;border-radius:14px;padding:12px;margin:10px 0;font-size:12px;line-height:1.6}
 @media(max-width:650px){.delivery-grid,.care-grid{grid-template-columns:1fr}.modal-content{padding:18px}.benefits{margin:0 3% 22px}}
-</style></head><body><header><div class="wine" style="font:bold 25px Georgia,serif;letter-spacing:3px">ZYRA.LK</div><div style="text-align:right"><h1 class="wine">INVOICE</h1><b>Order: ${invoiceEscape(o.order_number)}</b><br><small>${invoiceEscape(o.date)}</small></div></header><section class="customer"><b>Bill to</b><br>${invoiceEscape(o.customer_name)}<br>${invoiceEscape(o.phone)}<br>${invoiceEscape(o.email)}<br>${invoiceEscape(o.delivery_address)}, ${invoiceEscape(o.city)}, ${invoiceEscape(o.district)} ${invoiceEscape(o.postal_code)}</section><table><thead><tr><th>Item</th><th>Qty</th><th>Unit price</th><th>Amount</th></tr></thead><tbody>${rows}</tbody></table><div class="totals"><div><span>Subtotal</span><b>LKR ${money(o.subtotal)}</b></div><div><span>Delivery (${invoiceEscape(o.delivery_area)})</span><b>LKR ${money(o.delivery_fee)}</b></div><div class="grand"><span>Total</span><b>LKR ${money(o.grand_total)}</b></div></div><p class="meta"><b>Payment method:</b> ${invoiceEscape(o.payment_method)}<br><b>Bank:</b> ${invoiceEscape(o.selected_bank||"—")}<br><b>Reference:</b> ${invoiceEscape(o.bank_reference||"—")}<br><b>Payment status:</b> ${o.payment_method==="Cash on Delivery"?"Pay on delivery":"Pending verification"}</p><div class="actions"><button onclick="window.print()">PRINT / SAVE AS PDF</button></div><div class="foot">Thank you for choosing Zyra.lk<br>For assistance: 074 153 9576</div></body></html>`;
-  w.document.open();w.document.write(html);w.document.close();
-}
+</style></head><body><header><div class="wine" style="font:bold 25px Georgia,serif;letter-spacing:3px">ZYRA.LK</div><div style="text-align:right"><h1 class="wine">INVOICE</h1><b>Order: ${invoiceEscape(o.order_number)}</b><br><small>${invoiceEscape(o.date)}</small></div></header><section class="customer"><b>Bill to</b><br>${invoiceEscape(o.customer_name)}<br>${invoiceEscape(o.phone)}<br>${invoiceEscape(o.email)}<br>${invoiceEscape(o.delivery_address)}, ${invoiceEscape(o.city)}, ${invoiceEscape(o.district)} ${invoiceEscape(o.postal_code)}</section><table><thead><tr><th>Item</th><th>Qty</th><th>Unit price</th><th>Amount</th></tr></thead><tbody>${rows}</tbody></table><div class="totals"><div><span>Subtotal</span><b>LKR ${money(o.subtotal)}</b></div><div><span>Delivery (${invoiceEscape(o.delivery_area)})</span><b>LKR ${money(o.delivery_fee)}</b></div><div class="grand"><span>Total</span><b>LKR ${money(o.grand_total)}</b></div></div><p class="meta"><b>Payment method:</b> ${invoiceEscape(o.payment_method)}<br><b>Bank:</b> ${invoiceEscape(o.selected_bank||"—")}<br><b>Reference:</b> ${invoiceEscape(o.bank_reference||"—")}<br><b>Payment status:</b> ${o.payment_method==="Cash on Delivery"?"Pay on delivery":"Pending verification"}</p><div class="actions"><button onclick="window.print()">PRINT / SAVE AS PDF</button></div><div class="foot">Thank you for choosing Zyra.lk<br>For assistance: 074 153 9576</div></body></html>`;w.document.open();w.document.write(html);w.document.close();}
 async function trackDelivery(){
   const id = $("trackingId").value.trim();
   const box = $("trackingResult");
+
   box.hidden = false;
   box.textContent = "Checking your order...";
+
   if(!id){
     box.textContent = "Please enter your tracking ID.";
     return;
   }
+
   try {
     const { data, error } = await db.rpc("track_zyra_order", {
       p_tracking_id: id
     });
+
     if(error) throw error;
+
     let o = Array.isArray(data) ? data[0] : data;
+
     // Handle a wrapped response if one is returned.
     if(o?.track_zyra_order){
       o = o.track_zyra_order;
     }
+
     if(!o || o.found !== true || !o.tracking_id){
       box.textContent = o?.message ||
         "No tracking record found. Please check your tracking ID.";
       return;
     }
+
     const items = Array.isArray(o.items) ? o.items : [];
+
     const itemDetails = items.length
       ? items.map(item =>
           `${item.product_name || "Product"} × ${item.quantity || 1} — LKR ${money(item.line_total || 0)}`
         ).join("\n")
       : "Order items unavailable.";
+
     box.textContent =
 `ZYRA.LK — ORDER TRACKING
 
@@ -536,6 +531,7 @@ Total: LKR ${money(o.total_amount)}
 Delivery Fee: LKR ${money(o.delivery_fee)}
 
 ${o.note || "Thank you for shopping with Zyra.lk."}`;
+
   } catch(error) {
     console.error("Tracking error:", error);
     box.textContent =
