@@ -1,615 +1,3402 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Zyra.lk | Admin</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zyra.lk | Admin Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-:root{--wine:#842d40;--cream:#faf7f2;--dark:#292522;--muted:#82766f;--line:#eadfd9;--green:#26734d;--red:#b42318}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--dark);font-family:Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1200px;margin:auto;padding:22px}.brand{color:var(--wine);font:bold 26px Georgia,serif;letter-spacing:2px}.panel{background:#fff;padding:20px;margin:18px 0;border:1px solid var(--line);border-radius:8px}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.btn{border:0;border-radius:4px;background:var(--wine);color:#fff;padding:11px 16px}.btn.secondary{background:var(--dark)}.btn.light{background:#eee;color:var(--dark)}.btn.success{background:var(--green)}.btn.danger{background:var(--red)}button:disabled{opacity:.55;cursor:not-allowed}input,select,textarea{padding:11px;border:1px solid #ddd;border-radius:3px;width:100%;background:white;color:var(--dark)}textarea{min-height:75px}.field{margin:10px 0}.field label{display:block;font-size:13px;margin-bottom:6px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:#f7f1ec;padding:16px;border-radius:5px}.stat strong{display:block;font-size:23px;color:var(--wine);margin-top:8px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:850px}th,td{text-align:left;padding:11px;border-bottom:1px solid #eee;font-size:13px;vertical-align:top}th{background:#faf7f2}.hidden{display:none!important}.muted{color:var(--muted);font-size:13px}.order-card{border:1px solid #eee;padding:15px;margin:12px 0;border-radius:6px}.itemline{padding:8px 0;border-bottom:1px solid #eee}.status{font-weight:bold;color:var(--wine)}.message{margin:10px 0;color:var(--wine);white-space:pre-wrap}.image-preview{max-width:180px;max-height:180px;object-fit:contain;border:1px solid #eee;padding:6px;margin-top:8px;background:#fff}.section-title{margin:0 0 8px;color:var(--wine)}.subpanel{background:#fcfaf8;border:1px solid #eee;padding:13px;margin-top:12px;border-radius:5px}.slip-preview{max-width:260px;max-height:300px;object-fit:contain;display:block;margin:10px 0;border:1px solid #eee;padding:5px}.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#f3e9e6;color:var(--wine);font-size:12px;font-weight:bold}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions>*{flex:0 0 auto}.checkline{display:flex;align-items:center;gap:8px}.checkline input{width:auto}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.admin-nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0;padding:10px;background:#fff;border:1px solid var(--line);border-radius:8px;position:sticky;top:0;z-index:20}.admin-nav button{border:1px solid var(--line);background:#f7f1ec;color:var(--dark);padding:11px 14px;border-radius:5px;font-weight:bold}.admin-nav button.active{background:var(--wine);border-color:var(--wine);color:#fff}.dashboard-page{display:none}.dashboard-page.active{display:block}.dashboard-page.stats.active{display:grid}.expense-grid,.manual-grid,.manual-item-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.manual-item{border:1px solid var(--line);padding:12px;margin:10px 0;border-radius:6px}.manual-item-grid{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:650px){.expense-grid,.manual-grid,.manual-item-grid{grid-template-columns:1fr}}.dashboard-page.panel{margin-top:18px}@media(max-width:650px){.wrap{padding:12px}.stats{grid-template-columns:1fr 1fr}.panel{padding:14px}.row>*{flex-basis:100%}.actions>*{flex:1 1 100%}}
-</style></head>
-<body><div class="wrap">
-<header class="topline"><div class="brand">ZYRA.LK · ADMIN</div><button id="logoutBtn" class="btn secondary hidden" onclick="logout()">LOG OUT</button></header>
-<section id="loginPanel" class="panel"><h2>Admin Login</h2><p class="muted">Sign in with the Supabase Auth account authorised as a Zyra admin.</p><form id="loginForm"><div class="field"><label for="adminEmail">Email</label><input id="adminEmail" name="email" type="email" required autocomplete="username"></div><div class="field"><label for="adminPassword">Password</label><input id="adminPassword" name="password" type="password" required autocomplete="current-password"></div><button class="btn" type="submit">SIGN IN</button></form><p id="loginMessage" class="message" role="status" aria-live="polite"></p></section>
-<main id="dashboard" class="hidden">
-<nav class="admin-nav" id="adminNav" aria-label="Admin dashboard sections">
-<button type="button" class="active" data-page="overview" aria-selected="true" onclick="showAdminSection('overview',this)">OVERVIEW</button>
-<button type="button" data-page="sales" aria-selected="false" onclick="showAdminSection('sales',this)">SALES &amp; PROFIT</button>
-<button type="button" data-page="banks" aria-selected="false" onclick="showAdminSection('banks',this)">BANK ACCOUNTS</button>
-<button type="button" data-page="payments" aria-selected="false" onclick="showAdminSection('payments',this)">PAYMENTS &amp; SLIPS</button>
-<button type="button" data-page="orders" aria-selected="false" onclick="showAdminSection('orders',this)">ORDERS &amp; COURIER</button>
-<button type="button" data-page="manual" aria-selected="false" onclick="showAdminSection('manual',this)">MANUAL ORDERS</button>
-<button type="button" data-page="expenses" aria-selected="false" onclick="showAdminSection('expenses',this)">EXPENSES</button>
-<button type="button" data-page="products" aria-selected="false" onclick="showAdminSection('products',this)">PRODUCTS</button>
-</nav>
-<!-- Each dashboard section is opened from the navigation tabs. -->
-<section class="stats dashboard-page active" data-page="overview"><div class="stat">Total store orders<strong id="statOrders">0</strong></div><div class="stat">Pending orders<strong id="statPending">0</strong></div><div class="stat">Store sales<strong id="statSales">LKR 0</strong></div><div class="stat">Product cost<strong id="statCost">LKR 0</strong></div><div class="stat">Gross profit<strong id="statProfit">LKR 0</strong></div><div class="stat">Courier costs<strong id="statCourierCost">LKR 0</strong></div><div class="stat">Other expenses<strong id="statExpenses">LKR 0</strong></div><div class="stat">Net profit<strong id="statNetProfit">LKR 0</strong></div><div class="stat">Orders with cost available<strong id="statCostOrders">0</strong></div></section>
-<section class="panel dashboard-page" data-page="sales"><div class="topline"><div><h2 class="section-title">Sales &amp; Profit Report</h2><p class="muted">Non-pending and non-cancelled orders. Delivery fees are excluded. Profit = selling price − cost price. For older order items without a saved cost snapshot, the latest product cost is used as an estimate.</p></div><button id="refreshReportBtn" class="btn light" type="button" onclick="refreshReport()">REFRESH REPORT</button></div><div class="row"><div class="field"><label>From date</label><input id="reportDateFrom" type="date"></div><div class="field"><label>To date</label><input id="reportDateTo" type="date"></div><button class="btn light" type="button" onclick="applyReportDateFilter()">APPLY DATE FILTER</button><button class="btn light" type="button" onclick="clearReportDateFilter()">CLEAR FILTER</button></div><p class="muted">The date range applies to order sales, product costs, courier costs and business expenses. Orders and business expenses are loaded in pages so the report includes all records returned by the database. Net profit is marked PARTIAL when any sold item has no saved cost price. Enter missing costs before treating the figure as final.</p><p id="reportMessage" class="message" aria-live="polite"></p><div id="profitSummary" class="subpanel"></div><div class="tablewrap"><table><thead><tr><th>Product</th><th>Units sold</th><th>Sales</th><th>Cost</th><th>Gross profit</th></tr></thead><tbody id="profitReportBody"><tr><td colspan="5">Sign in to load the report.</td></tr></tbody></table></div></section>
-<section class="panel dashboard-page" data-page="banks"><h2 class="section-title">Customer Payment Bank Accounts</h2><p class="muted">Bank-transfer details shown to customers at checkout.</p><div id="adminBankAccounts"></div></section>
-<section class="panel dashboard-page" data-page="payments"><div class="topline"><div><h2 class="section-title">Customer Payments &amp; Slips</h2><p class="muted">Review uploaded bank-transfer slips and accept or reject payments.</p></div><button class="btn light" type="button" onclick="loadOrders()">REFRESH PAYMENTS</button></div><p id="paymentsMessage" class="message"></p><div id="paymentsList"></div></section>
-<section class="panel dashboard-page" data-page="orders"><div class="topline"><div><h2 class="section-title">Store Orders &amp; Courier Updates</h2><p class="muted">Update order status, pre-order preparation dates, courier handover and tracking, then print invoices. Business-day estimates exclude Saturdays, Sundays and dates recorded in zyra_holidays.</p></div><button class="btn light" type="button" onclick="loadOrders()">REFRESH ORDERS</button></div><p id="ordersMessage" class="message"></p><div id="ordersList"></div></section>
-<section class="panel dashboard-page" data-page="products"><h2 class="section-title">Store Products</h2><p class="muted">Manage products in store_products. Deactivate products instead of deleting them to preserve order history.</p>
-<form id="productForm"><input type="hidden" name="id"><div class="row"><div class="field"><label>Product name *</label><input name="name" required maxlength="200"></div><div class="field"><label>Cost price (LKR) *</label><input name="cost_price" type="number" min="0" step="0.01" required></div><div class="field"><label>Selling price (LKR) *</label><input name="price" type="number" min="0" step="0.01" required></div></div><div class="field"><label>Profit per item</label><div id="productProfitPreview" class="stat"><strong>LKR 0</strong><span class="muted">Selling price minus cost price</span></div></div>
-<div class="row"><div class="field"><label>Category</label><input name="category"></div><div class="field"><label>Product photo (upload directly from your phone)</label><input id="productImageFile" type="file" accept="image/jpeg,image/png,image/webp"><small class="muted">JPG, PNG or WEBP, maximum 5 MB. Uploads to Product -image.</small><img id="productImagePreview" class="image-preview hidden" alt="Product photo preview"></div></div><div class="field"><label>Current image URL</label><input name="image_url" placeholder="Uploaded photo URL will appear here" readonly></div>
-<div class="field"><label>Description</label><textarea name="description"></textarea></div><div class="row"><div class="field"><label>Available quantity *</label><input name="stock_quantity" type="number" min="0" step="1" value="0" required><small class="muted">Set the number of pieces currently available. Low stock is 3 pieces or fewer.</small></div><div class="field"><label class="checkline"><input name="is_customisable" type="checkbox"> Customisable</label><label class="checkline"><input name="is_active" type="checkbox" checked> Active</label></div></div>
-<div class="subpanel"><h3>Customer customisation setup</h3><p class="muted">These settings control the customisation fields shown on the customer website. Existing product customisation settings are loaded when you edit a product.</p>
-<div class="manual-grid"><div class="field"><label>Customisation type</label><select name="customization_type"><option value="none">No customisation</option><option value="text">Text details</option><option value="photo">Photo upload</option><option value="text_photo">Text + photo</option></select></div><div class="field"><label>Required customer customisation</label><label class="checkline"><input name="customization_required" type="checkbox"> Customer must complete customisation</label></div></div>
-<h4>Custom fields (name, date, engraving, message, etc.)</h4><div id="productCustomFields"></div><button class="btn light" type="button" onclick="addProductCustomField()">ADD CUSTOM FIELD</button>
-<div class="manual-grid" style="margin-top:12px"><div class="field"><label class="checkline"><input name="phone_enabled" type="checkbox"> Ask customer for phone model</label><small class="muted">Use for phone cases and phone accessories.</small></div><div class="field"><label>Phone models (one per line)</label><textarea name="phone_models" placeholder="iPhone 11
-iPhone 11 Pro
-iPhone 11 Pro Max
-iPhone 12
-iPhone 12 Pro
-iPhone 12 Pro Max"></textarea></div>
-<div class="field"><label>Number of customer photos</label><input name="customization_photo_count" type="number" min="0" max="20" step="1" value="0"><small class="muted">0 = no photo upload; maximum 20 photos per piece.</small></div><div class="field"><label class="checkline"><input name="customization_photo_required" type="checkbox" checked> Photo upload is required</label><small class="muted">Only applies when photo count is above zero.</small></div></div>
+:root {
+  --wine: #842d40;
+  --cream: #faf7f2;
+  --dark: #292522;
+  --muted: #82766f;
+  --white: #fff;
+  --border: #e9e2dc;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--cream);
+  color: var(--dark);
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* LOGIN */
+
+.login-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  background: white;
+  padding: 35px;
+  box-shadow: 0 5px 30px rgba(0,0,0,.06);
+}
+
+.logo {
+  color: var(--wine);
+  font-family: Georgia, serif;
+  font-size: 29px;
+  letter-spacing: 3px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.login-card h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-family: Georgia, serif;
+}
+
+/* LAYOUT */
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 240px;
+  background: var(--dark);
+  color: white;
+  padding: 25px 16px;
+  flex-shrink: 0;
+}
+
+.sidebar .logo {
+  margin-bottom: 35px;
+}
+
+.sidebar button {
+  width: 100%;
+  text-align: left;
+  padding: 13px;
+  margin-bottom: 7px;
+  border: none;
+  background: transparent;
+  color: white;
+  border-radius: 3px;
+}
+
+.sidebar button:hover,
+.sidebar button.active {
+  background: var(--wine);
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: 30px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  gap: 15px;
+}
+
+.topbar h1 {
+  font-family: Georgia, serif;
+  font-size: 29px;
+}
+
+.panel {
+  display: none;
+}
+
+.panel.active {
+  display: block;
+}
+
+/* CARDS */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.stat-card {
+  background: white;
+  padding: 23px;
+  border: 1px solid var(--border);
+}
+
+.stat-card p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.stat-card h2 {
+  font-family: Georgia, serif;
+  font-size: 26px;
+  color: var(--wine);
+}
+
+.card {
+  background: white;
+  padding: 23px;
+  border: 1px solid var(--border);
+  margin-bottom: 22px;
+}
+
+.card h2 {
+  font-family: Georgia, serif;
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+/* FORMS */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group.full {
+  grid-column: 1 / -1;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  background: white;
+  outline-color: var(--wine);
+}
+
+textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+.btn {
+  padding: 12px 19px;
+  border: none;
+  background: var(--wine);
+  color: white;
+  margin-right: 5px;
+  margin-bottom: 5px;
+}
+
+.btn.secondary {
+  background: var(--dark);
+}
+
+.btn.danger {
+  background: #a33c3c;
+}
+
+.btn.light {
+  background: #eee7e1;
+  color: var(--dark);
+}
+
+/* TABLES */
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+th, td {
+  padding: 13px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  font-size: 13px;
+}
+
+th {
+  background: #f7f3ef;
+}
+
+td img {  width: 55px;
+  height: 55px;
+  object-fit: cover;
+}
+
+.media-manager {
+  margin-top: 18px;
+  padding: 15px;
+  border: 1px dashed var(--border);
+  background: #fcfaf8;
+}
+
+.media-manager h3 {
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.media-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.media-item {
+  width: 118px;
+  padding: 7px;
+  background: white;
+  border: 1px solid var(--border);
+}
+
+.media-item img,
+.media-item video {
+  width: 100%;
+  height: 92px;
+  object-fit: cover;
+  display: block;
+  background: #eee;
+}
+
+.media-item small {
+  display: block;
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+  font-size: 10px;
+}
+
+.media-item button {
+  width: 100%;
+  padding: 6px;
+  border: 0;
+  background: #a33c3c;
+  color: white;
+  font-size: 11px;
+}
+
+.media-help {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 7px;
+}
+
+.status {
+  display: inline-block;
+  background: #eee7e1;
+  padding: 6px 9px;
+  font-size: 11px;
+}
+
+/* SEARCH */
+
+.search {
+  max-width: 350px;
+  margin-bottom: 18px;
+}
+
+/* MOBILE */
+
+@media(max-width: 900px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 650px) {
+  .layout {
+    display: block;
+  }
+
+  .sidebar {
+    width: 100%;
+    padding: 12px;
+  }
+
+  .sidebar .logo {
+    margin-bottom: 12px;
+  }
+
+  .sidebar button {
+    width: auto;
+    display: inline-block;
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  .main {
+    padding: 16px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-group.full {
+    grid-column: auto;
+  }
+
+  .topbar h1 {
+    font-size: 22px;
+  }
+}
+
+.payment-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.payment-stat {
+  background: #fff;
+  border: 1px solid var(--border);
+  padding: 18px;
+}
+
+.payment-stat p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.payment-stat strong {
+  color: var(--wine);
+  font-size: 23px;
+}
+
+.payment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.payment-actions .btn {
+  margin: 0;
+}
+
+.payment-status {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #f2eee9;
+  font-size: 12px;
+}
+
+.payment-status.pending {
+  background: #fff2d8;
+  color: #805600;
+}
+
+.payment-status.verified {
+  background: #e4f4e8;
+  color: #216536;
+}
+
+.payment-status.rejected {
+  background: #fbe7e7;
+  color: #922d2d;
+}
+
+@media(max-width:650px) {
+  .payment-summary {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+
+<section class="login-screen" id="loginScreen">
+
+  <div class="login-card">
+
+    <div class="logo">ZYRA.LK</div>
+
+    <h2>Admin Login</h2>
+
+    <form id="loginForm">
+
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="loginEmail" required>
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPassword" required>
+      </div>
+
+      <button class="btn" style="width:100%" type="submit">
+        LOGIN
+      </button>
+
+      <p id="loginMessage"></p>
+
+    </form>
+
+  </div>
+
+</section>
+
+<!-- ADMIN DASHBOARD -->
+
+<div class="layout hidden" id="dashboard">
+
+  <aside class="sidebar">
+
+    <div class="logo">ZYRA.LK</div>
+
+    <button class="active" onclick="showPanel('overview',this)">
+      Dashboard
+    </button>
+
+    <button onclick="showPanel('products',this)">
+      Products
+    </button>
+
+    <button onclick="showPanel('orders',this)">
+      All Orders
+    </button>
+
+    <button onclick="showPanel('payments',this)">
+      Payment Verification
+    </button>
+
+    <button onclick="showPanel('manual',this)">
+      Add WhatsApp Order
+    </button>
+
+    <button onclick="showPanel('invoices',this)">
+      Invoices
+    </button>
+
+    <button onclick="logout()">
+      Logout
+    </button>
+
+  </aside>
+
+  <main class="main">
+
+    <div class="topbar">
+      <div>
+        <h1 id="pageTitle">Dashboard</h1>
+        <p style="color:#82766f;font-size:13px">
+          Zyra.lk Management Portal
+        </p>
+      </div>
+
+      <button class="btn" onclick="refreshDashboard()">
+        REFRESH
+      </button>
+    </div>
+
+    <!-- OVERVIEW -->
+
+    <section class="panel active" id="overview">
+
+      <div class="stats">
+
+        <div class="stat-card">
+          <p>Total Orders</p>
+          <h2 id="totalOrders">0</h2>
+        </div>
+
+        <div class="stat-card">
+          <p>Pending Orders</p>
+          <h2 id="pendingOrders">0</h2>
+        </div>
+
+        <div class="stat-card">
+          <p>Products</p>
+          <h2 id="totalProducts">0</h2>
+        </div>
+
+        <div class="stat-card">
+          <p>Total Order Value</p>
+          <h2 id="totalRevenue">0</h2>
+        </div>
+
+      </div>      <div class="card">
+        <h2>Recent Orders</h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tracking ID</th>
+                <th>Customer</th>
+                <th>Total</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+
+            <tbody id="recentOrders"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- PRODUCTS -->
+
+    <section class="panel" id="products">
+
+      <div class="card">
+        <h2>Add / Edit Product</h2>
+
+        <form id="productForm">
+          <input type="hidden" id="productId">
+
+          <div class="form-grid">
+
+            <div class="form-group">
+              <label>Product Name *</label>
+              <input id="productName" required>
+            </div>
+
+            <div class="form-group">
+              <label>Price (LKR) *</label>
+              <input id="productPrice" type="number" min="0" required>
+            </div>
+
+            <div class="form-group">
+              <label>Category</label>
+              <input id="productCategory">
+            </div>
+
+            <div class="form-group">
+              <label>Image URL or Storage Path</label>
+              <input id="productImage">
+            </div>
+
+            <div class="form-group full">
+              <label>Upload Product Photos / Videos</label>
+              <input
+                id="productMediaFiles"
+                type="file"
+                accept="image/*,video/mp4,video/webm,video/quicktime"
+                multiple
+              >
+              <p class="media-help">
+                Select multiple photos and/or videos. New files are added to the product gallery when you save.
+              </p>
+
+              <div class="media-manager">
+                <h3>Current Product Gallery</h3>
+                <div id="productMediaList" class="media-grid">
+                  <span class="media-help">
+                    Save the product first, then upload its gallery media.
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group full">
+              <label>Description</label>
+              <textarea id="productDescription"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>Active Product</label>
+              <select id="productActive">
+                <option value="true">Yes</option>
+                <option value="false">No</option>
+              </select>
+            </div>
+
+          </div>
+
+          <button class="btn" type="submit">SAVE PRODUCT</button>
+
+          <button
+            class="btn light"
+            type="button"
+            onclick="resetProductForm()"
+          >CLEAR</button>
+
+          <p id="productMessage"></p>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Product Inventory</h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody id="productTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ALL ORDERS -->
+
+    <section class="panel" id="orders">
+      <div class="card">
+        <h2>Order Management</h2>
+
+        <input
+          class="search"
+          id="orderSearch"
+          placeholder="Search customer or tracking ID..."
+          oninput="displayOrders()"
+        >
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tracking ID</th>
+                <th>Customer</th>
+                <th>Phone</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody id="orderTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAYMENT VERIFICATION -->
+
+    <section class="panel" id="payments">
+
+      <div class="payment-summary">
+
+        <div class="payment-stat">
+          <p>Awaiting Verification</p>
+          <strong id="paymentsPendingCount">0</strong>
+        </div>
+
+        <div class="payment-stat">
+          <p>Verified Payments</p>
+          <strong id="paymentsVerifiedCount">0</strong>
+        </div>
+
+        <div class="payment-stat">
+          <p>Rejected Payments</p>
+          <strong id="paymentsRejectedCount">0</strong>
+        </div>
+
+      </div>
+
+      <div class="card">
+        <h2>Bank Transfer Payment Review</h2>
+
+        <p style="color:#82766f;font-size:13px;margin-bottom:18px">
+          Review the customer's payment reference and uploaded slip, then compare the transfer with the actual credit in your bank account before verifying.
+        </p>
+
+        <input
+          class="search"
+          id="paymentSearch"
+          placeholder="Search order, customer or payment reference..."
+          oninput="displayPaymentVerification()"
+        >
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Order</th>
+                <th>Customer</th>
+                <th>Amount</th>
+                <th>Bank</th>
+                <th>Reference</th>
+                <th>Slip</th>
+                <th>Payment Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody id="paymentVerificationTable"></tbody>
+          </table>
+        </div>
+
+        <p
+          id="paymentVerificationMessage"
+          style="margin-top:12px;color:#82766f"
+        ></p>
+
+      </div>
+    </section>    <!-- MANUAL ORDERS -->
+
+    <section class="panel" id="manual">
+
+      <div class="card">
+
+        <h2>Manually Add WhatsApp Order</h2>
+
+        <p style="color:#82766f;font-size:13px;margin-bottom:20px">
+          Enter customer details for orders received through WhatsApp.
+        </p>
+
+        <form id="manualOrderForm">
+
+          <div class="form-grid">
+
+            <div class="form-group">
+              <label>Customer Name *</label>
+              <input name="customer_name" required>
+            </div>
+
+            <div class="form-group">
+              <label>Email Address</label>
+              <input name="customer_email" type="email">
+            </div>
+
+            <div class="form-group">
+              <label>Phone Number *</label>
+              <input name="customer_phone" required>
+            </div>
+
+            <div class="form-group">
+              <label>District *</label>
+              <input name="district" required>
+            </div>
+
+            <div class="form-group full">
+              <label>Delivery Address *</label>
+              <textarea name="delivery_address" required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>Product Name *</label>
+              <input name="product_name" required>
+            </div>
+
+            <div class="form-group">
+              <label>Quantity *</label>
+              <input name="quantity" type="number" min="1" value="1" required>
+            </div>
+
+            <div class="form-group">
+              <label>Unit Price (LKR) *</label>
+              <input name="unit_price" type="number" min="0" required>
+            </div>
+
+            <div class="form-group">
+              <label>Delivery Fee (LKR)</label>
+              <input name="delivery_fee" type="number" min="0" value="0">
+            </div>
+
+            <div class="form-group">
+              <label>Payment Method *</label>
+              <select name="payment_method" required>
+                <option value="Cash on Delivery">Cash on Delivery</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Payment Status</label>
+              <select name="payment_status">
+                <option value="Pending">Pending</option>
+                <option value="Paid">Paid</option>
+              </select>
+            </div>
+
+            <div class="form-group full">
+              <label>Customization Details</label>
+              <textarea name="customization_details"></textarea>
+            </div>
+
+          </div>
+
+          <button class="btn" type="submit" id="manualSubmit">
+            CREATE ORDER
+          </button>
+
+          <p id="manualMessage"></p>
+
+        </form>
+
+      </div>
+
+    </section>
+
+    <!-- INVOICES -->
+
+    <section class="panel" id="invoices">
+
+      <div class="card">
+
+        <h2>Invoice Management</h2>
+
+        <p style="font-size:13px;color:#82766f;margin-bottom:20px">
+          Find an order and prepare its printable invoice.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+
+            <thead>
+              <tr>
+                <th>Tracking ID</th>
+                <th>Customer</th>
+                <th>Total</th>
+                <th>Invoice</th>
+              </tr>
+            </thead>
+
+            <tbody id="invoiceTable"></tbody>
+
+          </table>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
 </div>
-<button class="btn" type="submit">SAVE PRODUCT</button> <button type="button" class="btn light" onclick="resetProductForm()">CLEAR</button><p id="productMessage" class="message"></p></form>
-<div class="tablewrap"><table><thead><tr><th>Product</th><th>Cost price</th><th>Selling price</th><th>Profit / item</th><th>Category</th><th>Quantity</th><th>Stock status</th><th>Customisation setup</th><th>Active</th><th>Action</th></tr></thead><tbody id="productsBody"></tbody></table></div>
-</section>
-<section class="panel dashboard-page" data-page="manual">
- <div class="topline"><div><h2 class="section-title" id="manualFormTitle">Create Manual Order</h2><p class="muted">Create or edit Instagram, WhatsApp and offline orders.</p></div><button class="btn light" type="button" onclick="cancelManualEdit()">RESET FORM</button></div>
- <form id="manualOrderForm">
-  <input type="hidden" name="editing_order_id">
-  <div class="manual-grid">
-   <div class="field"><label>Order ID (auto-generated)</label><input name="order_number" readonly required placeholder="Generated when you save"></div><div class="field"><label>Order date *</label><input name="order_date" type="datetime-local" required></div>
-   <div class="field"><label>Customer name *</label><input name="customer_name" required></div><div class="field"><label>Phone *</label><input name="phone" required></div>
-   <div class="field"><label>Email</label><input name="email" type="email"></div><div class="field"><label>District</label><input name="district"></div>
-   <div class="field"><label>City *</label><input name="city" required></div><div class="field"><label>Postal code</label><input name="postal_code"></div>
-   <div class="field"><label>Payment method *</label><select name="payment_method" required><option value="">Select payment</option><option value="COD">Cash on Delivery (COD)</option><option value="Bank Transfer">Bank Transfer</option></select></div>
-   <div class="field"><label>Payment status</label><select name="payment_status"><option value="pending">Pending</option><option value="paid">Paid</option><option value="verified">Verified</option><option value="not_required">Not required</option></select></div>
-   <div class="field"><label>Order status</label><select name="order_status"><option value="pending">Pending</option><option value="confirmed">Confirmed</option><option value="processing">Processing</option><option value="shipped">Shipped</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></div>
-   <div class="field"><label>Customer delivery fee (LKR)</label><input name="delivery_fee" type="number" min="0" step="0.01" value="0"></div>
-   <div class="field"><label>Discount (LKR)</label><input name="discount_amount" type="number" min="0" step="0.01" value="0"></div>
-   <div class="field"><label>Delivery address *</label><textarea name="delivery_address" required></textarea></div><div class="field"><label>Order notes</label><textarea name="customer_notes"></textarea></div>
-  </div>
-  <h3>Pre-order preparation</h3>
-  <div class="manual-grid">
-   <div class="field"><label>Pre-order status</label><select name="preorder_status"><option value="pending">Pending</option><option value="confirmed">Confirmed</option><option value="processing">Processing</option><option value="ready_for_dispatch">Ready for dispatch</option><option value="cancelled">Cancelled</option></select></div>
-   <div class="field"><label>Confirmation date</label><input name="preorder_confirmed_at" type="date"></div>
-   <div class="field"><label>Estimated ready date — from</label><input name="preorder_estimated_ready_from" type="date"></div>
-   <div class="field"><label>Estimated ready date — to</label><input name="preorder_estimated_ready_to" type="date"></div>
-   <div class="field"><label>Actual ready-for-dispatch date</label><input name="actual_ready_for_dispatch_date" type="date"></div>
-  </div>
-  <p class="muted">Default preparation is 15–21 business days after confirmation, excluding weekends and dates in zyra_holidays. Estimated dates can be edited manually.</p>
-  <h3>Courier &amp; delivery details</h3>
-  <div class="manual-grid">
-   <div class="field"><label>Courier company</label><select name="courier"><option value="Not assigned">Not assigned</option><option>Straightway Couriers</option><option>Royal Express</option><option>Speed Post</option><option>Customer Pickup</option></select></div>
-   <div class="field"><label>Delivery area</label><select name="delivery_area"><option value="">Select area</option><option>Colombo 1–15</option><option>Colombo suburbs</option><option>Outside Colombo</option></select></div>
-   <div class="field"><label>Courier reference</label><input name="courier_reference"></div>
-   <div class="field"><label>Tracking ID</label><input name="tracking_id"></div>
-   <div class="field"><label>Courier status</label><select name="courier_status"><option>Not dispatched</option><option>Handed over to courier</option><option>Dispatched</option><option>In transit</option><option>Delivered</option><option>Returned</option></select></div>
-   <div class="field"><label>Actual courier cost paid by Zyra (LKR)</label><input name="courier_cost" type="number" min="0" step="0.01" value="0"></div>
-   <div class="field"><label>Courier handover date</label><input name="handover_date" type="date"></div>
-   <div class="field"><label>Estimated courier delivery date</label><input name="courier_estimated_delivery_date" type="date"></div>
-   <div class="field"><label>Estimated delivery note / range</label><input name="estimated_delivery"></div>
-   <div class="field"><label>Current tracking location</label><input name="tracking_location"></div>
-   <div class="field"><label>Courier update / note</label><input name="courier_note"></div>
-  </div>  <div class="actions"><button class="btn light" type="button" onclick="applyManualCourierRate()">APPLY SUGGESTED DELIVERY RATE</button><button class="btn light" type="button" onclick="calculateManualPreorderAndCourier()">CALCULATE ESTIMATES</button></div>
-  <h3>Order items</h3><div id="manualItems"></div><button class="btn secondary" type="button" onclick="addManualItem()">ADD ITEM</button>
-  <div class="subpanel"><p>Subtotal: <strong id="manualSubtotal">LKR 0</strong></p><p>Discount: <strong id="manualDiscount">− LKR 0</strong></p><p>After discount: <strong id="manualAfterDiscount">LKR 0</strong></p><p>Delivery fee: <strong id="manualDelivery">LKR 0</strong></p><h3>Grand total: <strong id="manualGrandTotal">LKR 0</strong></h3></div>
-  <div class="actions"><button class="btn" id="createManualOrderBtn" type="submit">CREATE MANUAL ORDER</button><button class="btn light" id="cancelManualEditBtn" type="button" style="display:none" onclick="cancelManualEdit()">CANCEL EDIT</button></div><p id="manualOrderMessage" class="message"></p>
- </form><h3>Recent manual orders</h3><div id="manualOrdersList"></div>
-</section>
-<section class="panel dashboard-page" data-page="expenses">
- <h2 class="section-title">Business Expenses</h2><p class="muted">Record packaging, supplies, advertising, stationery and other expenses. Courier costs are tracked separately in Orders &amp; Courier.</p>
- <form id="expenseForm"><input type="hidden" name="id"><div class="expense-grid">
-  <div class="field"><label>Date *</label><input name="expense_date" type="date" required></div>
-  <div class="field"><label>Category *</label><select name="category" required><option value="">Select category</option><option>Packaging</option><option>Supplies</option><option>Advertising</option><option>Stationery</option><option>Other</option></select></div>
-  <div class="field"><label>Description *</label><input name="description" required maxlength="250"></div>
-  <div class="field"><label>Amount (LKR) *</label><input name="amount" type="number" min="0.01" step="0.01" required></div>
-  <div class="field"><label>Related order (optional)</label><select name="order_id" id="expenseOrder"><option value="">No linked order</option></select></div>
- </div><div class="actions"><button class="btn" type="submit" id="saveExpenseBtn">SAVE EXPENSE</button><button class="btn light" type="button" onclick="resetExpenseForm()">CLEAR</button></div><p id="expenseMessage" class="message"></p></form>
- <div class="tablewrap"><table><thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Order</th><th>Amount</th><th>Actions</th></tr></thead><tbody id="expensesBody"></tbody></table></div>
-</section>
-</main></div>
-<script>
-const SUPABASE_URL="https://rouysaipjmzmvoegtign.supabase.co";
-const SUPABASE_ANON_KEY="sb_publishable_XmZ0RqmzN4uAEtAhJcFgMg_CQ-HWv2D";
-const ZYRA_ADMIN_EMAIL="hamrahhilmi@gmail.com";
-let sb=null;
-let supabaseInitError="";
-try{
- if(!window.supabase||typeof window.supabase.createClient!=="function"){
-  throw new Error("Supabase could not load. Check your internet connection and reload this page.");
- }
- sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-}catch(initError){
- supabaseInitError=initError?.message||String(initError);
- console.error("Zyra admin Supabase initialisation failed:",initError);
-}
-let productCache=[],orderCache=[],trackingCache=new Map(),productCostMap=new Map(),loadingOrders=false,expenseCache=[],manualItemCount=0,zyraHolidayDates=new Set(),zyraHolidayLoadError="";
-const money=n=>"LKR "+Number(n||0).toLocaleString("en-LK",{maximumFractionDigits:2});
-const el=id=>document.getElementById(id);
-function parseProductJson(value,fallback){if(value&&typeof value==="object")return value; if(typeof value==="string"&&value.trim()){try{return JSON.parse(value);}catch(_){return fallback;}}return fallback;}
-function generateManualOrderNumber(){const d=new Date(),date=[String(d.getFullYear()).slice(-2),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("");const token=crypto.randomUUID().replace(/-/g,"").slice(0,8).toUpperCase();return `ZYR-${date}-${token}`;}
-const ZYRA_BANKS=[
- {bank:"Commercial Bank",holder:"Hamrah",number:"8031077367",branch:"Mutwal"},
- {bank:"Nations Trust Bank",holder:"MF Hamrah",number:"200190100485",branch:"Union Place"},
- {bank:"Amana Bank PLC",holder:"MOHAMMED ILMY FATHIMA HAMRAH",number:"0290244734002",branch:"Kollupitiya"},
- {bank:"HNB",holder:"Miss Hilmey F H M",number:"096020094073",branch:"Kotahena"}
-];
-function renderAdminBankAccounts(){const root=el("adminBankAccounts");root.replaceChildren();ZYRA_BANKS.forEach(b=>{const card=document.createElement("div");card.className="order-card";const title=document.createElement("strong");title.textContent=b.bank;const details=document.createElement("p");details.className="muted";details.textContent=`Account name: ${b.holder} · Account number: ${b.number} · Branch: ${b.branch}`;const copy=document.createElement("button");copy.className="btn light";copy.textContent="COPY ACCOUNT NUMBER";copy.onclick=async()=>{try{await navigator.clipboard.writeText(b.number);copy.textContent="COPIED";}catch(e){alert("Copy is unavailable. Account number: "+b.number);}};card.append(title,details,copy);root.append(card);});}
-renderAdminBankAccounts();
-function parseCustomisationDetails(raw){if(typeof raw==="string"){try{return JSON.parse(raw);}catch(_){return {instructions:raw};}}return raw&&typeof raw==="object"?raw:{};}
-function appendCustomisationDetails(parent,raw){const d=parseCustomisationDetails(raw);const photoPaths=Array.isArray(d.photo_paths)?d.photo_paths:(d.photo_path?[d.photo_path]:[]);const textDetails={...d};delete textDetails.photo_path;delete textDetails.photo_paths;delete textDetails.photo_count;delete textDetails.photo_file_names;const detail=document.createElement("div");detail.className="muted";detail.style.marginTop="6px";if(Object.keys(textDetails).length)detail.textContent="Customisation: "+JSON.stringify(textDetails);else if(!photoPaths.length)detail.textContent="Customisation details were not provided.";parent.appendChild(detail);if(photoPaths.length){const photos=document.createElement("div");photos.style.marginTop="8px";const heading=document.createElement("strong");heading.textContent="Customer uploaded reference photo(s): ";photos.appendChild(heading);photoPaths.forEach((path,index)=>{const view=document.createElement("button");view.className="btn light";view.type="button";view.style.margin="4px";view.textContent="VIEW CUSTOMER PHOTO "+(index+1);view.onclick=()=>viewCustomerPhoto(path,view);const download=document.createElement("button");download.className="btn secondary";download.type="button";download.style.margin="4px";download.textContent="DOWNLOAD CUSTOMER PHOTO "+(index+1);download.onclick=()=>downloadCustomerPhoto(path,download,(Array.isArray(d.photo_file_names)?d.photo_file_names[index]:null));photos.append(view,download);});parent.appendChild(photos);if(Array.isArray(d.photo_file_names)&&d.photo_file_names.length){const names=document.createElement("div");names.className="muted";names.textContent="File name(s): "+d.photo_file_names.join(", ");parent.appendChild(names);}}}
-function storageFileName(path,fallback){const clean=String(path||"").split("?")[0],base=clean.split("/").pop()||fallback;return String(base).replace(/[^a-zA-Z0-9._-]/g,"_")||fallback;}
-async function openStorageFile(bucket,path,button,downloadName=null){const win=window.open("about:blank","_blank");if(!win){alert("Please allow pop-ups to open or download files.");return;}const old=button?.textContent;if(button){button.disabled=true;button.textContent=downloadName?"PREPARING DOWNLOAD...":"OPENING...";}try{const options=downloadName?{download:downloadName}:undefined;const {data,error}=await sb.storage.from(bucket).createSignedUrl(path,600,options);if(error)throw error;if(!data?.signedUrl)throw new Error("No secure file link was returned.");win.location.href=data.signedUrl;}catch(e){win.close();alert("Could not "+(downloadName?"download":"open")+" file: "+e.message+". Check the "+bucket+" bucket and admin read permissions.");}finally{if(button){button.disabled=false;button.textContent=old;}}}
-function viewCustomerPhoto(path,button){return openStorageFile("customer-photos",path,button);}
-function downloadCustomerPhoto(path,button,fileName){return openStorageFile("customer-photos",path,button,storageFileName(fileName||path,"customer-photo"));}
-function viewPaymentSlip(path,button){return openStorageFile("payment-slips",path,button);}
-function downloadPaymentSlip(path,button,fileName){return openStorageFile("payment-slips",path,button,storageFileName(fileName||path,"payment-slip"));}
-function showAdminSection(page,button){
- document.querySelectorAll("#dashboard .dashboard-page").forEach(section=>section.classList.toggle("active",section.dataset.page===page));
- document.querySelectorAll("#adminNav button").forEach(tab=>{const active=tab.dataset.page===page;tab.classList.toggle("active",active);tab.setAttribute("aria-selected",active?"true":"false");});
 
+<script>// ======================================
+// SUPABASE CONFIGURATION
+// ======================================
+
+const SUPABASE_URL =
+  "https://rouysaipjmzmvoegtign.supabase.co";
+
+const SUPABASE_ANON_KEY =
+  "sb_publishable_XmZ0RqmzN4uAEtAhJcFgMg_CQ-HWv2D";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+// ======================================
+// TABLE SETTINGS
+// ======================================
+
+const PRODUCT_TABLE = "store_products";
+const ORDER_TABLE = "zyra_orders";
+const PRODUCT_MEDIA_TABLE = "product_media";
+const PRODUCT_MEDIA_BUCKET = "product-media";
+
+let allOrders = [];
+let allProducts = [];
+
+// ======================================
+// HELPERS
+// ======================================
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[c]);
 }
-function showDashboard(show){el("loginPanel").classList.toggle("hidden",show);el("dashboard").classList.toggle("hidden",!show);el("logoutBtn").classList.toggle("hidden",!show);if(show)showAdminSection("overview");}
-function isAuthorisedAdmin(user){return String(user?.email||"").trim().toLowerCase()===ZYRA_ADMIN_EMAIL;}
-async function checkSession(){
- const message=el("loginMessage");
- if(!sb){message.textContent=supabaseInitError||"Supabase is unavailable. Please reload the page.";showDashboard(false);return;}
- try{
-  const {data,error}=await sb.auth.getSession();
-  if(error)throw error;
-  if(data?.session){
-   if(!isAuthorisedAdmin(data.session.user)){
-    await sb.auth.signOut();
-    showDashboard(false);
-    message.textContent="This account is not authorised to access the Zyra admin dashboard.";
+
+function money(value) {
+  return Number(value || 0).toLocaleString("en-LK");
+}
+
+function imageURL(value) {
+  if (!value) return "";
+
+  if (/^https?:\/\//i.test(value)) return value;
+
+  return supabaseClient.storage
+    .from("Product -image")
+    .getPublicUrl(value).data.publicUrl;
+}
+
+function productMediaURL(item) {
+  if (item.media_url && /^https?:\/\//i.test(item.media_url)) return item.media_url;
+  if (item.storage_path) {
+    return supabaseClient.storage.from(PRODUCT_MEDIA_BUCKET).getPublicUrl(item.storage_path).data.publicUrl;
+  }
+  return item.media_url || "";
+}
+
+function renderProductMedia(items) {
+  const container = document.getElementById("productMediaList");
+  if (!container) return;
+  container.replaceChildren();
+  if (!items || !items.length) {
+    container.innerHTML = '<span class="media-help">No additional gallery media uploaded yet.</span>';
     return;
-   }
-   showDashboard(true);
-   try{await refreshAll();message.textContent="";}
-   catch(loadError){console.error("Zyra admin data loading failed:",loadError);message.textContent="You are signed in, but some admin data could not load: "+(loadError?.message||String(loadError));}
-  }else showDashboard(false);
- }catch(error){
-  console.error("Zyra admin session check failed:",error);
-  message.textContent="Could not check your login session: "+(error?.message||String(error));
-  showDashboard(false);
- }
-}
-el("loginForm").addEventListener("submit",async e=>{
- e.preventDefault();
- e.stopPropagation();
- const form=e.currentTarget;
- const button=form.querySelector('button[type="submit"]');
- const message=el("loginMessage");
- const email=String(form.elements.email?.value||"").trim();
- const password=String(form.elements.password?.value||"");
- if(!email||!password){message.textContent="Enter both your email and password.";return;}
- if(!sb){message.textContent=supabaseInitError||"Supabase is unavailable. Check your internet connection and reload this page.";return;}
- const oldLabel=button?.textContent;
- if(button){button.disabled=true;button.textContent="SIGNING IN...";}
- message.textContent="Signing in...";
- try{
-  const {data,error}=await sb.auth.signInWithPassword({email,password});
-  if(error)throw error;
-  if(!data?.session)throw new Error("Login was not completed. Please try again.");
-  if(!isAuthorisedAdmin(data.session.user)){
-   await sb.auth.signOut();
-   showDashboard(false);
-   throw new Error("This email is not authorised for the Zyra admin dashboard. Please use the authorised admin email.");
   }
-  message.textContent="Login successful. Loading your admin dashboard...";
-  showDashboard(true);
-  try{await refreshAll();message.textContent="";}
-  catch(loadError){console.error("Zyra admin data loading failed after login:",loadError);message.textContent="You are signed in, but some admin data could not load: "+(loadError?.message||String(loadError));}
- }catch(error){
-  console.error("Zyra admin sign-in failed:",error);
-  message.textContent="Sign-in failed: "+(error?.message||String(error));
-  showDashboard(false);
- }finally{
-  if(button){button.disabled=false;button.textContent=oldLabel||"SIGN IN";}
- }
-});
-async function logout(){
- if(!sb){showDashboard(false);return;}
- try{const {error}=await sb.auth.signOut();if(error)throw error;el("loginMessage").textContent="You have been signed out.";}
- catch(error){console.error("Zyra admin sign-out failed:",error);el("loginMessage").textContent="Could not sign out: "+(error?.message||String(error));}
- showDashboard(false);
-}
-async function refreshAll(){
- if(!sb)throw new Error(supabaseInitError||"Supabase is unavailable.");
- await loadZyraHolidays();
- await Promise.all([loadOrders(),loadProducts(),loadExpenses()]);
-}
-
-// Reports have their own refresh handler and visible error reporting.
-async function refreshReport(){const button=el("refreshReportBtn");button.disabled=true;button.textContent="REFRESHING...";el("reportMessage").textContent="Refreshing sales, saved product costs and profit report...";try{await loadProducts();await loadOrders({quiet:true});await loadExpenses();el("reportMessage").textContent="Report refreshed. Missing historical item costs are estimated from each product's currently saved cost price; run the supplied SQL patch to save cost snapshots to order items.";}catch(e){el("reportMessage").textContent="Report refresh failed: "+e.message;}finally{button.disabled=false;button.textContent="REFRESH REPORT";}}
-async function loadOrders(options={}){
- if(loadingOrders)return;loadingOrders=true;if(!options.quiet)el("ordersMessage").textContent="Loading orders...";
- try{
-  const orders=[];let offset=0,batch=[];
-  do{const result=await sb.from("store_orders").select("*,store_order_items(*)").order("created_at",{ascending:false}).range(offset,offset+499);if(result.error)throw result.error;batch=result.data||[];orders.push(...batch);offset+=500;}while(batch.length===500);
-  orderCache=orders;
-  if(el("expenseOrder")){const selected=el("expenseOrder").value;el("expenseOrder").replaceChildren(new Option("No linked order",""));orders.forEach(o=>el("expenseOrder").add(new Option((o.order_number||o.id)+" · "+(o.customer_name||"Customer"),o.id)));el("expenseOrder").value=selected;}
-  const {data:costRows,error:costError}=await sb.from("zyra_product_costs").select("product_id,cost_price");
-  productCostMap=new Map((costRows||[]).map(x=>[x.product_id,Number(x.cost_price)]));
-  if(costError){console.warn("Product costs unavailable:",costError.message);el("reportMessage").textContent="Orders loaded, but product cost history is unavailable: "+costError.message;}
-  // Tracking is kept in zyra_orders and linked by store_order_id.
-  const ids=orders.map(o=>o.id).filter(Boolean);trackingCache=new Map();
-  for(let i=0;i<ids.length;i+=100){const part=ids.slice(i,i+100);const {data:tracks,error:trackError}=await sb.from("zyra_orders").select("tracking_id,courier,courier_method,courier_reference,status,location,note,estimated_delivery,delivery_area,courier_cost,store_order_id,handover_date,courier_estimated_delivery_date,updated_at").in("store_order_id",part);if(trackError){console.warn("Courier records could not be loaded:",trackError.message);continue;}(tracks||[]).forEach(t=>trackingCache.set(t.store_order_id,t));}
-  renderStatsAndReport(orders);renderOrders(orders);renderPayments(orders);renderManualOrders();
-  if(!options.quiet)el("ordersMessage").textContent=orders.length?"Orders loaded.":"No store orders have been placed yet.";
-  return orders;
- }catch(error){const msg="Could not load orders/report: "+(error.message||String(error));el("ordersMessage").textContent=msg;el("reportMessage").textContent=msg;el("paymentsMessage").textContent=msg;throw error;}finally{loadingOrders=false;}
-}
-function dateInRange(value){const from=el("reportDateFrom")?.value||"",to=el("reportDateTo")?.value||"",d=String(value||"").slice(0,10);return (!from||d>=from)&&(!to||d<=to);}
-function applyReportDateFilter(){renderStatsAndReport(orderCache);}
-function clearReportDateFilter(){el("reportDateFrom").value="";el("reportDateTo").value="";renderStatsAndReport(orderCache);}
-function renderStatsAndReport(orders){
- const filtered=(orders||[]).filter(o=>dateInRange(o.created_at));
- const valid=filtered.filter(o=>!["pending","cancelled"].includes(String(o.order_status||"pending").toLowerCase()));
- const pending=filtered.filter(o=>String(o.order_status||"pending").toLowerCase()==="pending").length;
- el("statOrders").textContent=filtered.length;
- el("statPending").textContent=pending;
- const sales=valid.reduce((sum,o)=>{
-  const discount=Number(o.discount_amount||0);
-  const subtotal=Number(o.subtotal_amount??(Number(o.total_amount||0)-Number(o.delivery_fee||0)+discount));
-  return sum+Math.max(0,subtotal-discount);
- },0);
- el("statSales").textContent=money(sales);
- const rows=new Map();
- let totalCost=0,totalGross=0,ordersWithCost=0,courierTotal=0,missingCostLines=0,unitemizedOrders=0;
- valid.forEach(o=>{
-  const orderItems=Array.isArray(o.store_order_items)?o.store_order_items:[];
-  let hasCost=orderItems.length>0;
-  if(!orderItems.length){unitemizedOrders++;hasCost=false;}
-  const itemSubtotal=orderItems.reduce((sum,i)=>sum+(Number(i.unit_price)||0)*(Number(i.quantity)||0),0);
-  const orderDiscount=Number(o.discount_amount||0);
-  orderItems.forEach(i=>{
-   const qty=Number(i.quantity||0),unitPrice=Number(i.unit_price||0);
-   const grossLineSales=unitPrice*qty;
-   const lineSales=grossLineSales-(itemSubtotal>0?orderDiscount*grossLineSales/itemSubtotal:0);
-   const key=i.product_id||i.product_name||("unknown-"+o.id);
-   const storedRaw=i.unit_cost_price;
-   const stored=storedRaw!==null&&storedRaw!==undefined&&Number.isFinite(Number(storedRaw))&&Number(storedRaw)>=0?Number(storedRaw):null;
-   const fallbackRaw=i.product_id&&productCostMap.has(i.product_id)?productCostMap.get(i.product_id):null;
-   const fallback=fallbackRaw!==null&&Number.isFinite(Number(fallbackRaw))&&Number(fallbackRaw)>=0?Number(fallbackRaw):null;
-   const cost=stored!==null?stored:fallback;
-   const estimated=stored===null&&fallback!==null;
-   const row=rows.get(key)||{name:i.product_name||"Product",qty:0,sales:0,cost:0,profit:0,hasCost:true,hasEstimate:false};
-   row.qty+=qty;row.sales+=lineSales;
-   if(cost===null){row.hasCost=false;hasCost=false;missingCostLines++;}
-   else{const lineCost=cost*qty;row.cost+=lineCost;row.profit+=lineSales-lineCost;totalCost+=lineCost;totalGross+=lineSales-lineCost;if(estimated)row.hasEstimate=true;}
-   rows.set(key,row);
+  items.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "media-item";
+    const url = productMediaURL(item);
+    const preview = item.media_type === "video"
+      ? document.createElement("video")
+      : document.createElement("img");
+    preview.src = url;
+    if (preview.tagName === "VIDEO") { preview.controls = true; preview.preload = "metadata"; }
+    else preview.alt = "Product gallery image";
+    const label = document.createElement("small");
+    label.textContent = (item.media_type || "image") + (item.is_primary ? " · Cover" : "");
+    if (item.media_type !== "video") {
+      const coverButton = document.createElement("button");
+      coverButton.type = "button";
+      coverButton.style.marginBottom = "5px";
+      coverButton.style.background = "#292522";
+      coverButton.textContent = item.is_primary ? "COVER IMAGE" : "SET AS COVER";
+      coverButton.disabled = Boolean(item.is_primary);
+      coverButton.addEventListener("click", () => setProductMediaCover(item));
+      card.append(preview, label, coverButton);
+    } else {
+      card.append(preview, label);
+    }
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = "REMOVE";
+    remove.addEventListener("click", () => deleteProductMedia(item));
+    card.appendChild(remove);
+    container.appendChild(card);
   });
-  if(hasCost)ordersWithCost++;
-  courierTotal+=Number((trackingCache.get(o.id)||{}).courier_cost||0);
- });
- const otherExpenses=(expenseCache||[]).filter(x=>dateInRange(x.expense_date)).reduce((sum,x)=>sum+Number(x.amount||0),0);
- const partial=missingCostLines>0||unitemizedOrders>0;
- const net=totalGross-courierTotal-otherExpenses;
- el("statCost").textContent=money(totalCost);
- el("statProfit").textContent=money(totalGross);
- el("statCourierCost").textContent=money(courierTotal);
- el("statExpenses").textContent=money(otherExpenses);
- el("statNetProfit").textContent=(partial?"PARTIAL · ":"")+money(net);
- el("statNetProfit").style.color=net>=0?"var(--green)":"var(--red)";
- el("statCostOrders").textContent=ordersWithCost+" / "+valid.length;
- const summary=el("profitSummary");summary.replaceChildren();
- [["Product sales",sales],["Product costs recorded",totalCost],["Gross profit (known costs)",totalGross],["Courier costs",courierTotal],["Other expenses",otherExpenses],[partial?"NET PROFIT (PARTIAL)":"NET PROFIT",net]].forEach(([label,value])=>{  const p=document.createElement("p");p.textContent=label+": "+money(value);if(label.startsWith("NET PROFIT"))p.style.fontWeight="bold";summary.append(p);
- });
- if(partial){
-  const warning=document.createElement("p");warning.className="message";
-  warning.textContent=[missingCostLines?missingCostLines+" sold item line(s) have no valid saved or estimated cost price.":"",unitemizedOrders?unitemizedOrders+" qualifying order(s) have no linked order-item rows.":"","Net profit is partial and may be overstated. Check order items and add missing product costs before relying on this figure."].filter(Boolean).join(" ");
-  summary.append(warning);
- }
- const body=el("profitReportBody");body.replaceChildren();
- if(!rows.size){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=5;td.textContent="No qualifying product sales in this date range.";tr.append(td);body.append(tr);}
- else rows.forEach(row=>{
-  const tr=document.createElement("tr");
-  [row.name,row.qty,money(row.sales),row.hasCost?money(row.cost)+(row.hasEstimate?" (estimated)":""):"Cost missing for some sales",row.hasCost?money(row.profit)+(row.hasEstimate?" (estimated)":""):"Incomplete cost history"].forEach(value=>{const td=document.createElement("td");td.textContent=value;tr.append(td);});
-  body.append(tr);
- });
+}
+
+async function loadProductMedia(productId) {
+  const container = document.getElementById("productMediaList");
+  if (!productId) {
+    renderProductMedia([]);
+    return;
+  }
+  if (container) container.textContent = "Loading gallery...";
+  const { data, error } = await supabaseClient
+    .from(PRODUCT_MEDIA_TABLE)
+    .select("*")
+    .eq("product_id", String(productId))
+    .order("is_primary", { ascending: false })
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: true });
+  if (error) {
+    console.error("Product media loading error:", error);
+    if (container) container.textContent = "Unable to load gallery media: " + error.message;
+    return;
+  }
+  renderProductMedia(data || []);
+}// ======================================
+// SET PRODUCT MEDIA AS COVER
+// ======================================
+
+async function setProductMediaCover(item) {
+  if (!item || !item.id || !item.product_id) {
+    alert("Invalid gallery media.");
+    return;
+  }
+
+  if (!confirm("Set this image as the product cover?")) return;
+
+  try {
+    // Only images can be cover images.
+    if (item.media_type === "video") {
+      alert("A video cannot be used as the cover image.");
+      return;
+    }
+
+    const { error: resetError } = await supabaseClient
+      .from(PRODUCT_MEDIA_TABLE)
+      .update({ is_primary: false })
+      .eq("product_id", String(item.product_id));
+
+    if (resetError) throw resetError;
+
+    const { error: updateError } = await supabaseClient
+      .from(PRODUCT_MEDIA_TABLE)
+      .update({ is_primary: true })
+      .eq("id", item.id)
+      .eq("product_id", String(item.product_id));
+
+    if (updateError) throw updateError;
+
+    await loadProductMedia(item.product_id);
+
+    alert("Cover image updated successfully.");
+
+  } catch (error) {
+    console.error("Cover image error:", error);
+    alert("Unable to update cover image: " + error.message);
+  }
 }
 
 
-function renderOrders(orders){const root=el("ordersList");root.replaceChildren();if(!orders.length){root.textContent="No store orders have been placed yet.";return;}orders.forEach(order=>{
- const card=document.createElement("article");card.className="order-card";const h=document.createElement("div");h.className="topline";const title=document.createElement("h3");title.textContent=(order.order_number||order.id)+" · "+(order.customer_name||"Customer");const total=document.createElement("strong");total.textContent=money(order.total_amount);h.append(title,total);card.append(h);
- const info=document.createElement("p");info.className="muted";info.textContent=`${order.phone||""} · ${order.email||"No email"} · ${order.city||""} · ${order.payment_method||""} · ${order.created_at?new Date(order.created_at).toLocaleString():""}`;card.append(info);
- const address=document.createElement("p");address.textContent="Delivery: "+(order.delivery_address||"Not provided");card.append(address);if(order.customer_notes){const note=document.createElement("p");note.textContent="Order notes: "+order.customer_notes;card.append(note);}
- const items=order.store_order_items||[],itemBox=document.createElement("div");itemBox.style.margin="12px 0";if(!items.length)itemBox.textContent="No product items linked to this order.";else items.forEach(it=>{const line=document.createElement("div");line.className="itemline";const savedCost=it.unit_cost_price!==null&&it.unit_cost_price!==undefined?Number(it.unit_cost_price):null;const fallbackCost=it.product_id&&productCostMap.has(it.product_id)?productCostMap.get(it.product_id):null;const unitCost=savedCost!==null?savedCost:fallbackCost;const estimated=savedCost===null&&fallbackCost!==null;line.textContent=`${it.product_name} × ${it.quantity} — Selling: ${money(Number(it.unit_price)*Number(it.quantity))} · Cost: ${unitCost===null?"Not recorded":money(unitCost*Number(it.quantity))+(estimated?" (current estimate)":"")} · Profit: ${unitCost===null?"Pending cost history":money((Number(it.unit_price)-unitCost)*Number(it.quantity))+(estimated?" (estimated)":"")}`;if(it.is_customised&&it.customisation_details)appendCustomisationDetails(line,it.customisation_details);itemBox.append(line);});card.append(itemBox);
- const attachmentBox=document.createElement("div");attachmentBox.className="subpanel";const attachmentTitle=document.createElement("strong");attachmentTitle.textContent="Customer payment slip";attachmentBox.append(attachmentTitle);if(order.payment_slip_path){const fileInfo=document.createElement("p");fileInfo.className="muted";fileInfo.textContent=order.payment_slip_file_name||"Payment slip uploaded";attachmentBox.append(fileInfo);const fileActions=document.createElement("div");fileActions.className="actions";const viewSlip=document.createElement("button");viewSlip.className="btn light";viewSlip.type="button";viewSlip.textContent="VIEW PAYMENT SLIP";viewSlip.onclick=()=>viewPaymentSlip(order.payment_slip_path,viewSlip);const downloadSlip=document.createElement("button");downloadSlip.className="btn secondary";downloadSlip.type="button";downloadSlip.textContent="DOWNLOAD PAYMENT SLIP";downloadSlip.onclick=()=>downloadPaymentSlip(order.payment_slip_path,downloadSlip,order.payment_slip_file_name);fileActions.append(viewSlip,downloadSlip);attachmentBox.append(fileActions);}else{const noSlip=document.createElement("p");noSlip.className="muted";noSlip.textContent=String(order.payment_method||"").toLowerCase().includes("cod")?"Cash on delivery — no payment slip expected.":"No customer payment slip is attached to this order.";attachmentBox.append(noSlip);}card.append(attachmentBox);
- const track=trackingCache.get(order.id)||{};const courierBox=document.createElement("div");courierBox.className="subpanel";const ct=document.createElement("strong");ct.textContent="Courier / Tracking Details";courierBox.append(ct);const grid=document.createElement("div");grid.className="row";
- const courier=makeSelect("Courier company",["Not selected","Straightway Couriers","Royal Express","Speed Post","Self pickup"],track.courier||"Not selected");const area=makeSelect("Delivery area",["Not selected","Colombo 1–15","Colombo suburbs","Outside Colombo"],track.delivery_area||"Not selected");const ref=makeInput("Courier reference",track.courier_reference||"");const tracking=makeInput("Tracking ID",track.tracking_id||"");const trackStatus=makeSelect("Courier status",["Pending","Processing","Picked up","In transit","Out for delivery","Delivered","Delivery failed","Returned"],track.status||"Pending");const location=makeInput("Current tracking location",track.location||"");const estimated=makeInput("Estimated delivery (date / note)",track.estimated_delivery||"");const note=makeInput("Courier update / note",track.note||"");const actualCost=makeInput("Actual courier cost paid by Zyra (LKR)",track.courier_cost??0);actualCost.input.type="number";actualCost.input.min="0";actualCost.input.step="0.01";const customerFee=makeInput("Delivery fee charged to customer (LKR)",order.delivery_fee??0);customerFee.input.type="number";customerFee.input.min="0";customerFee.input.step="0.01";const rateBtn=document.createElement("button");rateBtn.type="button";rateBtn.className="btn light";rateBtn.textContent="APPLY SUGGESTED CUSTOMER RATE";rateBtn.onclick=()=>{const rate=deliveryRate(courier.input.value,area.input.value);if(rate===null){alert("No automatic rate is set for this courier and area. Enter the customer delivery fee manually.");return;}customerFee.input.value=rate;};[courier,area,ref,tracking,trackStatus,location,estimated,note,actualCost,customerFee].forEach(x=>grid.append(x.wrap));courierBox.append(grid,rateBtn);
- const saveTrack=document.createElement("button");saveTrack.className="btn";saveTrack.type="button";saveTrack.textContent="SAVE COURIER DETAILS";saveTrack.onclick=()=>saveCourierDetails(order.id,{courier:courier.input.value==="Not selected"?"":courier.input.value,delivery_area:area.input.value,courier_reference:ref.input.value.trim(),tracking_id:tracking.input.value.trim(),status:trackStatus.input.value,location:location.input.value.trim(),estimated_delivery:estimated.input.value.trim(),note:note.input.value.trim(),courier_cost:Number(actualCost.input.value||0),customer_delivery_fee:Number(customerFee.input.value||0)},saveTrack);courierBox.append(saveTrack);const trackMsg=document.createElement("p");trackMsg.className="message";courierBox.append(trackMsg);card.append(courierBox);
- const actions=document.createElement("div");actions.className="actions";const status=makeSelect("Order status",["pending","confirmed","processing","shipped","completed","cancelled"],order.order_status||"pending");const save=document.createElement("button");save.className="btn";save.type="button";save.textContent="UPDATE ORDER STATUS";save.onclick=()=>updateOrderStatus(order.id,status.input.value,save);const invoice=document.createElement("button");invoice.className="btn secondary";invoice.type="button";invoice.textContent="PRINT INVOICE";invoice.onclick=()=>printInvoice(order,trackingCache.get(order.id)||{});const del=document.createElement("button");del.className="btn danger";del.type="button";del.textContent="DELETE ORDER";del.onclick=()=>deleteOrder(order.id,order.order_number||order.id,del);actions.append(status.wrap,save,invoice,del);card.append(actions);root.append(card);
- });}
-function makeInput(label,value){const wrap=document.createElement("div");wrap.className="field";const l=document.createElement("label");l.textContent=label;const input=document.createElement("input");input.value=value||"";input.placeholder=label;wrap.append(l,input);return {wrap,input};}
-function makeSelect(label,values,value){const wrap=document.createElement("div");wrap.className="field";const l=document.createElement("label");l.textContent=label;const input=document.createElement("select");values.forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;input.append(o);});input.value=value||values[0];wrap.append(l,input);return {wrap,input};}
-async function deleteOrder(id,displayName,button){
- if(!confirm("Delete order "+displayName+" permanently? This will delete its order items and courier record too. This action cannot be undone."))return;
- button.disabled=true;const old=button.textContent;button.textContent="DELETING...";
- try{
-  // Keep the existing courier relationship and use the confirmed order_id
-  // foreign key for store_order_items.
-  const {error:courierError}=await sb.from("zyra_orders").delete().eq("store_order_id",id);
-  if(courierError)throw new Error("Could not remove courier record: "+courierError.message);
+// ======================================
+// DELETE PRODUCT MEDIA
+// ======================================
 
-  const {error:itemError}=await sb.from("store_order_items").delete().eq("order_id",id);
-  if(itemError)throw new Error("Could not remove order items: "+itemError.message);
+async function deleteProductMedia(item) {
+  if (!item || !item.id) {
+    alert("Invalid gallery item.");
+    return;
+  }
 
-  const {data,error}=await sb.from("store_orders").delete().eq("id",id).select("id");
-  if(error)throw error;
-  if(!data||!data.length)throw new Error("No order was deleted. Check the admin DELETE policy on store_orders, store_order_items and zyra_orders.");
+  if (!confirm("Remove this gallery media?")) return;
 
-  alert("Order deleted successfully.");
+  try {
+    const { error } = await supabaseClient
+      .from(PRODUCT_MEDIA_TABLE)
+      .delete()
+      .eq("id", item.id)
+      .eq("product_id", String(item.product_id));
+
+    if (error) throw error;
+
+    if (item.storage_path) {
+      const { error: storageError } = await supabaseClient
+        .storage
+        .from(PRODUCT_MEDIA_BUCKET)
+        .remove([item.storage_path]);
+
+      if (storageError) {
+        console.warn("Storage cleanup warning:", storageError);
+      }
+    }
+
+    await loadProductMedia(item.product_id);
+
+    alert("Gallery media removed.");
+
+  } catch (error) {
+    console.error("Delete gallery media error:", error);
+    alert("Unable to remove media: " + error.message);
+  }
+}
+
+
+// ======================================
+// UPLOAD PRODUCT GALLERY MEDIA
+// ======================================
+
+async function uploadProductMedia(productId, files) {
+  if (!productId) {
+    alert("Save the product before uploading gallery media.");
+    return;
+  }
+
+  if (!files || !files.length) return;
+
+  const allowedTypes = [
+    "image/jpeg",
+    "image/png",
+    "image/webp",
+    "image/gif",
+    "video/mp4",
+    "video/webm",
+    "video/quicktime"
+  ];
+
+  const maxSize = 50 * 1024 * 1024;
+
+  for (const file of files) {
+    if (!allowedTypes.includes(file.type)) {
+      alert("Unsupported file type: " + file.name);
+      return;
+    }
+
+    if (file.size > maxSize) {
+      alert(file.name + " exceeds the 50 MB limit.");
+      return;
+    }
+  }
+
+  try {
+    const { data: existing, error: existingError } =
+      await supabaseClient
+        .from(PRODUCT_MEDIA_TABLE)
+        .select("id")
+        .eq("product_id", String(productId));
+
+    if (existingError) throw existingError;
+
+    let sortOrder = (existing || []).length;
+
+    for (const file of files) {
+      const extension = file.name.split(".").pop().toLowerCase();
+
+      const safeName = file.name
+        .replace(/\.[^/.]+$/, "")
+        .replace(/[^a-zA-Z0-9_-]/g, "-")
+        .slice(0, 50);
+
+      const storagePath =
+        String(productId) + "/" +
+        Date.now() + "-" +
+        Math.random().toString(36).slice(2, 9) +
+        "-" + safeName + "." + extension;
+
+      const { error: uploadError } = await supabaseClient
+        .storage
+        .from(PRODUCT_MEDIA_BUCKET)
+        .upload(storagePath, file, {
+          cacheControl: "3600",
+          upsert: false,
+          contentType: file.type
+        });
+
+      if (uploadError) throw uploadError;
+
+      const { error: insertError } = await supabaseClient
+        .from(PRODUCT_MEDIA_TABLE)
+        .insert({
+          product_id: String(productId),
+          storage_path: storagePath,
+          media_type: file.type.startsWith("video/")
+            ? "video"
+            : "image",
+          is_primary: false,
+          sort_order: sortOrder
+        });
+
+      if (insertError) {
+        await supabaseClient.storage
+          .from(PRODUCT_MEDIA_BUCKET)
+          .remove([storagePath]);
+
+        throw insertError;
+      }
+
+      sortOrder++;
+    }
+
+    await loadProductMedia(productId);
+
+    alert("Gallery media uploaded successfully.");
+
+  } catch (error) {
+    console.error("Gallery upload error:", error);
+    alert("Upload failed: " + error.message);
+  }
+}
+
+
+// ======================================
+// DASHBOARD NAVIGATION
+// ======================================
+
+function showPanel(panelId, button) {
+  document.querySelectorAll(".panel").forEach(panel => {
+    panel.classList.remove("active");
+  });
+
+  const selectedPanel = document.getElementById(panelId);
+
+  if (!selectedPanel) return;
+
+  selectedPanel.classList.add("active");
+
+  document.querySelectorAll(".sidebar button").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  if (button) button.classList.add("active");
+
+  const titles = {
+    overview: "Dashboard",
+    products: "Products",
+    orders: "All Orders",
+    payments: "Payment Verification",
+    manual: "WhatsApp Orders",
+    invoices: "Invoices"
+  };
+
+  document.getElementById("pageTitle").textContent =
+    titles[panelId] || "Admin Dashboard";
+
+  if (panelId === "products") loadProducts();
+  if (panelId === "orders") displayOrders();
+  if (panelId === "payments") displayPaymentVerification();
+  if (panelId === "invoices") displayInvoices();
+}
+
+
+// ======================================
+// LOGIN
+// ======================================
+
+document.getElementById("loginForm").addEventListener(
+  "submit",
+  async function(event) {
+    event.preventDefault();
+
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    const message = document.getElementById("loginMessage");
+
+    message.textContent = "Signing in...";
+
+    try {
+      const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) throw error;
+
+      const user = data.user;
+
+      if (!user) {
+        throw new Error("Unable to identify the logged-in user.");
+      }
+
+      // Verify the user is an authorized Zyra administrator.
+      const { data: adminRecord, error: adminError } =
+        await supabaseClient
+          .from("admin_users")
+          .select("*")
+          .eq("user_id", user.id)
+          .maybeSingle();
+
+      if (adminError) throw adminError;
+
+      if (!adminRecord) {
+        await supabaseClient.auth.signOut();
+        throw new Error("This account is not authorized as an admin.");
+      }
+
+      message.textContent = "";
+
+      await openDashboard();
+
+    } catch (error) {
+      console.error("Login error:", error);
+      message.textContent = error.message;
+    }
+  }
+);
+
+
+// ======================================
+// OPEN ADMIN DASHBOARD
+// ======================================
+
+async function openDashboard() {
+  document.getElementById("loginScreen").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+
+  await refreshDashboard();
+}
+
+
+// ======================================
+// LOGOUT
+// ======================================
+
+async function logout() {
+  if (!confirm("Are you sure you want to log out?")) return;
+
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    alert("Logout error: " + error.message);
+    return;
+  }
+
+  document.getElementById("dashboard").classList.add("hidden");
+  document.getElementById("loginScreen").classList.remove("hidden");
+
+  document.getElementById("loginPassword").value = "";
+  document.getElementById("loginMessage").textContent = "";
+}
+
+
+// ======================================
+// CHECK EXISTING LOGIN SESSION
+// ======================================
+
+async function checkAdminSession() {
+  try {
+    const { data, error } = await supabaseClient.auth.getSession();
+
+    if (error) throw error;
+
+    const session = data.session;
+
+    if (!session) {
+      document.getElementById("dashboard").classList.add("hidden");
+      document.getElementById("loginScreen").classList.remove("hidden");
+      return;
+    }
+
+    const { data: adminRecord, error: adminError } =
+      await supabaseClient
+        .from("admin_users")
+        .select("*")
+        .eq("user_id", session.user.id)
+        .maybeSingle();
+
+    if (adminError) throw adminError;
+
+    if (!adminRecord) {
+      await supabaseClient.auth.signOut();
+
+      document.getElementById("dashboard").classList.add("hidden");
+      document.getElementById("loginScreen").classList.remove("hidden");
+
+      document.getElementById("loginMessage").textContent =
+        "This account is not authorized as an admin.";
+
+      return;
+    }
+
+    await openDashboard();
+
+  } catch (error) {
+    console.error("Session verification error:", error);
+
+    document.getElementById("dashboard").classList.add("hidden");
+    document.getElementById("loginScreen").classList.remove("hidden");
+  }
+}
+
+
+// ======================================
+// AUTH STATE LISTENER
+// ======================================
+
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  if (event === "SIGNED_OUT" || !session) {
+    document.getElementById("dashboard").classList.add("hidden");
+    document.getElementById("loginScreen").classList.remove("hidden");
+  }
+});/* =========================================================
+   PART 3 — PRODUCT MANAGEMENT
+========================================================= */
+
+async function loadProducts() {
+  const table = document.getElementById("productTable");
+
+  if (table) {
+    table.innerHTML = `
+      <tr>
+        <td colspan="6">Loading products...</td>
+      </tr>
+    `;
+  }
+
+  const { data, error } = await supabaseClient
+    .from(PRODUCT_TABLE)
+    .select("*");
+
+  if (error) {
+    console.error("Product loading error:", error);
+
+    if (table) {
+      table.innerHTML = `
+        <tr>
+          <td colspan="6">Unable to load products: ${escapeHTML(error.message)}</td>
+        </tr>
+      `;
+    }
+    return;
+  }
+
+  allProducts = data || [];
+  displayProducts();
+  updateProductCount();
+}
+
+
+function displayProducts() {
+  const table = document.getElementById("productTable");
+  if (!table) return;
+
+  if (!allProducts.length) {
+    table.innerHTML = `
+      <tr>
+        <td colspan="6">No products found.</td>
+      </tr>
+    `;
+    return;
+  }
+
+  table.innerHTML = allProducts.map(product => {
+    const productId = escapeHTML(product.id || "");
+    const name = escapeHTML(product.name || "Unnamed product");
+    const category = escapeHTML(product.category || "Uncategorised");
+    const price = money(product.price || 0);
+    const active = product.is_active === false ? "Inactive" : "Active";
+
+    const image = product.image_url
+      ? `<img
+           src="${escapeHTML(imageURL(product.image_url))}"
+           alt="${name}"
+           style="width:55px;height:55px;object-fit:cover;border-radius:8px;"
+         >`
+      : "No image";
+
+    return `
+      <tr>
+        <td>${image}</td>
+        <td>${name}</td>
+        <td>${category}</td>
+        <td>${price}</td>
+        <td>${active}</td>
+        <td>
+          <button
+            type="button"
+            class="btn btn-secondary"
+            onclick="editProduct('${productId}')"
+          >EDIT</button>
+
+          <button
+            type="button"
+            class="btn btn-danger"
+            onclick="deleteProduct('${productId}')"
+          >DELETE</button>
+        </td>
+      </tr>
+    `;
+  }).join("");
+}
+
+
+function updateProductCount() {
+  const count = document.getElementById("totalProducts");
+
+  if (count) {
+    count.textContent = allProducts.length;
+  }
+}
+
+
+function resetProductForm() {
+  const form = document.getElementById("productForm");
+  if (form) form.reset();
+
+  const productId = document.getElementById("productId");
+  if (productId) productId.value = "";
+
+  const message = document.getElementById("productMessage");
+  if (message) message.textContent = "";
+
+  const mediaList = document.getElementById("productMediaList");
+  if (mediaList) {
+    mediaList.innerHTML = `
+      <p class="muted">Save the product first to upload gallery images.</p>
+    `;
+  }
+}
+
+
+function editProduct(id) {
+  const product = allProducts.find(
+    item => String(item.id) === String(id)
+  );
+
+  if (!product) {
+    alert("Product not found.");
+    return;
+  }
+
+  document.getElementById("productId").value = product.id || "";
+  document.getElementById("productName").value = product.name || "";
+  document.getElementById("productPrice").value = product.price ?? "";
+  document.getElementById("productCategory").value = product.category || "";
+  document.getElementById("productImage").value = product.image_url || "";
+  document.getElementById("productDescription").value =
+    product.description || "";
+
+  document.getElementById("productActive").value =
+    product.is_active === false ? "false" : "true";
+
+  const message = document.getElementById("productMessage");
+  if (message) {
+    message.textContent = "Editing: " + (product.name || "Product");
+  }
+
+  showPanel("products");
+
+  loadProductMedia(product.id);
+
+  document.getElementById("productForm")?.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+
+async function saveProduct(event) {
+  event.preventDefault();
+
+  const message = document.getElementById("productMessage");
+  const submitButton = document.querySelector(
+    '#productForm button[type="submit"]'
+  );
+
+  const productId = document.getElementById("productId").value.trim();
+  const name = document.getElementById("productName").value.trim();
+  const priceValue = document.getElementById("productPrice").value;
+  const category = document.getElementById("productCategory").value.trim();
+  const image = document.getElementById("productImage").value.trim();
+  const description = document.getElementById("productDescription").value.trim();
+  const activeValue = document.getElementById("productActive").value;
+
+  if (!name) {
+    if (message) message.textContent = "Please enter a product name.";
+    return;
+  }
+
+  const price = Number(priceValue);
+
+  if (!Number.isFinite(price) || price < 0) {
+    if (message) message.textContent = "Please enter a valid product price.";
+    return;
+  }
+
+  const productData = {
+    name,
+    price,
+    category,
+    image_url: image || null,
+    description,
+    is_active: activeValue !== "false"
+  };
+
+  if (submitButton) {
+    submitButton.disabled = true;
+    submitButton.textContent = "SAVING...";
+  }
+
+  if (message) message.textContent = "Saving product...";
+
+  try {
+    let result;
+
+    if (productId) {
+      result = await supabaseClient
+        .from(PRODUCT_TABLE)
+        .update(productData)
+        .eq("id", productId)
+        .select()
+        .single();
+    } else {
+      result = await supabaseClient
+        .from(PRODUCT_TABLE)
+        .insert(productData)
+        .select()
+        .single();
+    }
+
+    if (result.error) {
+      throw result.error;
+    }
+
+    const savedProduct = result.data;
+
+    /*
+      Upload gallery files only after the product has an ID.
+      The gallery uploader is defined in the previous code part.
+    */
+    const mediaInput = document.getElementById("productMediaFiles");
+    const selectedFiles = mediaInput
+      ? Array.from(mediaInput.files || [])
+      : [];
+
+    if (selectedFiles.length) {
+      await uploadProductMedia(savedProduct.id, selectedFiles);
+      mediaInput.value = "";
+    }
+
+    if (message) {
+      message.textContent = productId
+        ? "Product updated successfully."
+        : "Product added successfully.";
+    }
+
+    await loadProducts();
+
+    if (savedProduct.id) {
+      await loadProductMedia(savedProduct.id);
+    }
+
+    document.getElementById("productId").value = savedProduct.id;
+
+  } catch (error) {
+    console.error("Save product error:", error);
+
+    if (message) {
+      message.textContent = "Unable to save product: " + error.message;
+    }
+
+  } finally {
+    if (submitButton) {
+      submitButton.disabled = false;
+      submitButton.textContent = "SAVE PRODUCT";
+    }
+  }
+}
+
+
+async function deleteProduct(id) {
+  const product = allProducts.find(
+    item => String(item.id) === String(id)
+  );
+
+  if (!product) {
+    alert("Product not found.");
+    return;
+  }
+
+  const confirmed = confirm(
+    `Are you sure you want to delete "${product.name}"?`
+  );
+
+  if (!confirmed) return;
+
+  const { error } = await supabaseClient
+    .from(PRODUCT_TABLE)
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+    console.error("Delete product error:", error);
+    alert("Unable to delete product: " + error.message);
+    return;
+  }
+
+  const message = document.getElementById("productMessage");
+  if (message) message.textContent = "Product deleted successfully.";
+
+  await loadProducts();
+}
+
+
+/* Connect the existing product form */
+document.getElementById("productForm")?.addEventListener(
+  "submit",
+  saveProduct
+);
+
+
+/* Load gallery when a product is selected */
+document.getElementById("productMediaFiles")?.addEventListener(
+  "change",
+  function () {
+    const productId = document.getElementById("productId")?.value;
+
+    if (!productId && this.files.length) {
+      const message = document.getElementById("productMessage");
+
+      if (message) {
+        message.textContent =
+          "Save the product first, then upload its gallery images.";
+      }
+
+      this.value = "";
+    }
+  }
+);/* =========================================================
+   PART 4 — WEBSITE ORDER MANAGEMENT
+========================================================= */
+
+const ORDER_STATUSES = [
+  "Pending",
+  "Payment Verification",
+  "Processing",
+  "Confirmed",
+  "Preparing",
+  "Dispatched",
+  "Out for Delivery",
+  "Delivered",
+  "Cancelled"
+];
+
+
+async function loadOrders() {
+  const table = document.getElementById("orderTable");
+
+  if (table) {
+    table.innerHTML = `
+      <tr>
+        <td colspan="8">Loading orders...</td>
+      </tr>
+    `;
+  }
+
+  const { data, error } = await supabaseClient
+    .from(ORDER_TABLE)
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("Order loading error:", error);
+
+    if (table) {
+      table.innerHTML = `
+        <tr>
+          <td colspan="8">Unable to load orders: ${escapeHTML(error.message)}</td>
+        </tr>
+      `;
+    }
+
+    return;
+  }
+
+  allOrders = data || [];
+
+  displayOrders();
+  displayRecentOrders();
+  updateOrderMetrics();
+}
+
+
+function getOrderNumber(order) {
+  return (
+    order.order_number ||
+    order.order_id ||
+    order.id ||
+    "N/A"
+  );
+}
+
+
+function getCustomerName(order) {
+  return (
+    order.customer_name ||
+    order.full_name ||
+    order.name ||
+    "Customer"
+  );
+}
+
+
+function getCustomerPhone(order) {
+  return (
+    order.phone ||
+    order.customer_phone ||
+    order.contact_number ||
+    "N/A"
+  );
+}
+
+
+function getOrderTotal(order) {
+  return Number(
+    order.total_amount ??
+    order.total ??
+    order.grand_total ??
+    0
+  );
+}
+
+
+function getOrderStatus(order) {
+  return order.status || "Pending";
+}
+
+
+function formatDate(value) {
+  if (!value) return "N/A";
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) return "N/A";
+
+  return date.toLocaleString("en-LK", {
+    year: "numeric",
+    month: "short",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit"
+  });
+}
+
+
+function displayOrders() {
+  const table = document.getElementById("orderTable");
+  if (!table) return;
+
+  const searchValue = (
+    document.getElementById("orderSearch")?.value || ""
+  ).toLowerCase().trim();
+
+  const filteredOrders = allOrders.filter(order => {
+    const searchable = [
+      getOrderNumber(order),
+      getCustomerName(order),
+      getCustomerPhone(order),
+      getOrderStatus(order),
+      order.payment_method || "",
+      order.payment_status || ""
+    ].join(" ").toLowerCase();
+
+    return searchable.includes(searchValue);
+  });
+
+  if (!filteredOrders.length) {
+    table.innerHTML = `
+      <tr>
+        <td colspan="8">No matching orders found.</td>
+      </tr>
+    `;
+    return;
+  }
+
+  table.innerHTML = filteredOrders.map(order => {
+    const id = escapeHTML(String(order.id || ""));
+    const orderNumber = escapeHTML(String(getOrderNumber(order)));
+    const customer = escapeHTML(String(getCustomerName(order)));
+    const phone = escapeHTML(String(getCustomerPhone(order)));
+    const status = getOrderStatus(order);
+    const total = money(getOrderTotal(order));
+    const date = escapeHTML(formatDate(order.created_at));
+
+    const statusOptions = ORDER_STATUSES.map(option => `
+      <option
+        value="${escapeHTML(option)}"
+        ${option === status ? "selected" : ""}
+      >${escapeHTML(option)}</option>
+    `).join("");
+
+    return `
+      <tr>
+        <td>${orderNumber}</td>
+        <td>${customer}</td>
+        <td>${phone}</td>
+        <td>${total}</td>
+        <td>${escapeHTML(order.payment_method || "N/A")}</td>
+        <td>
+          <select
+            onchange="updateOrderStatus('${id}', this.value)"
+          >
+            ${statusOptions}
+          </select>
+        </td>
+        <td>${date}</td>
+        <td>
+          <button
+            type="button"
+            class="btn btn-secondary"
+            onclick="viewOrderDetails('${id}')"
+          >VIEW</button>
+        </td>
+      </tr>
+    `;
+  }).join("");
+}
+
+
+function displayRecentOrders() {
+  const table = document.getElementById("recentOrders");
+  if (!table) return;
+
+  const recent = [...allOrders].slice(0, 5);
+
+  if (!recent.length) {
+    table.innerHTML = `
+      <tr>
+        <td colspan="5">No recent orders.</td>
+      </tr>
+    `;
+    return;
+  }
+
+  table.innerHTML = recent.map(order => `
+    <tr>
+      <td>${escapeHTML(String(getOrderNumber(order)))}</td>
+      <td>${escapeHTML(String(getCustomerName(order)))}</td>
+      <td>${money(getOrderTotal(order))}</td>
+      <td>${escapeHTML(String(getOrderStatus(order)))}</td>
+      <td>${escapeHTML(formatDate(order.created_at))}</td>
+    </tr>
+  `).join("");
+}
+
+
+function updateOrderMetrics() {
+  const total = document.getElementById("totalOrders");
+  const pending = document.getElementById("pendingOrders");
+  const revenue = document.getElementById("totalRevenue");
+
+  if (total) {
+    total.textContent = allOrders.length;
+  }
+
+  if (pending) {
+    pending.textContent = allOrders.filter(order => {
+      const status = String(getOrderStatus(order)).toLowerCase();
+
+      return [
+        "pending",
+        "payment verification",
+        "processing"
+      ].includes(status);
+    }).length;
+  }
+
+  if (revenue) {
+    const totalRevenue = allOrders
+      .filter(order => {
+        const status = String(getOrderStatus(order)).toLowerCase();
+        return status !== "cancelled";
+      })
+      .reduce((sum, order) => sum + getOrderTotal(order), 0);
+
+    revenue.textContent = money(totalRevenue);
+  }
+}
+
+
+async function updateOrderStatus(id, newStatus) {
+  if (!ORDER_STATUSES.includes(newStatus)) {
+    alert("Invalid order status.");
+    await loadOrders();
+    return;
+  }
+
+  const order = allOrders.find(
+    item => String(item.id) === String(id)
+  );
+
+  if (!order) {
+    alert("Order not found.");
+    await loadOrders();
+    return;
+  }
+
+  const previousStatus = getOrderStatus(order);
+
+  const { error } = await supabaseClient
+    .from(ORDER_TABLE)
+    .update({
+      status: newStatus
+    })
+    .eq("id", id);
+
+  if (error) {
+    console.error("Order status update error:", error);
+    alert("Unable to update order status: " + error.message);
+    await loadOrders();
+    return;
+  }
+
+  order.status = newStatus;
+
+  displayOrders();
+  displayRecentOrders();
+  updateOrderMetrics();
+
+  alert(
+    `Order ${getOrderNumber(order)} updated from "${previousStatus}" to "${newStatus}".`
+  );
+}
+
+
+function viewOrderDetails(id) {
+  const order = allOrders.find(
+    item => String(item.id) === String(id)
+  );
+
+  if (!order) {
+    alert("Order not found.");
+    return;
+  }
+
+  const details = [
+    `Order: ${getOrderNumber(order)}`,
+    `Customer: ${getCustomerName(order)}`,
+    `Phone: ${getCustomerPhone(order)}`,
+    `Status: ${getOrderStatus(order)}`,
+    `Payment method: ${order.payment_method || "N/A"}`,
+    `Payment status: ${order.payment_status || "N/A"}`,
+    `Total: ${money(getOrderTotal(order))}`,
+    `Date: ${formatDate(order.created_at)}`,
+    `Address: ${order.address || order.delivery_address || "N/A"}`,
+    `District: ${order.district || "N/A"}`,
+    `Town: ${order.town || "N/A"}`,
+    `Notes: ${order.customer_note || order.notes || "N/A"}`
+  ];
+
+  alert(details.join("\n"));
+}
+
+
+/* Connect the existing order search field */
+document.getElementById("orderSearch")?.addEventListener(
+  "input",
+  displayOrders
+);/* =========================================================
+   PART 5 — PAYMENT VERIFICATION
+========================================================= */
+
+function getPaymentStatus(order) {
+  return (
+    order.payment_status ||
+    order.payment_verification_status ||
+    "Pending"
+  );
+}
+
+
+function getPaymentSlip(order) {
+  return (
+    order.payment_slip_path ||
+    order.payment_slip ||
+    order.slip_url ||
+    ""
+  );
+}
+
+
+function getPaymentReference(order) {
+  return (
+    order.payment_reference ||
+    order.reference_number ||
+    order.bank_reference ||
+    "N/A"
+  );
+}
+
+
+function getPaymentStorageURL(path) {
+  if (!path) return "";
+
+  if (/^https?:\/\//i.test(path)) {
+    return path;
+  }
+
+  const { data } = supabaseClient.storage
+    .from("payment-slips")
+    .getPublicUrl(path);
+
+  return data?.publicUrl || "";
+}
+
+
+function updatePaymentCounters() {
+  const pending = document.getElementById("paymentsPendingCount");
+  const verified = document.getElementById("paymentsVerifiedCount");
+  const rejected = document.getElementById("paymentsRejectedCount");
+
+  const pendingCount = allOrders.filter(order => {
+    return getPaymentStatus(order).toLowerCase() === "pending";
+  }).length;
+
+  const verifiedCount = allOrders.filter(order => {
+    return getPaymentStatus(order).toLowerCase() === "verified";
+  }).length;
+
+  const rejectedCount = allOrders.filter(order => {
+    return getPaymentStatus(order).toLowerCase() === "rejected";
+  }).length;
+
+  if (pending) pending.textContent = pendingCount;
+  if (verified) verified.textContent = verifiedCount;
+  if (rejected) rejected.textContent = rejectedCount;
+}
+
+
+function displayPaymentVerifications() {
+  const table = document.getElementById("paymentVerificationTable");
+  if (!table) return;
+
+  const searchValue = (
+    document.getElementById("paymentSearch")?.value || ""
+  ).toLowerCase().trim();
+
+  const paymentOrders = allOrders.filter(order => {
+    const searchable = [
+      getOrderNumber(order),
+      getCustomerName(order),
+      getCustomerPhone(order),
+      getPaymentStatus(order),
+      getPaymentReference(order)
+    ].join(" ").toLowerCase();
+
+    return searchable.includes(searchValue);
+  });
+
+  if (!paymentOrders.length) {
+    table.innerHTML = `
+      <tr>
+        <td colspan="8">No payment records found.</td>
+      </tr>
+    `;
+    updatePaymentCounters();
+    return;
+  }
+
+  table.innerHTML = paymentOrders.map(order => {
+    const id = escapeHTML(String(order.id || ""));
+    const slip = getPaymentSlip(order);
+    const slipURL = getPaymentStorageURL(slip);
+    const paymentStatus = getPaymentStatus(order);
+
+    const slipLink = slipURL
+      ? `<a href="${escapeHTML(slipURL)}" target="_blank" rel="noopener">VIEW SLIP</a>`
+      : "No slip uploaded";
+
+    const actions = paymentStatus.toLowerCase() === "verified"
+      ? `<span>Verified</span>`
+      : paymentStatus.toLowerCase() === "rejected"
+        ? `<span>Rejected</span>`
+        : `
+          <button
+            type="button"
+            class="btn btn-primary"
+            onclick="reviewPayment('${id}', 'Verified')"
+          >VERIFY</button>
+
+          <button
+            type="button"
+            class="btn btn-danger"
+            onclick="reviewPayment('${id}', 'Rejected')"
+          >REJECT</button>
+        `;
+
+    return `
+      <tr>
+        <td>${escapeHTML(String(getOrderNumber(order)))}</td>
+        <td>${escapeHTML(String(getCustomerName(order)))}</td>
+        <td>${escapeHTML(String(getCustomerPhone(order)))}</td>
+        <td>${money(getOrderTotal(order))}</td>
+        <td>${escapeHTML(String(getPaymentReference(order)))}</td>
+        <td>${slipLink}</td>
+        <td>${escapeHTML(String(paymentStatus))}</td>
+        <td>${actions}</td>
+      </tr>
+    `;
+  }).join("");
+
+  updatePaymentCounters();
+}
+
+
+async function reviewPayment(id, decision) {
+  if (!["Verified", "Rejected"].includes(decision)) {
+    alert("Invalid payment decision.");
+    return;
+  }
+
+  const order = allOrders.find(
+    item => String(item.id) === String(id)
+  );
+
+  if (!order) {
+    alert("Order not found.");
+    return;
+  }
+
+  const confirmed = confirm(
+    `Are you sure you want to mark order ${getOrderNumber(order)} as ${decision.toLowerCase()}?`
+  );
+
+  if (!confirmed) return;
+
+  const message = document.getElementById("paymentVerificationMessage");
+
+  if (message) {
+    message.textContent = `Updating payment status to ${decision}...`;
+  }
+
+  const { error } = await supabaseClient
+    .from(ORDER_TABLE)
+    .update({
+      payment_status: decision
+    })
+    .eq("id", id);
+
+  if (error) {
+    console.error("Payment verification error:", error);
+
+    if (message) {
+      message.textContent = "Payment update failed: " + error.message;
+    }
+
+    alert("Unable to update payment: " + error.message);
+    return;
+  }
+
+  order.payment_status = decision;
+
+  if (message) {
+    message.textContent =
+      `Order ${getOrderNumber(order)} payment marked ${decision.toLowerCase()}.`;
+  }
+
+  displayPaymentVerifications();
+  displayOrders();
+  displayRecentOrders();
+  updateOrderMetrics();
+}
+
+
+/* Connect payment search */
+document.getElementById("paymentSearch")?.addEventListener(
+  "input",
+  displayPaymentVerifications
+);/* =========================================================
+   PART 6 — MANUAL WHATSAPP ORDERS
+========================================================= */
+
+function getManualField(id) {
+  return document.getElementById(id);
+}
+
+
+function manualValue(id) {
+  return getManualField(id)?.value?.trim() || "";
+}
+
+
+function createManualOrderNumber() {
+  const date = new Date();
+
+  const datePart = [
+    date.getFullYear(),
+    String(date.getMonth() + 1).padStart(2, "0"),
+    String(date.getDate()).padStart(2, "0")
+  ].join("");
+
+  const randomPart = Math.floor(1000 + Math.random() * 9000);
+
+  return `ZYR-M-${datePart}-${randomPart}`;
+}
+
+
+async function saveManualOrder(event) {
+  event.preventDefault();
+
+  const submitButton = document.getElementById("manualSubmit");
+  const message = document.getElementById("manualMessage");
+
+  const customerName = manualValue("manualCustomerName");
+  const phone = manualValue("manualCustomerPhone");
+  const address = manualValue("manualAddress");
+  const district = manualValue("manualDistrict");
+  const town = manualValue("manualTown");
+  const productName = manualValue("manualProductName");
+  const quantity = Number(manualValue("manualQuantity") || 1);
+  const unitPrice = Number(manualValue("manualUnitPrice") || 0);
+  const deliveryFee = Number(manualValue("manualDeliveryFee") || 0);
+  const paymentMethod = manualValue("manualPaymentMethod") || "Bank Transfer";
+  const notes = manualValue("manualNotes");
+
+  if (!customerName || !phone || !productName) {
+    if (message) {
+      message.textContent =
+        "Please enter the customer name, phone number and product.";
+    }
+    return;
+  }
+
+  if (!Number.isInteger(quantity) || quantity < 1) {
+    if (message) message.textContent = "Enter a valid quantity.";
+    return;
+  }
+
+  if (
+    !Number.isFinite(unitPrice) ||
+    unitPrice < 0 ||
+    !Number.isFinite(deliveryFee) ||
+    deliveryFee < 0
+  ) {
+    if (message) message.textContent = "Enter valid price and delivery amounts.";
+    return;
+  }
+
+  const subtotal = quantity * unitPrice;
+  const total = subtotal + deliveryFee;
+
+  const orderNumber = createManualOrderNumber();
+
+  const manualOrderData = {
+    order_number: orderNumber,
+    customer_name: customerName,
+    phone,
+    address,
+    district,
+    town,
+    total_amount: total,
+    delivery_fee: deliveryFee,
+    payment_method: paymentMethod,
+    payment_status: paymentMethod.toLowerCase() === "cash on delivery"
+      ? "Not Required"
+      : "Pending",
+    status: "Pending",
+    customer_note: notes,
+    source: "Manual WhatsApp Order"
+  };
+
+  if (submitButton) {
+    submitButton.disabled = true;
+    submitButton.textContent = "SAVING...";
+  }
+
+  if (message) message.textContent = "Creating manual order...";
+
+  try {
+    const { data: order, error } = await supabaseClient
+      .from(ORDER_TABLE)
+      .insert(manualOrderData)
+      .select()
+      .single();
+
+    if (error) throw error;
+
+    /*
+      This manual-order record is saved first.
+      The item insert below assumes your order-items table
+      uses the column names shown here.
+    */
+
+    const { error: itemError } = await supabaseClient
+      .from("store_order_items")
+      .insert({
+        order_id: order.id,
+        product_name: productName,
+        quantity,
+        unit_price: unitPrice,
+        line_total: subtotal
+      });
+
+    if (itemError) {
+      console.error("Manual order item insert error:", itemError);
+
+      if (message) {
+        message.textContent =
+          `Order ${orderNumber} was created, but its item could not be saved: ${itemError.message}`;
+      }
+
+      await loadOrders();
+      return;
+    }
+
+    if (message) {
+      message.textContent =
+        `Manual order ${orderNumber} created successfully.`;
+    }
+
+    document.getElementById("manualOrderForm")?.reset();
+
+    await loadOrders();
+
+  } catch (error) {
+    console.error("Manual order creation error:", error);
+
+    if (message) {
+      message.textContent =
+        "Unable to create manual order: " + error.message;
+    }
+
+  } finally {
+    if (submitButton) {
+      submitButton.disabled = false;
+      submitButton.textContent = "CREATE MANUAL ORDER";
+    }
+  }
+}
+
+
+/* Connect existing manual order form */
+document.getElementById("manualOrderForm")?.addEventListener(
+  "submit",
+  saveManualOrder
+);/* =========================================================
+   PART 7 — INVOICE MANAGEMENT
+========================================================= */
+
+function displayInvoices() {
+  const table = document.getElementById("invoiceTable");
+  if (!table) return;
+
+  if (!allOrders.length) {
+    table.innerHTML = `
+      <tr>
+        <td colspan="6">No invoices available.</td>
+      </tr>
+    `;
+    return;
+  }
+
+  table.innerHTML = allOrders.map(order => `
+    <tr>
+      <td>${escapeHTML(String(getOrderNumber(order)))}</td>
+      <td>${escapeHTML(String(getCustomerName(order)))}</td>
+      <td>${money(getOrderTotal(order))}</td>
+      <td>${escapeHTML(String(getOrderStatus(order)))}</td>
+      <td>${escapeHTML(formatDate(order.created_at))}</td>
+      <td>
+        <button
+          type="button"
+          class="btn btn-secondary"
+          onclick="viewInvoice('${escapeHTML(String(order.id))}')"
+        >VIEW</button>
+
+        <button
+          type="button"
+          class="btn btn-primary"
+          onclick="printInvoice('${escapeHTML(String(order.id))}')"
+        >PRINT / PDF</button>
+      </td>
+    </tr>
+  `).join("");
+}
+
+
+function getInvoiceItems(order) {
+  return (
+    order.items ||
+    order.order_items ||
+    []
+  );
+}
+
+
+function invoiceHTML(order) {
+  const items = getInvoiceItems(order);
+
+  const itemRows = items.length
+    ? items.map(item => {
+        const name = escapeHTML(
+          item.product_name ||
+          item.name ||
+          "Product"
+        );
+
+        const quantity = Number(item.quantity || 1);
+        const price = Number(
+          item.unit_price ??
+          item.price ??
+          0
+        );
+
+        const lineTotal = Number(
+          item.line_total ??
+          item.total ??
+          quantity * price
+        );
+
+        return `
+          <tr>
+            <td>${name}</td>
+            <td>${quantity}</td>
+            <td>${money(price)}</td>
+            <td>${money(lineTotal)}</td>
+          </tr>
+        `;
+      }).join("")
+    : `
+      <tr>
+        <td colspan="4">
+          Item details are not available in the loaded order record.
+        </td>
+      </tr>
+    `;
+
+  const subtotal = Number(
+    order.subtotal ??
+    order.sub_total ??
+    getOrderTotal(order) - Number(order.delivery_fee || 0)
+  );
+
+  const delivery = Number(order.delivery_fee || 0);
+  const total = getOrderTotal(order);
+
+  return `
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Invoice ${escapeHTML(String(getOrderNumber(order)))}</title>
+
+      <style>
+        * {
+          box-sizing: border-box;
+        }
+
+        body {
+          margin: 0;
+          padding: 35px;
+          font-family: Arial, sans-serif;
+          color: #292326;
+          background: #fff;
+        }
+
+        .invoice {
+          max-width: 760px;
+          margin: auto;
+          border: 1px solid #eadde0;
+          padding: 35px;
+        }
+
+        .brand {
+          color: #842d40;
+          font-size: 30px;
+          font-weight: 700;
+          letter-spacing: 3px;
+        }
+
+        .subtitle {
+          color: #777;
+          margin-top: 5px;
+          font-size: 12px;
+        }
+
+        .invoice-title {
+          margin-top: 35px;
+          color: #842d40;
+          font-size: 23px;
+        }
+
+        .details {
+          display: flex;
+          justify-content: space-between;
+          gap: 25px;
+          margin: 25px 0;
+        }
+
+        .details div {
+          flex: 1;
+          line-height: 1.8;
+        }
+
+        table {
+          width: 100%;
+          border-collapse: collapse;
+          margin-top: 25px;
+        }
+
+        th, td {
+          border-bottom: 1px solid #eadde0;
+          padding: 12px 8px;
+          text-align: left;
+          font-size: 13px;
+        }
+
+        th {
+          background: #faf4f5;
+          color: #842d40;
+        }
+
+        .totals {
+          margin: 25px 0 0 auto;
+          max-width: 300px;
+          line-height: 2;
+        }
+
+        .grand-total {
+          border-top: 2px solid #842d40;
+          margin-top: 8px;
+          padding-top: 8px;
+          font-weight: bold;
+          font-size: 18px;
+        }
+
+        .footer {
+          margin-top: 45px;
+          text-align: center;
+          color: #777;
+          font-size: 12px;
+        }
+
+        @media print {
+          body {
+            padding: 0;
+          }
+
+          .invoice {
+            border: none;
+          }
+        }
+      </style>
+    </head>
+
+    <body>
+      <main class="invoice">
+        <div class="brand">ZYRA.LK</div>
+        <div class="subtitle">Jewellery • Personalised Gifts • Accessories</div>
+
+        <div class="invoice-title">INVOICE</div>
+
+        <div class="details">
+          <div>
+            <strong>Customer Details</strong><br>
+            ${escapeHTML(String(getCustomerName(order)))}<br>
+            ${escapeHTML(String(getCustomerPhone(order)))}<br>
+            ${escapeHTML(String(order.address || order.delivery_address || ""))}
+          </div>
+
+          <div>
+            <strong>Invoice Details</strong><br>
+            Order: ${escapeHTML(String(getOrderNumber(order)))}<br>
+            Date: ${escapeHTML(formatDate(order.created_at))}<br>
+            Status: ${escapeHTML(String(getOrderStatus(order)))}
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Qty</th>
+              <th>Unit Price</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            ${itemRows}
+          </tbody>
+        </table>
+
+        <div class="totals">
+          <div>Subtotal: ${money(subtotal)}</div>
+          <div>Delivery: ${money(delivery)}</div>
+          <div class="grand-total">
+            Grand Total: ${money(total)}
+          </div>
+        </div>
+
+        <div class="footer">
+          Thank you for shopping with Zyra.lk.
+        </div>
+      </main>
+    </body>
+    </html>
+  `;
+}
+
+
+function viewInvoice(id) {
+  const order = allOrders.find(
+    item => String(item.id) === String(id)
+  );
+
+  if (!order) {
+    alert("Invoice order not found.");
+    return;
+  }
+
+  const invoiceWindow = window.open("", "_blank");
+
+  if (!invoiceWindow) {
+    alert("Please allow pop-ups to view the invoice.");
+    return;
+  }
+
+  invoiceWindow.document.open();
+  invoiceWindow.document.write(invoiceHTML(order));
+  invoiceWindow.document.close();
+}
+
+
+function printInvoice(id) {
+  const order = allOrders.find(
+    item => String(item.id) === String(id)
+  );
+
+  if (!order) {
+    alert("Invoice order not found.");
+    return;
+  }
+
+  const invoiceWindow = window.open("", "_blank");
+
+  if (!invoiceWindow) {
+    alert("Please allow pop-ups to print or save the invoice.");
+    return;
+  }
+
+  invoiceWindow.document.open();
+  invoiceWindow.document.write(invoiceHTML(order));
+  invoiceWindow.document.close();
+
+  invoiceWindow.onload = function () {
+    invoiceWindow.focus();
+    invoiceWindow.print();
+  };
+}/* =========================================================
+   PART 8 — DASHBOARD REFRESH AND INITIALISATION
+========================================================= */
+
+let dashboardRefreshing = false;
+
+
+async function refreshDashboard() {
+  if (dashboardRefreshing) return;
+
+  dashboardRefreshing = true;
+
+  const refreshButton = document.querySelector(
+    '[onclick="refreshDashboard()"]'
+  );
+
+  if (refreshButton) {
+    refreshButton.disabled = true;
+  }
+
+  try {
+    await Promise.all([
+      loadProducts(),
+      loadOrders()
+    ]);
+
+    displayPaymentVerifications();
+    displayInvoices();
+
+  } catch (error) {
+    console.error("Dashboard refresh error:", error);
+    alert("Unable to refresh the dashboard: " + error.message);
+
+  } finally {
+    dashboardRefreshing = false;
+
+    if (refreshButton) {
+      refreshButton.disabled = false;
+    }
+  }
+}
+
+
+/* =========================================================
+   UPDATE ALL RELATED ORDER SECTIONS
+========================================================= */
+
+function refreshOrderSections() {
+  displayOrders();
+  displayRecentOrders();
+  displayPaymentVerifications();
+  displayInvoices();
+  updateOrderMetrics();
+  updatePaymentCounters();
+}
+
+
+/* =========================================================
+   NAVIGATION CONNECTIONS
+========================================================= */
+
+document.querySelectorAll("[data-panel]").forEach(button => {
+  button.addEventListener("click", function () {
+    const panelId = this.dataset.panel;
+
+    if (panelId) {
+      showPanel(panelId, this);
+    }
+  });
+});
+
+
+/* =========================================================
+   INITIAL DASHBOARD LOAD
+========================================================= */
+
+document.addEventListener("DOMContentLoaded", async function () {
+  try {
+    await checkAdminSession();
+  } catch (error) {
+    console.error("Admin initialisation error:", error);
+  }
+});/* =========================================================
+   PART 9 — INVOICE ORDER ITEM LOADING
+========================================================= */
+
+async function loadInvoiceItems(orderId) {
+  const { data, error } = await supabaseClient
+    .from("store_order_items")
+    .select("*")
+    .eq("order_id", orderId);
+
+  if (error) {
+    console.error("Invoice item loading error:", error);
+    throw error;
+  }
+
+  return data || [];
+}
+
+
+/* Load the order and its items together */
+async function getCompleteInvoiceOrder(id) {
+  const order = allOrders.find(
+    item => String(item.id) === String(id)
+  );
+
+  if (!order) {
+    throw new Error("Order not found.");
+  }
+
+  const items = await loadInvoiceItems(order.id);
+
+  return {
+    ...order,
+    items
+  };
+}
+
+
+/* Replace the previous viewInvoice function */
+async function viewInvoice(id) {
+  try {
+    const order = await getCompleteInvoiceOrder(id);
+
+    const invoiceWindow = window.open("", "_blank");
+
+    if (!invoiceWindow) {
+      alert("Please allow pop-ups to view the invoice.");
+      return;
+    }
+
+    invoiceWindow.document.open();
+    invoiceWindow.document.write(invoiceHTML(order));
+    invoiceWindow.document.close();
+
+  } catch (error) {
+    console.error("Invoice error:", error);
+    alert("Unable to open invoice: " + error.message);
+  }
+}
+
+
+/* Replace the previous printInvoice function */
+async function printInvoice(id) {
+  try {
+    const order = await getCompleteInvoiceOrder(id);
+
+    const invoiceWindow = window.open("", "_blank");
+
+    if (!invoiceWindow) {
+      alert("Please allow pop-ups to print or save the invoice.");
+      return;
+    }
+
+    invoiceWindow.document.open();
+    invoiceWindow.document.write(invoiceHTML(order));
+    invoiceWindow.document.close();
+
+    invoiceWindow.onload = function () {
+      invoiceWindow.focus();
+      invoiceWindow.print();
+    };
+
+  } catch (error) {
+    console.error("Invoice printing error:", error);
+    alert("Unable to print invoice: " + error.message);
+  }
+}/* =========================================================
+   PART 10 — ORDER TRACKING
+========================================================= */
+
+const TRACKING_TABLE = "zyra_tracking_events";
+
+
+async function loadTrackingHistory(orderId) {
+  const { data, error } = await supabaseClient
+    .from(TRACKING_TABLE)
+    .select("*")
+    .eq("order_id", orderId)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("Tracking history error:", error);
+    throw error;
+  }
+
+  return data || [];
+}
+
+
+async function addTrackingUpdate(
+  orderId,
+  status,
+  location,
+  note,
+  estimatedDelivery = null
+) {
+  if (!orderId || !status) {
+    throw new Error("Order and tracking status are required.");
+  }
+
+  const trackingData = {
+    order_id: orderId,
+    status,
+    location: location || null,
+    note: note || null,
+    estimated_delivery: estimatedDelivery || null
+  };
+
+  const { error: trackingError } = await supabaseClient
+    .from(TRACKING_TABLE)
+    .insert(trackingData);
+
+  if (trackingError) {
+    console.error("Tracking insert error:", trackingError);
+    throw trackingError;
+  }
+
+  const { error: orderError } = await supabaseClient
+    .from(ORDER_TABLE)
+    .update({ status })
+    .eq("id", orderId);
+
+  if (orderError) {
+    console.error("Order status update error:", orderError);
+    throw orderError;
+  }
+
   await loadOrders();
- }catch(e){
-  alert("Order deletion failed: "+e.message+"\nCheck the Supabase DELETE permissions for the related tables.");
-  await loadOrders().catch(()=>{});
- }finally{
-  button.disabled=false;
-  button.textContent=old;
- }
-}
-async function updateOrderStatus(id,status,button){button.disabled=true;const old=button.textContent;button.textContent="UPDATING...";try{const {data,error}=await sb.from("store_orders").update({order_status:status}).eq("id",id).select("id");if(error)throw error;if(!data||!data.length)throw new Error("No order was updated. Check the admin UPDATE policy on store_orders.");await loadOrders();}catch(e){alert("Order status update failed: "+e.message);}finally{button.disabled=false;button.textContent=old;}}
-function deliveryRate(courier,area){if(courier==="Straightway Couriers"&&area==="Colombo 1–15")return 350;if(courier==="Straightway Couriers"&&area==="Colombo suburbs")return 400;if(courier==="Straightway Couriers"&&area==="Outside Colombo")return null;if(courier==="Royal Express")return 450;if(courier==="Speed Post")return 250;if(courier==="Customer Pickup"||courier==="Self pickup")return 0;return null;}
-async function saveCourierDetails(storeOrderId,details,button){
- button.disabled=true;const old=button.textContent;button.textContent="SAVING...";
- try{const actual=Number(details.courier_cost||0),fee=Number(details.customer_delivery_fee||0);if(!Number.isFinite(actual)||actual<0||!Number.isFinite(fee)||fee<0)throw new Error("Enter valid non-negative courier cost and customer delivery fee.");
- const {customer_delivery_fee,...track}=details;const {data:existing,error:findError}=await sb.from("zyra_orders").select("tracking_id,store_order_id").eq("store_order_id",storeOrderId).maybeSingle();if(findError)throw findError;
- const payload={...track,store_order_id:storeOrderId,updated_at:new Date().toISOString()};if(!payload.tracking_id)payload.tracking_id=existing?.tracking_id||("ZYRA-"+String(storeOrderId).slice(0,8).toUpperCase());
- const result=existing?await sb.from("zyra_orders").update(payload).eq("store_order_id",storeOrderId).select("store_order_id"):await sb.from("zyra_orders").insert({...payload,customer_name:orderCache.find(o=>o.id===storeOrderId)?.customer_name||"Customer"}).select("store_order_id");
- if(result.error)throw result.error;if(!result.data?.length)throw new Error("No courier record was saved. Check zyra_orders permissions.");
- const order=orderCache.find(o=>o.id===storeOrderId)||{},subtotal=Number(order.subtotal_amount??(Number(order.total_amount||0)-Number(order.delivery_fee||0)+Number(order.discount_amount||0))),discount=Number(order.discount_amount||0);const upd=await sb.from("store_orders").update({delivery_fee:fee,total_amount:subtotal-discount+fee}).eq("id",storeOrderId).select("id");if(upd.error)throw new Error("Courier details saved, but customer delivery fee update failed: "+upd.error.message);if(!upd.data?.length)throw new Error("No customer delivery fee was updated.");
- await loadOrders();alert("Courier details saved. Actual courier cost and customer delivery fee are stored separately.");
- }catch(e){alert("Could not save courier details: "+e.message);}finally{button.disabled=false;button.textContent=old;}
-} function renderPayments(orders){const root=el("paymentsList");root.replaceChildren();const relevant=orders.filter(o=>String(o.payment_method||"").toLowerCase().includes("bank")||o.payment_slip_path||o.payment_status);if(!relevant.length){root.textContent="No bank-transfer payments or uploaded slips found.";el("paymentsMessage").textContent="";return;}el("paymentsMessage").textContent="Showing bank-transfer orders and orders with payment records.";relevant.forEach(o=>{const card=document.createElement("div");card.className="order-card";const h=document.createElement("div");h.className="topline";const name=document.createElement("strong");name.textContent=(o.order_number||o.id)+" · "+(o.customer_name||"Customer");const badge=document.createElement("span");badge.className="pill";badge.textContent="Payment: "+(o.payment_status||"PENDING");h.append(name,badge);card.append(h);const details=document.createElement("p");details.className="muted";details.textContent=`${o.payment_method||""} · ${money(o.total_amount)} · ${o.payment_slip_file_name||"No slip filename saved"}`;card.append(details);if(o.payment_rejection_reason){const reason=document.createElement("p");reason.textContent="Rejection reason: "+o.payment_rejection_reason;card.append(reason);}const actions=document.createElement("div");actions.className="actions";if(o.payment_slip_path){const view=document.createElement("button");view.className="btn light";view.textContent="VIEW PAYMENT SLIP";view.onclick=()=>viewPaymentSlip(o.payment_slip_path,view);const download=document.createElement("button");download.className="btn secondary";download.textContent="DOWNLOAD PAYMENT SLIP";download.onclick=()=>downloadPaymentSlip(o.payment_slip_path,download,o.payment_slip_file_name);actions.append(view,download);}else{const missing=document.createElement("span");missing.className="muted";missing.textContent="No payment slip uploaded for this order.";actions.append(missing);}const accept=document.createElement("button");accept.className="btn success";accept.textContent="ACCEPT PAYMENT";accept.disabled=String(o.payment_status||"").toUpperCase()==="PAID";accept.onclick=()=>verifyPayment(o.id,"ACCEPT",accept);const reject=document.createElement("button");reject.className="btn danger";reject.textContent="REJECT PAYMENT";reject.disabled=["REJECTED","PAID"].includes(String(o.payment_status||"").toUpperCase());reject.onclick=()=>verifyPayment(o.id,"REJECT",reject);actions.append(accept,reject);card.append(actions);root.append(card);});}
-// Payment slip viewing uses the shared openStorageFile() helper above.
 
-async function verifyPayment(orderId,decision,button){let reason=null;if(decision==="REJECT"){reason=prompt("Please enter the reason for rejecting this payment:");if(reason===null)return;reason=reason.trim();if(!reason){alert("A rejection reason is required.");return;}}button.disabled=true;const old=button.textContent;button.textContent="PROCESSING...";try{const {error}=await sb.rpc("verify_zyra_payment",{p_order_id:orderId,p_decision:decision,p_rejection_reason:reason});if(error)throw error;alert(decision==="ACCEPT"?"Payment accepted successfully.":"Payment rejected.");await loadOrders();}catch(e){alert("Payment verification failed: "+e.message+"\nConfirm verify_zyra_payment exists and your admin account is authorised.");}finally{button.disabled=false;button.textContent=old;}}
-function printInvoice(o,track={}){const rows=(o.store_order_items||[]).map(i=>`<tr><td>${escapeHtml(i.product_name)}</td><td>${i.quantity}</td><td>${money(i.unit_price)}</td><td>${money(Number(i.quantity)*Number(i.unit_price))}</td></tr>`).join("");const w=window.open("","_blank");if(!w){alert("Please allow pop-ups to print invoices.");return;}w.document.write(`<!doctype html><html><head><title>Invoice ${escapeHtml(o.order_number)}</title><style>body{font-family:Arial;padding:30px;color:#292522}h1{color:#842d40}table{width:100%;border-collapse:collapse;margin-top:25px}td,th{padding:10px;border-bottom:1px solid #ddd;text-align:left}.total{text-align:right;font-weight:bold;margin-top:20px}</style></head><body><h1>ZYRA.LK</h1><h2>Order Invoice</h2><p><b>Order:</b> ${escapeHtml(o.order_number)}<br><b>Date:</b> ${o.created_at?new Date(o.created_at).toLocaleString():""}<br><b>Customer:</b> ${escapeHtml(o.customer_name)}<br><b>Phone:</b> ${escapeHtml(o.phone)}<br><b>Address:</b> ${escapeHtml(o.delivery_address)}, ${escapeHtml(o.city)}<br><b>Payment:</b> ${escapeHtml(o.payment_method)}<br><b>Payment status:</b> ${escapeHtml(o.payment_status||"Pending")}</p><table><thead><tr><th>Product</th><th>Qty</th><th>Unit price</th><th>Total</th></tr></thead><tbody>${rows}</tbody></table><p class="total">Order total: ${money(o.total_amount)}</p><h3>Pre-order preparation</h3><p>Pre-order status: ${escapeHtml(o.preorder_status||"Pending")}<br>Estimated ready: ${escapeHtml(o.preorder_estimated_ready_from||"Not set")} to ${escapeHtml(o.preorder_estimated_ready_to||"Not set")}<br>Actual ready date: ${escapeHtml(o.actual_ready_for_dispatch_date||"Not set")}</p><h3>Courier / Tracking</h3><p>Courier: ${escapeHtml(track.courier_method||track.courier||"Not assigned")}<br>Tracking ID: ${escapeHtml(track.tracking_id||"Not assigned")}<br>Courier reference: ${escapeHtml(track.courier_reference||"Not provided")}<br>Status: ${escapeHtml(track.status||"Pending")}<br>Location: ${escapeHtml(track.location||"Not updated")}<br>Handover date: ${escapeHtml(track.handover_date||"Not set")}<br>Courier status: ${escapeHtml(track.status||"Not dispatched")}<br>Estimated courier arrival: ${escapeHtml(track.courier_estimated_delivery_date||track.estimated_delivery||"Not provided")}<br>Customer delivery charge: ${money(o.delivery_fee)}<br>Actual courier cost: ${money(track.courier_cost)}</p><p>Thank you for shopping with Zyra.lk.</p><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close();}function downloadInvoicePDF(order,track={}){
- if(!window.jspdf||!window.jspdf.jsPDF){alert("The PDF library is unavailable. Check your internet connection and reload the Admin page.");return;}
- try{const {jsPDF}=window.jspdf,pdf=new jsPDF();let y=20;
-  function line(text,size=10,bold=false){pdf.setFont("helvetica",bold?"bold":"normal");pdf.setFontSize(size);pdf.splitTextToSize(String(text??""),175).forEach(t=>{if(y>275){pdf.addPage();y=20;}pdf.text(t,18,y);y+=6;});}
-  pdf.setTextColor(132,45,64);line("ZYRA.LK",22,true);pdf.setTextColor(41,37,34);line("ORDER INVOICE",15,true);line("Order: "+(order.order_number||order.id),11,true);line("Date: "+(order.created_at?new Date(order.created_at).toLocaleString():""));
-  line("CUSTOMER DETAILS",12,true);line("Customer: "+order.customer_name);line("Phone: "+order.phone);line("Email: "+(order.email||"Not provided"));line("Address: "+order.delivery_address);line("District: "+(order.district||""));line("City: "+order.city);line("Postal code: "+(order.postal_code||""));
-  line("ORDER ITEMS",12,true);(order.store_order_items||[]).forEach(i=>{line(i.product_name,10,true);line("Quantity: "+i.quantity);line("Unit price: "+money(i.unit_price));line("Line total: "+money(Number(i.unit_price)*Number(i.quantity)));const d=parseCustomisationDetails(i.customisation_details);if(d.instructions)line("Customisation: "+d.instructions);});
-  line("Subtotal: "+money(order.subtotal_amount??order.total_amount),11,true);line("Discount: - "+money(order.discount_amount));line("Delivery fee: "+money(order.delivery_fee));line("GRAND TOTAL: "+money(order.total_amount),15,true);
-  line("Payment: "+order.payment_method+" · "+order.payment_status);line("Order status: "+order.order_status);line("COURIER DETAILS",12,true);line("Courier: "+(track.courier||"Not assigned"));line("Tracking ID: "+(track.tracking_id||"Not assigned"));line("Courier reference: "+(track.courier_reference||""));line("Status: "+(track.status||"Pending"));line("Tracking location: "+(track.location||""));line("Handover date: "+(track.handover_date||"Not set"));line("Courier status: "+(track.status||"Not dispatched"));line("Estimated courier arrival: "+(track.courier_estimated_delivery_date||track.estimated_delivery||"Not set"));line("Actual courier cost (internal): "+money(track.courier_cost));line("Pre-order status: "+(order.preorder_status||"Pending"));line("Estimated ready: "+(order.preorder_estimated_ready_from||"Not set")+" to "+(order.preorder_estimated_ready_to||"Not set"));line("Actual ready-for-dispatch date: "+(order.actual_ready_for_dispatch_date||"Not set"));
-  line("Thank you for shopping with Zyra.lk.",11,true);const safe=String(order.order_number||order.id).replace(/[^a-zA-Z0-9_-]/g,"_");pdf.save("Zyra-Invoice-"+safe+".pdf");
- }catch(e){console.error(e);alert("Could not generate PDF invoice: "+e.message);}
+  return true;
 }
 
-function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 
-/* MANUAL ORDERS */
-function setManualOrderDate(){const f=el("manualOrderForm");const d=new Date(),local=new Date(d.getTime()-d.getTimezoneOffset()*60000);f.elements.order_date.value=local.toISOString().slice(0,16);}
-function refreshManualProductOptions(){document.querySelectorAll(".manual-item select[data-product]").forEach(sel=>{const current=sel.value;sel.replaceChildren(new Option("Select product",""));productCache.filter(p=>p.is_active).forEach(p=>sel.add(new Option(p.name+" — "+money(p.price),p.id)));if(current)sel.value=current;});}
-function addManualItem(){
- const root=el("manualItems"),box=document.createElement("div");box.className="manual-item";const grid=document.createElement("div");grid.className="manual-item-grid";
- function field(label,node){const wrap=document.createElement("div"),l=document.createElement("label");wrap.className="field";l.textContent=label;wrap.append(l,node);grid.append(wrap);return wrap;}
- const type=document.createElement("select");type.add(new Option("Existing product","existing"));
-type.add(new Option("Custom item","custom"));const product=document.createElement("select");product.dataset.product="1";
- const customName=document.createElement("input");customName.placeholder="Custom item name";const price=document.createElement("input");price.type="number";price.min="0";price.step=".01";
- const quantity=document.createElement("input");quantity.type="number";quantity.min="1";quantity.step="1";quantity.value="1";const cost=document.createElement("input");cost.type="number";cost.min="0";cost.step=".01";cost.placeholder="Optional cost price";
- const customDetails=document.createElement("textarea");customDetails.placeholder="Customer customisation details (names, date, engraving, phone model, etc.)";const photoFiles=document.createElement("input");photoFiles.type="file";photoFiles.accept="image/jpeg,image/png,image/webp";photoFiles.multiple=true;const typeWrap=field("Item type",type),productWrap=field("Website product",product),customNameWrap=field("Custom product name",customName);field("Selling price (LKR)",price);field("Quantity",quantity);field("Unit cost price (LKR)",cost);field("Customer customisation details",customDetails);field("Customer reference photo(s) (optional)",photoFiles);
- const subtotal=document.createElement("p");subtotal.className="muted";subtotal.textContent="Line total: LKR 0";const remove=document.createElement("button");remove.type="button";remove.className="btn danger";remove.textContent="REMOVE ITEM";remove.onclick=()=>{box.remove();calculateManualTotal();};
- box.append(grid,subtotal,remove);box._manual={type,product,customName,price,quantity,cost,customDetails,photoFiles,subtotal,existingCustomisation:{}};root.append(box);
- function updateProduct(){const p=productCache.find(x=>x.id===product.value);if(p){price.value=p.price;cost.value=p.cost_price??"";}calculateManualTotal();}
- type.addEventListener("change",()=>{const custom=type.value==="custom";productWrap.style.display=custom?"none":"block";customNameWrap.style.display=custom?"block":"none";if(!custom)updateProduct();});
- product.addEventListener("change",updateProduct);[price,quantity,cost,customName,customDetails].forEach(x=>x.addEventListener("input",calculateManualTotal));
- refreshManualProductOptions();type.dispatchEvent(new Event("change"));manualItemCount++;calculateManualTotal();
-}
-function calculateManualTotal(){let subtotal=0;document.querySelectorAll(".manual-item").forEach(box=>{const d=box._manual;if(!d)return;const line=Math.max(0,Number(d.price.value||0))*Math.max(0,Number(d.quantity.value||0));subtotal+=line;d.subtotal.textContent="Line total: "+money(line);});const f=el("manualOrderForm"),delivery=Math.max(0,Number(f.elements.delivery_fee.value||0)),discount=Math.max(0,Number(f.elements.discount_amount.value||0)),after=subtotal-discount,grand=after+delivery;el("manualSubtotal").textContent=money(subtotal);el("manualDiscount").textContent="− "+money(discount);el("manualAfterDiscount").textContent=money(after);el("manualDelivery").textContent=money(delivery);el("manualGrandTotal").textContent=money(grand);}
-el("manualOrderForm").elements.delivery_fee.addEventListener("input",calculateManualTotal);el("manualOrderForm").elements.discount_amount.addEventListener("input",calculateManualTotal);
-function getManualItems(){const items=[];document.querySelectorAll(".manual-item").forEach(box=>{const d=box._manual,qty=Number(d.quantity.value),price=Number(d.price.value);if(!Number.isInteger(qty)||qty<1)throw new Error("Quantity must be a whole number of at least 1.");if(!Number.isFinite(price)||price<0)throw new Error("Enter a valid selling price.");let productId=null,name="",product=null,unitCost=d.cost.value===""?null:Number(d.cost.value);if(d.type.value==="existing"){product=productCache.find(x=>x.id===d.product.value);if(!product)throw new Error("Select a valid website product.");productId=product.id;name=product.name;}else{name=d.customName.value.trim();if(!name)throw new Error("Enter the custom product name.");}if(unitCost!==null&&(!Number.isFinite(unitCost)||unitCost<0))throw new Error("Enter a valid cost price.");const instructions=d.customDetails.value.trim(),files=Array.from(d.photoFiles.files||[]);files.forEach(file=>{if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024)throw new Error("Manual-order customer photos must be JPG, PNG or WEBP and 5MB or smaller each.");});const existing=parseCustomisationDetails(d.existingCustomisation);const customDetails={...existing};if(instructions)customDetails.instructions=instructions;if((product?.is_customisable||product?.customization_required||product?.customization_fields?.length)&&!instructions&&!files.length&&!Object.keys(existing).length)throw new Error("Enter the customisation details or add a reference photo for "+name+".");const customised=!!(instructions||files.length||Object.keys(existing).length||product?.is_customisable||product?.customization_required||product?.customization_fields?.length);items.push({product_id:productId,product_name:name,unit_price:price,quantity:qty,unit_cost_price:unitCost,is_customised:customised,customisation_details:customised?customDetails:null,_photoFiles:files});});if(!items.length)throw new Error("Add at least one item.");return items;}
-function cancelManualEdit(){const f=el("manualOrderForm");f.reset();f.elements.editing_order_id.value="";f.elements.order_number.value="";el("manualItems").replaceChildren();manualItemCount=0;el("createManualOrderBtn").textContent="CREATE MANUAL ORDER";el("manualFormTitle").textContent="Create Manual Order";el("cancelManualEditBtn").style.display="none";el("manualOrderMessage").textContent="";setManualOrderDate();addManualItem();calculateManualTotal();showAdminSection("manual");}
-function editManualOrder(id){
- const o=orderCache.find(x=>x.id===id);
- if(!o||String(o.order_source||"").toLowerCase()!=="manual"){alert("Manual order not found.");return;}
- const f=el("manualOrderForm"),track=trackingCache.get(id)||{};
- f.reset();f.elements.editing_order_id.value=o.id;f.elements.order_number.value=o.order_number||"";
-["customer_name","phone","email","delivery_address","district","city","postal_code","payment_status","order_status","customer_notes"].forEach(k=>f.elements[k].value=o[k]||"");const savedMethod=String(o.payment_method||"").trim();f.elements.payment_method.value=(savedMethod.toUpperCase()==="COD"||savedMethod.toLowerCase()==="cash on delivery")?"COD":savedMethod.toLowerCase()==="bank transfer"?"Bank Transfer":"";
- const dt=new Date(o.created_at||Date.now()),local=new Date(dt.getTime()-dt.getTimezoneOffset()*60000);f.elements.order_date.value=local.toISOString().slice(0,16);
- f.elements.discount_amount.value=Number(o.discount_amount||0);f.elements.delivery_fee.value=Number(o.delivery_fee||0);
- f.elements.preorder_status.value=o.preorder_status||"pending";f.elements.preorder_confirmed_at.value=o.preorder_confirmed_at?String(o.preorder_confirmed_at).slice(0,10):"";
- f.elements.preorder_estimated_ready_from.value=o.preorder_estimated_ready_from||"";f.elements.preorder_estimated_ready_to.value=o.preorder_estimated_ready_to||"";f.elements.actual_ready_for_dispatch_date.value=o.actual_ready_for_dispatch_date||"";
- f.elements.courier.value=track.courier||"Not assigned";f.elements.delivery_area.value=track.delivery_area||"";f.elements.courier_reference.value=track.courier_reference||"";f.elements.tracking_id.value=track.tracking_id||"";f.elements.courier_status.value=track.status||"Not dispatched";f.elements.courier_cost.value=Number(track.courier_cost||0);f.elements.handover_date.value=track.handover_date||"";f.elements.courier_estimated_delivery_date.value=track.courier_estimated_delivery_date||"";f.elements.estimated_delivery.value=track.estimated_delivery||"";f.elements.tracking_location.value=track.location||"";f.elements.courier_note.value=track.note||"";
- el("manualItems").replaceChildren();manualItemCount=0;
- (o.store_order_items||[]).forEach(item=>{addManualItem();const d=el("manualItems").lastElementChild._manual;if(item.product_id){d.type.value="existing";d.type.dispatchEvent(new Event("change"));let opt=[...d.product.options].find(x=>x.value===item.product_id);if(!opt){opt=new Option((item.product_name||"Historical item")+" (historical)",item.product_id);d.product.add(opt);}d.product.value=item.product_id;}else{d.type.value="custom";d.type.dispatchEvent(new Event("change"));d.customName.value=item.product_name||"";}d.price.value=item.unit_price;d.cost.value=item.unit_cost_price??"";d.quantity.value=item.quantity;d.existingCustomisation=parseCustomisationDetails(item.customisation_details);d.customDetails.value=d.existingCustomisation.instructions||"";});
- calculateManualTotal();el("createManualOrderBtn").textContent="SAVE MANUAL ORDER CHANGES";el("manualFormTitle").textContent="Edit Manual Order";el("cancelManualEditBtn").style.display="inline-block";showAdminSection("manual");
-}
-function applyManualCourierRate(){const f=el("manualOrderForm"),courier=f.elements.courier.value,area=f.elements.delivery_area.value;if(courier==="Straightway Couriers"&&area==="Outside Colombo"){alert("Straightway Couriers does not deliver outside Colombo. Choose Royal Express or Speed Post.");return;}const rate=deliveryRate(courier,area);if(rate===null){alert("Select a supported courier and delivery area first.");return;}f.elements.delivery_fee.value=rate;calculateManualTotal();}
-function calculateManualPreorderAndCourier(){const f=el("manualOrderForm");if(f.elements.preorder_status.value==="confirmed"&&!f.elements.preorder_confirmed_at.value)f.elements.preorder_confirmed_at.value=zyraDateString(new Date());const confirmed=f.elements.preorder_confirmed_at.value;if(confirmed){const e=preorderEstimate(confirmed);if(e){f.elements.preorder_estimated_ready_from.value=e.from;f.elements.preorder_estimated_ready_to.value=e.to;}else alert("Preparation dates unavailable. Check zyra_holidays access.");}const handover=f.elements.handover_date.value;if(handover){const e=courierEstimate(f.elements.courier.value,handover);if(e){f.elements.courier_estimated_delivery_date.value=e.to;f.elements.estimated_delivery.value=e.label+(e.from!==e.to?": "+e.from+" to "+e.to:" — "+e.to);}else if(f.elements.courier.value==="Customer Pickup")f.elements.estimated_delivery.value="Customer pickup — no courier estimate";else alert("Courier estimate unavailable. Check holiday dates for Speed Post.");}}
+async function showTrackingHistory(orderId) {
+  try {
+    const history = await loadTrackingHistory(orderId);
 
-function renderManualOrders(){
- const root=el("manualOrdersList");root.replaceChildren();const list=orderCache.filter(o=>String(o.order_source||"").toLowerCase()==="manual");if(!list.length){root.textContent="No manual orders yet.";return;}
- list.forEach(o=>{const track=trackingCache.get(o.id)||{},card=document.createElement("article");card.className="order-card";const title=document.createElement("h3");title.textContent=(o.order_number||o.id)+" · "+(o.customer_name||"Customer");const meta=document.createElement("p");meta.className="muted";meta.textContent=[o.created_at?new Date(o.created_at).toLocaleString():"",money(o.total_amount),o.payment_status||"Payment pending",o.order_status||"Order pending"].filter(Boolean).join(" · ");const address=document.createElement("p");address.textContent="Delivery: "+[o.delivery_address,o.city,o.district,o.postal_code].filter(Boolean).join(", ");const prep=document.createElement("p");prep.className="muted";prep.textContent="Pre-order: "+(o.preorder_status||"pending")+" · Ready estimate: "+(o.preorder_estimated_ready_from||"Not set")+" to "+(o.preorder_estimated_ready_to||"Not set");const courier=document.createElement("p");courier.className="muted";courier.textContent="Courier: "+(track.courier||"Not assigned")+" · Tracking: "+(track.tracking_id||"Not assigned")+" · Status: "+(track.status||"Not dispatched");const actions=document.createElement("div");actions.className="actions";const edit=document.createElement("button");edit.className="btn light";edit.textContent="EDIT";edit.onclick=()=>editManualOrder(o.id);const print=document.createElement("button");print.className="btn secondary";print.textContent="PRINT INVOICE";print.onclick=()=>printInvoice(o,track);const pdf=document.createElement("button");pdf.className="btn secondary";pdf.textContent="DOWNLOAD PDF INVOICE";pdf.onclick=()=>downloadInvoicePDF(o,track);const del=document.createElement("button");del.className="btn danger";del.textContent="DELETE";del.onclick=()=>deleteOrder(o.id,o.order_number||o.id,del);actions.append(edit,print,pdf,del);card.append(title,meta,address,prep,courier,actions);root.append(card);});
+    if (!history.length) {
+      alert("No tracking updates have been added for this order.");
+      return;
+    }
+
+    const historyText = history.map(item => {
+      return [
+        `Status: ${item.status || "N/A"}`,
+        `Location: ${item.location || "N/A"}`,
+        `Note: ${item.note || "N/A"}`,
+        `Date: ${formatDate(item.created_at)}`
+      ].join("\n");
+    }).join("\n\n--------------------\n\n");
+
+    alert(historyText);
+
+  } catch (error) {
+    alert("Unable to load tracking history: " + error.message);
+  }
 }
-el("manualOrderForm").addEventListener("submit",async e=>{
- e.preventDefault();const f=e.target,button=el("createManualOrderBtn"),message=el("manualOrderMessage"),editing=f.elements.editing_order_id.value;button.disabled=true;button.textContent=editing?"SAVING CHANGES...":"CREATING ORDER...";
- try{
-  const data=new FormData(f),items=getManualItems();let orderNumber=String(data.get("order_number")||"").trim();if(!editing){orderNumber=generateManualOrderNumber();f.elements.order_number.value=orderNumber;}else if(!orderNumber)throw new Error("The existing order number is missing.");const paymentMethod=String(data.get("payment_method")||"");if(!["COD","Bank Transfer"].includes(paymentMethod))throw new Error("Select COD or Bank Transfer.");
-  for(const item of items){const files=item._photoFiles||[];delete item._photoFiles;if(files.length){const paths=[],names=[];for(const file of files){const ext=file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg",path=`manual-orders/${Date.now()}-${crypto.randomUUID()}.${ext}`;const uploaded=await sb.storage.from("customer-photos").upload(path,file,{contentType:file.type,upsert:false});if(uploaded.error)throw new Error("Customer photo upload failed: "+uploaded.error.message);paths.push(path);names.push(file.name);}const previous=item.customisation_details||{},oldPaths=Array.isArray(previous.photo_paths)?previous.photo_paths:(previous.photo_path?[previous.photo_path]:[]),oldNames=Array.isArray(previous.photo_file_names)?previous.photo_file_names:[];const combinedPaths=[...oldPaths,...paths],combinedNames=[...oldNames,...names];item.customisation_details={...previous,photo_path:combinedPaths[0],photo_paths:combinedPaths,photo_count:combinedPaths.length,photo_file_names:combinedNames};item.is_customised=true;}}
-  const subtotal=items.reduce((a,x)=>a+x.unit_price*x.quantity,0),delivery=Number(data.get("delivery_fee")||0),discount=Number(data.get("discount_amount")||0);if(!Number.isFinite(delivery)||delivery<0||!Number.isFinite(discount)||discount<0||discount>subtotal)throw new Error("Check delivery fee and discount; discount cannot exceed subtotal.");
-  const date=new Date(data.get("order_date"));if(Number.isNaN(date.getTime()))throw new Error("Select a valid order date.");  const order={order_number:orderNumber,customer_name:String(data.get("customer_name")||"").trim(),phone:String(data.get("phone")||"").trim(),email:String(data.get("email")||"").trim()||null,delivery_address:String(data.get("delivery_address")||"").trim(),district:String(data.get("district")||"").trim()||null,city:String(data.get("city")||"").trim(),postal_code:String(data.get("postal_code")||"").trim()||null,payment_method:paymentMethod,payment_status:String(data.get("payment_status")||"pending"),order_status:String(data.get("order_status")||"pending"),customer_notes:String(data.get("customer_notes")||"").trim()||null,subtotal_amount:subtotal,discount_amount:discount,delivery_fee:delivery,total_amount:subtotal-discount+delivery,has_customised_items:items.some(i=>i.is_customised),order_source:"manual",created_at:date.toISOString()};
-  if(!order.customer_name||!order.phone||!order.delivery_address||!order.city||!order.payment_method)throw new Error("Complete required customer details.");
-  const result=editing?await sb.rpc("update_zyra_manual_order",{p_order_id:editing,p_order:order,p_items:items}):await sb.rpc("create_zyra_manual_order_with_number",{p_order:order,p_items:items});if(result.error)throw result.error;const rpcData=Array.isArray(result.data)?result.data[0]:result.data;const savedId=(typeof rpcData==="string"?rpcData:null)||rpcData?.id||rpcData?.order_id||editing;if(!savedId)throw new Error("The manual-order database function did not return an order ID. The order may not have been saved; check create_zyra_manual_order_with_number / update_zyra_manual_order.");await loadOrders();const courier=String(data.get("courier")||"Not assigned"),area=String(data.get("delivery_area")||"")||null;if(courier==="Straightway Couriers"&&area==="Outside Colombo")throw new Error("Straightway Couriers does not deliver outside Colombo. Select Royal Express or Speed Post.");
-  const courierDetails={preorder_status:String(data.get("preorder_status")||"pending"),preorder_confirmed_at:String(data.get("preorder_confirmed_at")||"")||null,preorder_estimated_ready_from:String(data.get("preorder_estimated_ready_from")||"")||null,preorder_estimated_ready_to:String(data.get("preorder_estimated_ready_to")||"")||null,actual_ready_for_dispatch_date:String(data.get("actual_ready_for_dispatch_date")||"")||null,courier,delivery_area:area,courier_reference:String(data.get("courier_reference")||"").trim()||null,tracking_id:String(data.get("tracking_id")||"").trim(),status:String(data.get("courier_status")||"Not dispatched"),courier_cost:Number(data.get("courier_cost")||0),customer_delivery_fee:delivery,handover_date:String(data.get("handover_date")||"")||null,courier_estimated_delivery_date:String(data.get("courier_estimated_delivery_date")||"")||null,estimated_delivery:String(data.get("estimated_delivery")||"").trim()||null,location:String(data.get("tracking_location")||"").trim()||null,note:String(data.get("courier_note")||"").trim()||null};
-  const saved=await saveZyraOrderDetails(savedId,courierDetails,button);if(!saved)throw new Error("Order saved, but pre-order/courier details were not saved. Edit the order and retry.");
-  message.textContent=(editing?"Manual order updated: ":"Manual order created: ")+(rpcData?.order_number||order.order_number||orderNumber);await loadOrders();
-  if(editing)cancelManualEdit();else{f.reset();f.elements.editing_order_id.value="";f.elements.order_number.value=generateManualOrderNumber();el("manualItems").replaceChildren();setManualOrderDate();addManualItem();calculateManualTotal();}
- }catch(err){message.textContent="Could not fully save manual order: "+err.message;}finally{button.disabled=false;button.textContent=f.elements.editing_order_id.value?"SAVE MANUAL ORDER CHANGES":"CREATE MANUAL ORDER";}
+
+
+/* Add a tracking update using a simple admin prompt */
+async function promptTrackingUpdate(orderId) {
+  const status = prompt(
+    "Enter the new tracking status:"
+  );
+
+  if (!status) return;
+
+  const location = prompt(
+    "Enter the current delivery location:"
+  );
+
+  const note = prompt(
+    "Enter a delivery note:"
+  );
+
+  const estimatedDelivery = prompt(
+    "Enter estimated delivery date (YYYY-MM-DD), or leave blank:"
+  );
+
+  try {
+    await addTrackingUpdate(
+      orderId,
+      status.trim(),
+      location?.trim() || "",
+      note?.trim() || "",
+      estimatedDelivery?.trim() || null
+    );
+
+    alert("Tracking update saved successfully.");
+
+  } catch (error) {
+    console.error("Tracking update error:", error);
+    alert("Unable to save tracking update: " + error.message);
+  }
+}/* =========================================================
+   PART 11 — ADMIN INTEGRATION
+========================================================= */
+
+/* Refresh the sections after an order-related action */
+async function refreshAllAdminSections() {
+  try {
+    await Promise.all([
+      loadProducts(),
+      loadOrders()
+    ]);
+
+    displayPaymentVerifications();
+    displayInvoices();
+
+  } catch (error) {
+    console.error("Admin refresh failed:", error);
+  }
+}
+
+
+/* Open a dashboard section and refresh its data */
+async function openAdminSection(panelId, button) {
+  showPanel(panelId, button);
+
+  try {
+    if (panelId === "products") {
+      await loadProducts();
+    }
+
+    if (
+      panelId === "orders" ||
+      panelId === "overview" ||
+      panelId === "payments" ||
+      panelId === "invoices"
+    ) {
+      await loadOrders();
+
+      if (panelId === "payments") {
+        displayPaymentVerifications();
+      }
+
+      if (panelId === "invoices") {
+        displayInvoices();
+      }
+    }
+
+  } catch (error) {
+    console.error("Section loading error:", error);
+  }
+}
+
+
+/* Replace existing navigation click handlers */
+document.querySelectorAll("[data-panel]").forEach(button => {
+  button.addEventListener("click", function () {
+    openAdminSection(this.dataset.panel, this);
+  });
 });
 
-/* BUSINESS EXPENSES */
-function resetExpenseForm(){const f=el("expenseForm");f.reset();f.elements.id.value="";f.elements.expense_date.value=new Date().toISOString().slice(0,10);el("saveExpenseBtn").textContent="SAVE EXPENSE";}
-async function loadExpenses(){
- if(!sb)throw new Error("Supabase is unavailable.");
- let all=[],offset=0,batch=[];
- do{
-  const result=await sb.from("zyra_business_expenses").select("id,expense_date,category,description,amount,order_id,created_at").order("expense_date",{ascending:false}).range(offset,offset+499);
-  if(result.error){const message="Could not load expenses: "+result.error.message;el("expenseMessage").textContent=message;throw new Error(message);}
-  batch=result.data||[];all.push(...batch);offset+=500;
- }while(batch.length===500);
- expenseCache=all;
- const body=el("expensesBody");body.replaceChildren();
- expenseCache.forEach(x=>{
-  const tr=document.createElement("tr");
-  [x.expense_date,x.category,x.description||"—",x.order_id?(orderCache.find(o=>o.id===x.order_id)?.order_number||x.order_id):"—",money(x.amount)].forEach(value=>{const td=document.createElement("td");td.textContent=value;tr.append(td);});
-  const td=document.createElement("td"),edit=document.createElement("button"),del=document.createElement("button");
-  edit.className="btn light";edit.type="button";edit.textContent="EDIT";edit.onclick=()=>editExpense(x.id);
-  del.className="btn danger";del.type="button";del.textContent="DELETE";del.style.marginLeft="5px";del.onclick=()=>deleteExpense(x.id,del);
-  td.append(edit,del);tr.append(td);body.append(tr);
- });
- const sel=el("expenseOrder"),keep=sel.value;sel.replaceChildren(new Option("No linked order",""));
- orderCache.forEach(o=>sel.add(new Option((o.order_number||o.id)+" · "+(o.customer_name||"Customer"),o.id)));
- sel.value=keep;
- el("expenseMessage").textContent=expenseCache.length?"Expenses loaded.":"No expenses recorded yet.";
- renderStatsAndReport(orderCache);
- return expenseCache;
+
+/* Keep the dashboard metrics synchronised */
+function syncAdminDashboard() {
+  updateProductCount();
+  updateOrderMetrics();
+  updatePaymentCounters();
+
+  displayRecentOrders();
+  displayPaymentVerifications();
+  displayInvoices();
 }
 
-function editExpense(id){const x=expenseCache.find(v=>String(v.id)===String(id));if(!x)return;const f=el("expenseForm");f.elements.id.value=x.id;f.elements.expense_date.value=x.expense_date;f.elements.category.value=x.category;f.elements.description.value=x.description||"";f.elements.amount.value=x.amount;f.elements.order_id.value=x.order_id||"";el("saveExpenseBtn").textContent="UPDATE EXPENSE";showAdminSection("expenses");}
-el("expenseForm").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,id=f.elements.id.value,button=el("saveExpenseBtn");button.disabled=true;try{const payload={expense_date:f.elements.expense_date.value,category:f.elements.category.value,description:f.elements.description.value.trim(),amount:Number(f.elements.amount.value),order_id:f.elements.order_id.value||null};if(!payload.expense_date||!payload.category||!payload.description||!Number.isFinite(payload.amount)||payload.amount<=0)throw new Error("Enter a valid date, category, description and amount.");const result=id?await sb.from("zyra_business_expenses").update(payload).eq("id",id):await sb.from("zyra_business_expenses").insert(payload);if(result.error)throw result.error;el("expenseMessage").textContent=id?"Expense updated.":"Expense saved.";resetExpenseForm();await loadExpenses();}catch(err){el("expenseMessage").textContent="Could not save expense: "+err.message;}finally{button.disabled=false;}});
-async function deleteExpense(id,button){if(!confirm("Delete this expense permanently?"))return;button.disabled=true;try{const {data,error}=await sb.from("zyra_business_expenses").delete().eq("id",id).select("id");if(error)throw error;if(!data||!data.length)throw new Error("No expense was deleted. Check the admin DELETE permission on zyra_business_expenses.");await loadExpenses();}catch(e){alert("Could not delete expense: "+e.message);}finally{button.disabled=false;}}
 
-function addProductCustomField(field={}){const root=el("productCustomFields"),box=document.createElement("div");box.className="manual-item";const grid=document.createElement("div");grid.className="manual-item-grid";function cell(label,node){const wrap=document.createElement("div"),l=document.createElement("label");wrap.className="field";l.textContent=label;wrap.append(l,node);grid.append(wrap);return node;}const label=document.createElement("input");label.placeholder="Customer field label (e.g. Name to engrave)";label.value=field.label||"";const key=document.createElement("input");key.placeholder="Field key (auto if blank)";key.value=field.key||"";const type=document.createElement("select");["text","textarea","select","number"].forEach(v=>type.add(new Option(v,v)));type.value=field.type||"text";const options=document.createElement("input");options.placeholder="Select choices, separated by commas";options.value=Array.isArray(field.options)?field.options.map(x=>typeof x==="object"?x.value:x).join(", "):"";const placeholder=document.createElement("input");placeholder.placeholder="Placeholder / hint";placeholder.value=field.placeholder||"";const max=document.createElement("input");max.type="number";max.min="1";max.max="1000";max.value=field.max_length||120;const required=document.createElement("input");required.type="checkbox";required.checked=field.required!==false;const requiredLabel=document.createElement("div");requiredLabel.className="checkline";requiredLabel.append(required,document.createTextNode(" Required"));cell("Field label",label);cell("Internal key",key);cell("Input type",type);cell("Choices (for select)",options);cell("Placeholder",placeholder);cell("Maximum characters",max);cell("Required",requiredLabel);const remove=document.createElement("button");remove.type="button";remove.className="btn danger";remove.textContent="REMOVE FIELD";remove.onclick=()=>box.remove();box.append(grid,remove);box._field={label,key,type,options,placeholder,max,required};root.append(box);}
-function readProductCustomFields(){const result=[],keys=new Set();document.querySelectorAll("#productCustomFields .manual-item").forEach(box=>{const f=box._field,label=f.label.value.trim();if(!label)return;const key=f.key.value.trim()||label.toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"");if(!key)throw new Error("Each custom field needs a usable key.");if(keys.has(key))throw new Error("Duplicate custom field key: "+key);keys.add(key);const item={key,label,type:f.type.value,required:f.required.checked,max_length:Math.max(1,Math.min(1000,Number(f.max.value||120))),placeholder:f.placeholder.value.trim()||label};if(f.type.value==="select"){item.options=f.options.value.split(",").map(x=>x.trim()).filter(Boolean);if(!item.options.length)throw new Error("Add at least one choice for the select field: "+label);}if(f.type.value==="textarea")item.wide=true;result.push(item);});return result;}
-function normaliseProductFields(raw){if(Array.isArray(raw))return raw;if(raw&&Array.isArray(raw.text_fields))return raw.text_fields;if(raw&&Array.isArray(raw.fields))return raw.fields;return [];}
-async function loadProducts(){const {data,error}=await sb.from("store_products").select("id,name,price,category,image_url,description,stock_quantity,is_customisable,is_active,customization_type,customization_required,customization_fields,customization_photo_count,customization_photo_required,customization_options,created_at").order("created_at",{ascending:false});if(error){el("productMessage").textContent="Could not load products: "+error.message;throw error;}const {data:costRows,error:costError}=await sb.from("zyra_product_costs").select("product_id,cost_price");if(costError){el("productMessage").textContent="Products could not be fully loaded because cost prices are unavailable: "+costError.message;throw costError;}const costMap=new Map((costRows||[]).map(x=>[x.product_id,Number(x.cost_price)]));productCache=(data||[]).map(p=>({...p,cost_price:costMap.has(p.id)?costMap.get(p.id):null,customization_fields:normaliseProductFields(parseProductJson(p.customization_fields,[])),customization_options:parseProductJson(p.customization_options,{})}));refreshManualProductOptions();const body=el("productsBody");body.replaceChildren();productCache.forEach(p=>{const tr=document.createElement("tr"),cost=Number(p.cost_price||0),selling=Number(p.price||0);[p.name,p.cost_price==null?"Not set":money(cost),money(selling),p.cost_price==null?"—":money(selling-cost),p.category||"—",p.stock_quantity].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.append(td);});const stockCell=document.createElement("td"),stockBadge=document.createElement("span"),qty=Number(p.stock_quantity||0);stockBadge.className="pill";stockBadge.textContent=qty<=0?"OUT OF STOCK":qty<=3?"LOW STOCK":"IN STOCK";if(qty<=0){stockBadge.style.background="#fde8e7";stockBadge.style.color="#b42318";}else if(qty<=3){stockBadge.style.background="#fff2d8";stockBadge.style.color="#8a5700";}stockCell.append(stockBadge);tr.append(stockCell);const opts=p.customization_options||{},fieldCount=(p.customization_fields||[]).length,photoCount=Number(p.customization_photo_count||0),customSummary=p.is_customisable||p.customization_required||fieldCount||photoCount||opts.phone_enabled?`${p.customization_type||"text"} · ${fieldCount} field(s) · ${photoCount} photo(s)${opts.phone_enabled?" · Phone model":""}`:"No customisation";[customSummary,p.is_active?"Yes":"No"].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.append(td);});const action=document.createElement("td"),edit=document.createElement("button");edit.className="btn light";edit.textContent="EDIT";edit.onclick=()=>editProduct(p.id);action.append(edit);tr.append(action);body.append(tr);});}
-function editProduct(id){const p=productCache.find(x=>x.id===id);if(!p)return;const f=el("productForm");["id","name","cost_price","price","category","image_url","description","stock_quantity"].forEach(k=>f.elements[k].value=p[k]??"");el("productImageFile").value="";if(p.image_url){el("productImagePreview").src=p.image_url;el("productImagePreview").classList.remove("hidden");}else{el("productImagePreview").src="";el("productImagePreview").classList.add("hidden");}updateProductProfitPreview();f.elements.is_customisable.checked=!!p.is_customisable;f.elements.is_active.checked=!!p.is_active;f.elements.customization_type.value=p.customization_type||((p.is_customisable)?"text":"none");f.elements.customization_required.checked=!!p.customization_required;f.elements.customization_photo_count.value=Number(p.customization_photo_count||0);f.elements.customization_photo_required.checked=p.customization_photo_required!==false;f.elements.phone_enabled.checked=!!p.customization_options?.phone_enabled;f.elements.phone_models.value=(p.customization_options?.phone_models||[]).join("\n");el("productCustomFields").replaceChildren();(p.customization_fields||[]).forEach(x=>addProductCustomField(x));f.scrollIntoView({behavior:"smooth",block:"start"});}
-function resetProductForm(){const f=el("productForm");f.reset();f.elements.id.value="";f.elements.stock_quantity.value=0;f.elements.is_active.checked=true;f.elements.customization_type.value="none";f.elements.customization_photo_count.value=0;f.elements.customization_photo_required.checked=true;el("productCustomFields").replaceChildren();el("productImageFile").value="";el("productImagePreview").src="";el("productImagePreview").classList.add("hidden");el("productMessage").textContent="";updateProductProfitPreview();}
-function updateProductProfitPreview(){const f=el("productForm"),profit=Number(f.elements.price.value||0)-Number(f.elements.cost_price.value||0),box=el("productProfitPreview");box.replaceChildren();const strong=document.createElement("strong");strong.textContent=money(profit);strong.style.color=profit>=0?"#28784b":"#b42318";const note=document.createElement("span");note.className="muted";note.textContent=profit>=0?"Estimated profit per item":"Selling price is below cost price";box.append(strong,note);}
-el("productForm").elements.cost_price.addEventListener("input",updateProductProfitPreview);el("productForm").elements.price.addEventListener("input",updateProductProfitPreview);
-el("productImageFile").addEventListener("change",()=>{const file=el("productImageFile").files[0],preview=el("productImagePreview");if(!file){preview.src="";preview.classList.add("hidden");return;}if(!["image/jpeg","image/png","image/webp"].includes(file.type)){alert("Please choose a JPG, PNG or WEBP image.");el("productImageFile").value="";preview.src="";preview.classList.add("hidden");return;}if(file.size>5*1024*1024){alert("Please choose an image smaller than 5 MB.");el("productImageFile").value="";preview.src="";preview.classList.add("hidden");return;}preview.src=URL.createObjectURL(file);preview.classList.remove("hidden");});
-async function uploadProductPhoto(file){const extension=(file.name.split(".").pop()||"jpg").toLowerCase(),safeExtension=["jpg","jpeg","png","webp"].includes(extension)?extension:"jpg",path="products/"+crypto.randomUUID()+"."+safeExtension;const {error}=await sb.storage.from("Product -image").upload(path,file,{cacheControl:"3600",upsert:false,contentType:file.type});if(error)throw new Error("Photo upload failed: "+error.message+". Check Product -image bucket and admin upload permission.");const {data}=sb.storage.from("Product -image").getPublicUrl(path);if(!data?.publicUrl){await sb.storage.from("Product -image").remove([path]).catch(()=>{});throw new Error("Photo uploaded, but public URL could not be generated. Check that Product -image is Public.");}return {url:data.publicUrl,path};}
-el("productForm").addEventListener("submit",async e=>{
- e.preventDefault();
- const f=e.target,id=f.elements.id.value,saveButton=f.querySelector('button[type="submit"]');
- const previous=id?productCache.find(p=>String(p.id)===String(id)):null;
- let uploadedPhoto=null,productId=id||null,productSaved=false;
- saveButton.disabled=true;el("productMessage").textContent="Validating product details...";
- try{
-  const costPrice=Number(f.elements.cost_price.value),sellingPrice=Number(f.elements.price.value),stock=Number(f.elements.stock_quantity.value);
-  if(!f.elements.name.value.trim()||!Number.isFinite(costPrice)||costPrice<0||!Number.isFinite(sellingPrice)||sellingPrice<0||!Number.isInteger(stock)||stock<0)throw new Error("Enter a product name, valid non-negative cost and selling prices, and a whole-number stock quantity.");
-  const fields=readProductCustomFields();
-  const photoCount=Number(f.elements.customization_photo_count.value||0);
-  if(!Number.isInteger(photoCount)||photoCount<0||photoCount>20)throw new Error("Customer photo count must be a whole number between 0 and 20.");
-  const phoneModels=f.elements.phone_models.value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  let type=f.elements.customization_type.value;
-  if(fields.length||f.elements.phone_enabled.checked||f.elements.is_customisable.checked){if(type==="none")type="text";}
-  if(photoCount>0){if(type==="none")type="photo";else if(type==="text")type="text_photo";}
-  const customisable=type!=="none"||fields.length>0||photoCount>0||f.elements.phone_enabled.checked||f.elements.is_customisable.checked;
-  if(f.elements.phone_enabled.checked&&!phoneModels.length)throw new Error("Add at least one phone model or turn off the phone model option.");
-  if(["photo","text_photo"].includes(type)&&photoCount<1)throw new Error("Set the number of customer photos to at least 1 for this customisation type.");
-  const selectedPhoto=el("productImageFile").files[0];
-  let imageUrl=f.elements.image_url.value.trim()||null;
-  if(selectedPhoto){
-   if(!["image/jpeg","image/png","image/webp"].includes(selectedPhoto.type))throw new Error("Please choose a JPG, PNG or WEBP image.");
-   if(selectedPhoto.size>5*1024*1024)throw new Error("Please choose an image smaller than 5 MB.");
-   el("productMessage").textContent="Uploading product photo...";
-   uploadedPhoto=await uploadProductPhoto(selectedPhoto);imageUrl=uploadedPhoto.url;
-  }  const payload={name:f.elements.name.value.trim(),price:sellingPrice,category:f.elements.category.value.trim()||null,image_url:imageUrl,description:f.elements.description.value.trim()||null,stock_quantity:stock,is_customisable:customisable,is_active:f.elements.is_active.checked,customization_type:type,customization_required:f.elements.customization_required.checked||customisable,customization_fields:fields,customization_photo_count:photoCount,customization_photo_required:f.elements.customization_photo_required.checked,customization_options:{phone_enabled:f.elements.phone_enabled.checked,phone_models:phoneModels}};
-  el("productMessage").textContent="Saving product details...";
-  const result=id?await sb.from("store_products").update(payload).eq("id",id).select("id").single():await sb.from("store_products").insert(payload).select("id").single();
-  if(result.error)throw result.error;
-  productId=id||result.data?.id;
-  if(!productId)throw new Error("The product was saved, but Supabase did not return its product ID. Check store_products permissions and response.");
-  productSaved=true;
-  el("productMessage").textContent="Saving product cost price...";
-  const costResult=await sb.from("zyra_product_costs").upsert({product_id:productId,cost_price:costPrice},{onConflict:"product_id"});
-  if(costResult.error){
-   let rollbackMessage="";
-   if(id&&previous){
-    const oldPayload={name:previous.name,price:previous.price,category:previous.category,image_url:previous.image_url,description:previous.description,stock_quantity:previous.stock_quantity,is_customisable:previous.is_customisable,is_active:previous.is_active,customization_type:previous.customization_type,customization_required:previous.customization_required,customization_fields:previous.customization_fields,customization_photo_count:previous.customization_photo_count,customization_photo_required:previous.customization_photo_required,customization_options:previous.customization_options};
-    const rollback=await sb.from("store_products").update(oldPayload).eq("id",productId);
-    if(rollback.error)rollbackMessage=" Product rollback also failed: "+rollback.error.message;
-   }else if(!id){
-    const rollback=await sb.from("store_products").delete().eq("id",productId);
-    if(rollback.error)rollbackMessage=" New product rollback also failed: "+rollback.error.message;
-   }
-   if(uploadedPhoto){const cleanup=await sb.storage.from("Product -image").remove([uploadedPhoto.path]);if(cleanup.error)rollbackMessage+=" Uploaded image cleanup failed: "+cleanup.error.message;}
-   productSaved=false;
-   throw new Error("Cost price could not be saved: "+costResult.error.message+(rollbackMessage?" "+rollbackMessage:" Product changes were rolled back where possible. Your form has been kept so you can retry."));
+/* Check that the Supabase client is available */
+function checkSupabaseConnection() {
+  if (!window.supabase || !supabaseClient) {
+    console.error("Supabase client is not available.");
+    return false;
   }
-  el("productMessage").textContent="Product and cost price saved. Refreshing products and profit reports...";
-  await Promise.all([loadProducts(),loadOrders({quiet:true})]);
-  resetProductForm();
-  el("productMessage").textContent="Product saved successfully. Product details, image, stock, customisation settings, cost and selling price have been refreshed.";
- }catch(error){
-  console.error("Zyra product save failed:",error);
-  el("productMessage").textContent=(productSaved?"Product details were saved, but a later step failed: ":"Could not save product: ")+(error.message||String(error));
-  if(uploadedPhoto&&!productSaved)await sb.storage.from("Product -image").remove([uploadedPhoto.path]).catch(()=>{});
- }finally{saveButton.disabled=false;}
-});
 
-/* ZYRA PRE-ORDER, HOLIDAY AND COURIER MANAGEMENT (2026 UPDATE) */
-function zyraDateString(date){const d=new Date(date);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");}
-function zyraParseDate(value){if(!value)return null;const parts=String(value).slice(0,10).split("-").map(Number);if(parts.length!==3||parts.some(x=>!x))return null;return new Date(parts[0],parts[1]-1,parts[2],12,0,0);}
-function zyraAddBusinessDays(start,count){let d=zyraParseDate(start);if(!d)return null;let added=0;while(added<count){d.setDate(d.getDate()+1);const day=d.getDay(),key=zyraDateString(d);if(day!==0&&day!==6&&!zyraHolidayDates.has(key))added++;}return zyraDateString(d);}
-function zyraAddCalendarDays(start,count){const d=zyraParseDate(start);if(!d)return null;d.setDate(d.getDate()+count);return zyraDateString(d);}
-async function loadZyraHolidays(){zyraHolidayLoadError="";const {data,error}=await sb.from("zyra_holidays").select("holiday_date,holiday_name");if(error){zyraHolidayLoadError=error.message;zyraHolidayDates=new Set();console.warn("Holiday dates unavailable:",error.message);return false;}zyraHolidayDates=new Set((data||[]).map(x=>String(x.holiday_date).slice(0,10)));return true;}
-function preorderEstimate(confirmedAt){if(!confirmedAt)return null;if(zyraHolidayLoadError)return null;const start=zyraDateString(confirmedAt);return {from:zyraAddBusinessDays(start,15),to:zyraAddBusinessDays(start,21)};}
-function courierEstimate(method,handover){if(!handover)return null;const start=String(handover).slice(0,10);if(method==="Straightway Couriers")return {from:zyraAddCalendarDays(start,1),to:zyraAddCalendarDays(start,1),label:"1 calendar day"};if(method==="Royal Express")return {from:zyraAddCalendarDays(start,2),to:zyraAddCalendarDays(start,2),label:"2 calendar days"};if(method==="Speed Post"){if(zyraHolidayLoadError)return null;return {from:zyraAddBusinessDays(start,4),to:zyraAddBusinessDays(start,5),label:"4–5 working days"};}return null;}
-function displayDate(value){if(!value)return "Not set";const d=zyraParseDate(value);return d?d.toLocaleDateString("en-LK",{year:"numeric",month:"short",day:"numeric"}):String(value);}
-function createField(label,node){const wrap=document.createElement("div"),l=document.createElement("label");wrap.className="field";l.textContent=label;wrap.append(l,node);return wrap;}
-function renderOrders(orders){
- const root=el("ordersList");root.replaceChildren();if(!orders.length){root.textContent="No store orders have been placed yet.";return;}
- orders.forEach(order=>{
-  const card=document.createElement("article");card.className="order-card";const head=document.createElement("div");head.className="topline";const title=document.createElement("h3");title.textContent=(order.order_number||order.id)+" · "+(order.customer_name||"Customer");const total=document.createElement("strong");total.textContent=money(order.total_amount);head.append(title,total);card.append(head);
-  const info=document.createElement("p");info.className="muted";info.textContent=[order.phone||"",order.email||"No email",order.district||"",order.city||"",order.postal_code||"",order.payment_method||"",order.created_at?new Date(order.created_at).toLocaleString():""].filter(Boolean).join(" · ");card.append(info);
-  const address=document.createElement("p");address.textContent="Delivery address: "+[order.delivery_address,order.city,order.district,order.postal_code].filter(Boolean).join(", ");card.append(address);if(order.customer_notes){const note=document.createElement("p");note.textContent="Order notes: "+order.customer_notes;card.append(note);}
-  const items=order.store_order_items||[],itemBox=document.createElement("div");itemBox.style.margin="12px 0";if(!items.length)itemBox.textContent="No product items linked to this order.";else items.forEach(it=>{const line=document.createElement("div");line.className="itemline";line.textContent=`${it.product_name} × ${it.quantity} — ${money(Number(it.unit_price)*Number(it.quantity))}`;if(it.is_customised&&it.customisation_details)appendCustomisationDetails(line,it.customisation_details);itemBox.append(line);});card.append(itemBox);
-  const paymentBox=document.createElement("div");paymentBox.className="subpanel";const payTitle=document.createElement("strong");payTitle.textContent="Customer payment slip";paymentBox.append(payTitle);if(order.payment_slip_path){const p=document.createElement("p");p.className="muted";p.textContent=order.payment_slip_file_name||"Payment slip uploaded";paymentBox.append(p);const a=document.createElement("div");a.className="actions";const v=document.createElement("button");v.className="btn light";v.textContent="VIEW PAYMENT SLIP";v.onclick=()=>viewPaymentSlip(order.payment_slip_path,v);const d=document.createElement("button");d.className="btn secondary";d.textContent="DOWNLOAD PAYMENT SLIP";d.onclick=()=>downloadPaymentSlip(order.payment_slip_path,d,order.payment_slip_file_name);a.append(v,d);paymentBox.append(a);}else{const p=document.createElement("p");p.className="muted";p.textContent="No customer payment slip attached.";paymentBox.append(p);}card.append(paymentBox);
-  const track=trackingCache.get(order.id)||{};const box=document.createElement("div");box.className="subpanel";const heading=document.createElement("h3");heading.textContent="Pre-order preparation & courier management";box.append(heading);
-  const preGrid=document.createElement("div");preGrid.className="manual-grid";
-  const preStatus=makeSelect("Pre-order status",["pending","confirmed","processing","ready_for_dispatch","cancelled"],order.preorder_status||"pending");
-  const confirmDate=makeInput("Confirmation date (starts preparation estimate)",order.preorder_confirmed_at?String(order.preorder_confirmed_at).slice(0,10):"");confirmDate.input.type="date";
-  const readyFrom=makeInput("Estimated ready date — from",order.preorder_estimated_ready_from||"");readyFrom.input.type="date";
-  const readyTo=makeInput("Estimated ready date — to",order.preorder_estimated_ready_to||"");readyTo.input.type="date";
-  const actualReady=makeInput("Actual ready-for-dispatch date",order.actual_ready_for_dispatch_date||"");actualReady.input.type="date";
-  const prepInfo=document.createElement("p");prepInfo.className="muted";prepInfo.textContent=zyraHolidayLoadError?"Holiday calendar could not be loaded. Add/restore zyra_holidays access before generating estimates.":"Default preparation: 15–21 business days after confirmation, excluding weekends and dates in zyra_holidays. Estimated dates can be edited manually.";
-  [preStatus,confirmDate,readyFrom,readyTo,actualReady].forEach(x=>preGrid.append(x.wrap));box.append(preGrid,prepInfo);
-  const courierTitle=document.createElement("h3");courierTitle.textContent="Courier / delivery details";box.append(courierTitle);const grid=document.createElement("div");grid.className="manual-grid";
-  const method=makeSelect("Courier method / company",["Not selected","Straightway Couriers","Royal Express","Speed Post","Customer Pickup"],track.courier||track.courier_method||"Not selected");
-  const area=makeSelect("Delivery area",["Not selected","Colombo 1–15","Colombo suburbs","Outside Colombo"],track.delivery_area||"Not selected");
-  const reference=makeInput("Courier reference",track.courier_reference||"");const tracking=makeInput("Tracking number / ID",track.tracking_id||"");
-  const courierStatus=makeSelect("Courier delivery status",["Not dispatched","Handed over to courier","Dispatched","In transit","Delivered","Returned"],track.status||"Not dispatched");
-  const courierCost=makeInput("Actual courier cost paid by Zyra (LKR)",track.courier_cost??0);courierCost.input.type="number";courierCost.input.min="0";courierCost.input.step="0.01";
-  const customerFee=makeInput("Delivery charge to customer (LKR)",order.delivery_fee??0);customerFee.input.type="number";customerFee.input.min="0";customerFee.input.step="0.01";
-  const handover=makeInput("Courier handover date",track.handover_date||"");handover.input.type="date";
-  const courierEstimateDate=makeInput("Estimated courier delivery date (manual override)",track.courier_estimated_delivery_date||"");courierEstimateDate.input.type="date";
-  const estimatedText=makeInput("Estimated delivery note / range",track.estimated_delivery||"");
-  const location=makeInput("Current tracking location",track.location||"");const note=makeInput("Courier update / note",track.note||"");
-  [method,area,reference,tracking,courierStatus,courierCost,customerFee,handover,courierEstimateDate,estimatedText,location,note].forEach(x=>grid.append(x.wrap));box.append(grid);
-  const rate=document.createElement("button");rate.type="button";rate.className="btn light";rate.textContent="APPLY SUGGESTED CUSTOMER DELIVERY RATE";rate.onclick=()=>{const m=method.input.value,a=area.input.value;if(m==="Straightway Couriers"&&a==="Outside Colombo"){alert("Straightway Couriers does not deliver outside Colombo. Choose Royal Express or Speed Post.");return;}const n=deliveryRate(m,a);if(n===null){alert("Select a supported courier and delivery area first.");return;}customerFee.input.value=n;};
-  const estimateBtn=document.createElement("button");estimateBtn.type="button";estimateBtn.className="btn light";estimateBtn.textContent="CALCULATE DEFAULT ESTIMATES";estimateBtn.onclick=()=>{if(preStatus.input.value==="confirmed"&&!confirmDate.input.value)confirmDate.input.value=zyraDateString(new Date());if(confirmDate.input.value){const e=preorderEstimate(confirmDate.input.value);if(e){readyFrom.input.value=e.from;readyTo.input.value=e.to;}else alert("Could not calculate preparation dates. Check zyra_holidays access.");}if(handover.input.value){const e=courierEstimate(method.input.value,handover.input.value);if(e){courierEstimateDate.input.value=e.to;estimatedText.input.value=e.label+(e.from!==e.to?": "+e.from+" to "+e.to:" — "+e.to);}else if(method.input.value==="Customer Pickup")estimatedText.input.value="Customer pickup — no courier estimate";else alert("Could not calculate courier estimate. Check holiday dates for Speed Post.");}};
-  const save=document.createElement("button");save.type="button";save.className="btn";save.textContent="SAVE PRE-ORDER & COURIER DETAILS";save.onclick=()=>saveZyraOrderDetails(order.id,{preorder_status:preStatus.input.value,preorder_confirmed_at:confirmDate.input.value||null,preorder_estimated_ready_from:readyFrom.input.value||null,preorder_estimated_ready_to:readyTo.input.value||null,actual_ready_for_dispatch_date:actualReady.input.value||null,courier:method.input.value==="Not selected"?"Not assigned":method.input.value,delivery_area:area.input.value==="Not selected"?null:area.input.value,courier_reference:reference.input.value.trim()||null,tracking_id:tracking.input.value.trim(),status:courierStatus.input.value,courier_cost:Number(courierCost.input.value||0),customer_delivery_fee:Number(customerFee.input.value||0),handover_date:handover.input.value||null,courier_estimated_delivery_date:courierEstimateDate.input.value||null,estimated_delivery:estimatedText.input.value.trim()||null,location:location.input.value.trim()||null,note:note.input.value.trim()||null},save);
-  box.append(rate,estimateBtn,save);const msg=document.createElement("p");msg.className="message";box.append(msg);card.append(box);
-  const actions=document.createElement("div");actions.className="actions";const orderStatus=makeSelect("Order status",["pending","confirmed","processing","shipped","dispatched","in_transit","out_for_delivery","delivered","cancelled"],order.order_status||"pending");const update=document.createElement("button");update.className="btn";update.textContent="UPDATE ORDER STATUS";update.onclick=()=>updateOrderStatus(order.id,orderStatus.input.value,update);const invoice=document.createElement("button");invoice.className="btn secondary";invoice.textContent="PRINT INVOICE";invoice.onclick=()=>printInvoice(order,track);const pdf=document.createElement("button");pdf.className="btn secondary";pdf.textContent="DOWNLOAD PDF INVOICE";pdf.onclick=()=>downloadInvoicePDF(order,track);const del=document.createElement("button");del.className="btn danger";del.textContent="DELETE ORDER";del.onclick=()=>deleteOrder(order.id,order.order_number||order.id,del);actions.append(orderStatus.wrap,update,invoice,pdf,del);card.append(actions);root.append(card);
- });
-}
-async function saveZyraOrderDetails(id,d,button){
- button.disabled=true;const old=button.textContent;button.textContent="SAVING...";
- try{
-  if(d.courier==="Straightway Couriers"&&d.delivery_area==="Outside Colombo")throw new Error("Straightway Couriers is only available for Colombo 1–15 and Colombo suburbs.");
-  for(const k of ["courier_cost","customer_delivery_fee"])if(!Number.isFinite(d[k])||d[k]<0)throw new Error("Courier cost and customer delivery fee must be valid non-negative amounts.");
-  const current=orderCache.find(x=>x.id===id);if(!current)throw new Error("Order is no longer in the loaded order list.");
-  let confirmed=d.preorder_confirmed_at;if(d.preorder_status==="confirmed"&&!confirmed)confirmed=zyraDateString(new Date());
-  if(d.preorder_status==="confirmed"&&!d.preorder_estimated_ready_from&&!d.preorder_estimated_ready_to){const est=preorderEstimate(confirmed);if(est){d.preorder_estimated_ready_from=est.from;d.preorder_estimated_ready_to=est.to;}}
-  const preorder={preorder_status:d.preorder_status,preorder_confirmed_at:confirmed?new Date(confirmed+"T12:00:00").toISOString():null,preorder_estimated_ready_from:d.preorder_estimated_ready_from,preorder_estimated_ready_to:d.preorder_estimated_ready_to,actual_ready_for_dispatch_date:d.actual_ready_for_dispatch_date};
-  const upd=await sb.from("store_orders").update(preorder).eq("id",id).select("id");if(upd.error)throw new Error("Pre-order details could not be saved: "+upd.error.message);if(!upd.data?.length)throw new Error("No pre-order fields were updated. Check store_orders UPDATE permissions.");
-  const {data:oldTrack,error:findError}=await sb.from("zyra_orders").select("tracking_id,store_order_id").eq("store_order_id",id).maybeSingle();if(findError)throw findError;
-  const payload={store_order_id:id,tracking_id:d.tracking_id||oldTrack?.tracking_id||("ZYRA-"+String(id).slice(0,8).toUpperCase()),courier:d.courier||"Not assigned",courier_reference:d.courier_reference,status:d.status||"Not dispatched",location:d.location,note:d.note,estimated_delivery:d.estimated_delivery,delivery_area:d.delivery_area,courier_cost:d.courier_cost,handover_date:d.handover_date,courier_estimated_delivery_date:d.courier_estimated_delivery_date,updated_at:new Date().toISOString()};
-  const tr=oldTrack?await sb.from("zyra_orders").update(payload).eq("store_order_id",id).select("store_order_id"):await sb.from("zyra_orders").insert({...payload,customer_name:current.customer_name||"Customer"}).select("store_order_id");if(tr.error)throw new Error("Courier details could not be saved: "+tr.error.message);if(!tr.data?.length)throw new Error("No courier record was saved.");
-  const subtotal=Number(current.subtotal_amount??(Number(current.total_amount||0)-Number(current.delivery_fee||0)+Number(current.discount_amount||0))),discount=Number(current.discount_amount||0),fee=d.customer_delivery_fee;const feeUpdate=await sb.from("store_orders").update({delivery_fee:fee,total_amount:subtotal-discount+fee}).eq("id",id).select("id");if(feeUpdate.error)throw new Error("Courier saved, but customer delivery charge was not updated: "+feeUpdate.error.message);
-  await loadOrders();alert("Pre-order and courier details saved successfully.");return true;
- }catch(e){alert("Could not save order details: "+(e.message||String(e)));return false;}finally{button.disabled=false;button.textContent=old;}
+  return true;
 }
 
-setManualOrderDate();el("manualOrderForm").elements.order_number.value=generateManualOrderNumber();addManualItem();resetExpenseForm();
-if(sb){
- sb.auth.onAuthStateChange((_event,session)=>{
-  if(!session){showDashboard(false);return;}
-  if(!isAuthorisedAdmin(session.user)){
-   showDashboard(false);
-   el("loginMessage").textContent="This account is not authorised to access the Zyra admin dashboard.";
-   Promise.resolve().then(()=>sb.auth.signOut()).catch(error=>console.error("Could not sign out unauthorised session:",error));
+
+/* Start the admin application */
+document.addEventListener("DOMContentLoaded", function () {
+  if (!checkSupabaseConnection()) {
+    alert("The database connection could not be initialised.");
+    return;
   }
- });
+
+  console.log("Zyra admin application initialised.");
+});/* =========================================================
+   PART 12 — ADMIN SESSION SAFETY
+========================================================= */
+
+async function verifyAdminAccess(user) {
+  if (!user || !user.id) {
+    return false;
+  }
+
+  try {
+    /*
+      This assumes admin_users has a user_id column.
+      Confirm the actual schema before using this query.
+    */
+    const { data, error } = await supabaseClient
+      .from("admin_users")
+      .select("user_id")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    if (error) {
+      console.error("Admin permission check failed:", error);
+      return false;
+    }
+
+    return Boolean(data);
+
+  } catch (error) {
+    console.error("Admin access verification error:", error);
+    return false;
+  }
 }
-checkSession();
-</script></body></html>
+
+
+async function protectAdminDashboard() {
+  const {
+    data: { session },
+    error
+  } = await supabaseClient.auth.getSession();
+
+  if (error || !session?.user) {
+    document.getElementById("dashboard")?.classList.add("hidden");
+    document.getElementById("loginScreen")?.classList.remove("hidden");
+    return false;
+  }
+
+  const authorised = await verifyAdminAccess(session.user);
+
+  if (!authorised) {
+    await supabaseClient.auth.signOut();
+
+    document.getElementById("dashboard")?.classList.add("hidden");
+    document.getElementById("loginScreen")?.classList.remove("hidden");
+
+    alert("You do not have permission to access the Zyra admin dashboard.");
+
+    return false;
+  }
+
+  return true;
+}
+/* =========================================================
+   PART 13 — FINAL ADMIN ACCESS PROTECTION
+========================================================= */
+
+/*
+  This function checks the current Supabase session
+  and verifies that the logged-in user is an admin.
+*/
+
+async function initialiseProtectedAdmin() {
+  try {
+    if (!checkSupabaseConnection()) {
+      throw new Error("Supabase connection is unavailable.");
+    }
+
+    const {
+      data: { session },
+      error
+    } = await supabaseClient.auth.getSession();
+
+    if (error) {
+      throw error;
+    }
+
+    if (!session || !session.user) {
+      document.getElementById("dashboard")
+        ?.classList.add("hidden");
+
+      document.getElementById("loginScreen")
+        ?.classList.remove("hidden");
+
+      return;
+    }
+
+    const authorised = await verifyAdminAccess(session.user);
+
+    if (!authorised) {
+      await supabaseClient.auth.signOut();
+
+      document.getElementById("dashboard")
+        ?.classList.add("hidden");
+
+      document.getElementById("loginScreen")
+        ?.classList.remove("hidden");
+
+      return;
+    }
+
+    openDashboard();
+
+  } catch (error) {
+    console.error("Admin initialisation failed:", error);
+
+    document.getElementById("dashboard")
+      ?.classList.add("hidden");
+
+    document.getElementById("loginScreen")
+      ?.classList.remove("hidden");
+  }
+}
+
+
+/* =========================================================
+   AUTHENTICATION STATE
+========================================================= */
+
+supabaseClient.auth.onAuthStateChange(
+  async function (event, session) {
+
+    if (event === "SIGNED_OUT" || !session) {
+      document.getElementById("dashboard")
+        ?.classList.add("hidden");
+
+      document.getElementById("loginScreen")
+        ?.classList.remove("hidden");
+
+      return;
+    }
+
+    if (event === "SIGNED_IN") {
+      const authorised = await verifyAdminAccess(session.user);
+
+      if (!authorised) {
+        await supabaseClient.auth.signOut();
+
+        alert(
+          "You do not have permission to access the Zyra admin dashboard."
+        );
+
+        return;
+      }
+
+      openDashboard();
+    }
+  }
+);
+
+
+/* =========================================================
+   FINAL INITIALISATION
+========================================================= */
+
+document.addEventListener(
+  "DOMContentLoaded",
+  initialiseProtectedAdmin
+);
+
+/* =========================================================
+   PART 14 — PAYMENT FUNCTION COMPATIBILITY
+========================================================= */
+
+function displayPaymentVerification() {
+  return displayPaymentVerifications();
+}
+
+/* =========================================================
+   PART 15 — ADMIN REFRESH HELPERS
+========================================================= */
+
+async function refreshProductsAndOrders() {
+  try {
+    await Promise.all([
+      loadProducts(),
+      loadOrders()
+    ]);
+
+    syncAdminDashboard();
+
+    return true;
+
+  } catch (error) {
+    console.error("Admin refresh failed:", error);
+
+    alert(
+      "Unable to refresh the admin dashboard: " +
+      error.message
+    );
+
+    return false;
+  }
+}
+
+
+/* Refresh button compatibility */
+async function refreshAdminDashboard() {
+  return await refreshProductsAndOrders();
+}
+
+
+/* =========================================================
+   ADMIN LOGOUT
+========================================================= */
+
+async function secureAdminLogout() {
+  const confirmed = confirm(
+    "Are you sure you want to log out?"
+  );
+
+  if (!confirmed) return;
+
+  try {
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) throw error;
+
+    document.getElementById("dashboard")
+      ?.classList.add("hidden");
+
+    document.getElementById("loginScreen")
+      ?.classList.remove("hidden");
+
+  } catch (error) {
+    console.error("Logout error:", error);
+
+    alert(
+      "Unable to log out: " + error.message
+    );
+  }
+}
+
+</script>
+</body>
+</html>
