@@ -1,5 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -256,7 +255,8 @@ th {
   background: #f7f3ef;
 }
 
-td img {  width: 55px;
+td img {
+  width: 55px;
   height: 55px;
   object-fit: cover;
 }
@@ -268,56 +268,13 @@ td img {  width: 55px;
   background: #fcfaf8;
 }
 
-.media-manager h3 {
-  margin-bottom: 8px;
-  font-size: 15px;
-}
-
-.media-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 12px;
-}
-
-.media-item {
-  width: 118px;
-  padding: 7px;
-  background: white;
-  border: 1px solid var(--border);
-}
-
-.media-item img,
-.media-item video {
-  width: 100%;
-  height: 92px;
-  object-fit: cover;
-  display: block;
-  background: #eee;
-}
-
-.media-item small {
-  display: block;
-  margin: 6px 0;
-  overflow-wrap: anywhere;
-  font-size: 10px;
-}
-
-.media-item button {
-  width: 100%;
-  padding: 6px;
-  border: 0;
-  background: #a33c3c;
-  color: white;
-  font-size: 11px;
-}
-
-.media-help {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.5;
-  margin-top: 7px;
-}
+.media-manager h3 { margin-bottom: 8px; font-size: 15px; }
+.media-grid { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+.media-item { width: 118px; padding: 7px; background: white; border: 1px solid var(--border); }
+.media-item img, .media-item video { width: 100%; height: 92px; object-fit: cover; display: block; background: #eee; }
+.media-item small { display: block; margin: 6px 0; overflow-wrap: anywhere; font-size: 10px; }
+.media-item button { width: 100%; padding: 6px; border: 0; background: #a33c3c; color: white; font-size: 11px; }
+.media-help { color: var(--muted); font-size: 12px; line-height: 1.5; margin-top: 7px; }
 
 .status {
   display: inline-block;
@@ -379,68 +336,26 @@ td img {  width: 55px;
   }
 }
 
-.payment-summary {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin-bottom: 20px;
-}
-
-.payment-stat {
-  background: #fff;
-  border: 1px solid var(--border);
-  padding: 18px;
-}
-
-.payment-stat p {
-  color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 8px;
-}
-
-.payment-stat strong {
-  color: var(--wine);
-  font-size: 23px;
-}
-
-.payment-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-
-.payment-actions .btn {
-  margin: 0;
-}
-
-.payment-status {
-  display: inline-block;
-  padding: 5px 9px;
-  border-radius: 20px;
-  background: #f2eee9;
-  font-size: 12px;
-}
-
-.payment-status.pending {
-  background: #fff2d8;
-  color: #805600;
-}
-
-.payment-status.verified {
-  background: #e4f4e8;
-  color: #216536;
-}
-
-.payment-status.rejected {
-  background: #fbe7e7;
-  color: #922d2d;
-}
-
-@media(max-width:650px) {
-  .payment-summary {
-    grid-template-columns: 1fr;
-  }
-}
+.payment-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-bottom:20px; }
+.payment-stat { background:#fff; border:1px solid var(--border); padding:18px; }
+.payment-stat p { color:var(--muted); font-size:13px; margin-bottom:8px; }
+.payment-stat strong { color:var(--wine); font-size:23px; }
+.payment-actions { display:flex; flex-wrap:wrap; gap:7px; }
+.payment-actions .btn { margin:0; }
+.payment-status { display:inline-block; padding:5px 9px; border-radius:20px; background:#f2eee9; font-size:12px; }
+.payment-status.pending { background:#fff2d8; color:#805600; }
+.payment-status.verified { background:#e4f4e8; color:#216536; }
+.payment-status.rejected { background:#fbe7e7; color:#922d2d; }
+.expense-summary { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-bottom:20px; }
+.expense-stat { background:#fff; border:1px solid var(--border); padding:18px; }
+.expense-stat p { color:var(--muted); font-size:13px; margin-bottom:8px; }
+.expense-stat strong { color:var(--wine); font-size:23px; }
+.expense-row { display:flex; justify-content:space-between; align-items:center; gap:14px; padding:14px 0; border-bottom:1px solid var(--border); }
+.expense-row:last-child { border-bottom:0; }
+.expense-actions { display:flex; gap:7px; flex-wrap:wrap; }
+.expense-actions button { border:0; padding:8px 11px; }
+@media(max-width:650px) { .expense-summary { grid-template-columns:1fr; } .expense-row { align-items:flex-start; flex-direction:column; } }
+@media(max-width:650px) { .payment-summary { grid-template-columns:1fr; } }
 
 </style>
 </head>
@@ -499,9 +414,7 @@ td img {  width: 55px;
 
     <button onclick="showPanel('orders',this)">
       All Orders
-    </button>
-
-    <button onclick="showPanel('payments',this)">
+    </button>    <button onclick="showPanel('payments',this)">
       Payment Verification
     </button>
 
@@ -511,6 +424,10 @@ td img {  width: 55px;
 
     <button onclick="showPanel('invoices',this)">
       Invoices
+    </button>
+
+    <button onclick="showPanel('expenses',this)">
+      Expenses
     </button>
 
     <button onclick="logout()">
@@ -560,7 +477,9 @@ td img {  width: 55px;
           <h2 id="totalRevenue">0</h2>
         </div>
 
-      </div>      <div class="card">
+      </div>
+
+      <div class="card">
         <h2>Recent Orders</h2>
 
         <div class="table-wrap">
@@ -577,6 +496,7 @@ td img {  width: 55px;
             <tbody id="recentOrders"></tbody>
           </table>
         </div>
+
       </div>
 
     </section>
@@ -586,9 +506,11 @@ td img {  width: 55px;
     <section class="panel" id="products">
 
       <div class="card">
+
         <h2>Add / Edit Product</h2>
 
         <form id="productForm">
+
           <input type="hidden" id="productId">
 
           <div class="form-grid">
@@ -615,23 +537,11 @@ td img {  width: 55px;
 
             <div class="form-group full">
               <label>Upload Product Photos / Videos</label>
-              <input
-                id="productMediaFiles"
-                type="file"
-                accept="image/*,video/mp4,video/webm,video/quicktime"
-                multiple
-              >
-              <p class="media-help">
-                Select multiple photos and/or videos. New files are added to the product gallery when you save.
-              </p>
-
+              <input id="productMediaFiles" type="file" accept="image/*,video/mp4,video/webm,video/quicktime" multiple>
+              <p class="media-help">Select multiple photos and/or videos. New files are added to the product gallery when you save. Supported videos: MP4, WebM and MOV. Keep videos reasonably small for faster loading.</p>
               <div class="media-manager">
                 <h3>Current Product Gallery</h3>
-                <div id="productMediaList" class="media-grid">
-                  <span class="media-help">
-                    Save the product first, then upload its gallery media.
-                  </span>
-                </div>
+                <div id="productMediaList" class="media-grid"><span class="media-help">Save the product first, then upload its gallery media.</span></div>
               </div>
             </div>
 
@@ -650,19 +560,22 @@ td img {  width: 55px;
 
           </div>
 
-          <button class="btn" type="submit">SAVE PRODUCT</button>
+          <button class="btn" type="submit">
+            SAVE PRODUCT
+          </button>
 
-          <button
-            class="btn light"
-            type="button"
-            onclick="resetProductForm()"
-          >CLEAR</button>
+          <button class="btn light" type="button" onclick="resetProductForm()">
+            CLEAR
+          </button>
 
           <p id="productMessage"></p>
+
         </form>
+
       </div>
 
       <div class="card">
+
         <h2>Product Inventory</h2>
 
         <div class="table-wrap">
@@ -680,6 +593,7 @@ td img {  width: 55px;
             <tbody id="productTable"></tbody>
           </table>
         </div>
+
       </div>
 
     </section>
@@ -687,7 +601,9 @@ td img {  width: 55px;
     <!-- ALL ORDERS -->
 
     <section class="panel" id="orders">
+
       <div class="card">
+
         <h2>Order Management</h2>
 
         <input
@@ -713,72 +629,39 @@ td img {  width: 55px;
             <tbody id="orderTable"></tbody>
           </table>
         </div>
+
       </div>
+
     </section>
 
     <!-- PAYMENT VERIFICATION -->
 
     <section class="panel" id="payments">
-
       <div class="payment-summary">
-
-        <div class="payment-stat">
-          <p>Awaiting Verification</p>
-          <strong id="paymentsPendingCount">0</strong>
-        </div>
-
-        <div class="payment-stat">
-          <p>Verified Payments</p>
-          <strong id="paymentsVerifiedCount">0</strong>
-        </div>
-
-        <div class="payment-stat">
-          <p>Rejected Payments</p>
-          <strong id="paymentsRejectedCount">0</strong>
-        </div>
-
+        <div class="payment-stat"><p>Awaiting Verification</p><strong id="paymentsPendingCount">0</strong></div>
+        <div class="payment-stat"><p>Verified Payments</p><strong id="paymentsVerifiedCount">0</strong></div>
+        <div class="payment-stat"><p>Rejected Payments</p><strong id="paymentsRejectedCount">0</strong></div>
       </div>
 
       <div class="card">
         <h2>Bank Transfer Payment Review</h2>
-
         <p style="color:#82766f;font-size:13px;margin-bottom:18px">
           Review the customer's payment reference and uploaded slip, then compare the transfer with the actual credit in your bank account before verifying.
         </p>
-
-        <input
-          class="search"
-          id="paymentSearch"
-          placeholder="Search order, customer or payment reference..."
-          oninput="displayPaymentVerification()"
-        >
-
+        <input class="search" id="paymentSearch" placeholder="Search order, customer or payment reference..." oninput="displayPaymentVerification()">
         <div class="table-wrap">
           <table>
-            <thead>
-              <tr>
-                <th>Order</th>
-                <th>Customer</th>
-                <th>Amount</th>
-                <th>Bank</th>
-                <th>Reference</th>
-                <th>Slip</th>
-                <th>Payment Status</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-
+            <thead><tr>
+              <th>Order</th><th>Customer</th><th>Amount</th><th>Bank</th><th>Reference</th><th>Slip</th><th>Payment Status</th><th>Actions</th>
+            </tr></thead>
             <tbody id="paymentVerificationTable"></tbody>
           </table>
         </div>
-
-        <p
-          id="paymentVerificationMessage"
-          style="margin-top:12px;color:#82766f"
-        ></p>
-
+        <p id="paymentVerificationMessage" style="margin-top:12px;color:#82766f"></p>
       </div>
-    </section>    <!-- MANUAL ORDERS -->
+    </section>
+
+    <!-- MANUAL ORDERS -->
 
     <section class="panel" id="manual">
 
@@ -907,11 +790,66 @@ td img {  width: 55px;
 
     </section>
 
+    <!-- EXPENSE MANAGEMENT -->
+    <section class="panel" id="expenses">
+      <div class="expense-summary">
+        <div class="expense-stat"><p>Expenses This Month</p><strong id="monthlyExpenseTotal">LKR 0</strong></div>
+        <div class="expense-stat"><p>Expense Records</p><strong id="expenseRecordCount">0</strong></div>
+      </div>
+
+      <div class="card">
+        <h2 id="expenseFormHeading">Add Business Expense</h2>
+        <form id="expenseForm">
+          <input type="hidden" id="expenseId">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="expenseTitle">Expense Description *</label>
+              <input id="expenseTitle" maxlength="180" required placeholder="e.g. Packaging materials">
+            </div>
+            <div class="form-group">
+              <label for="expenseCategory">Category *</label>
+              <select id="expenseCategory" required>
+                <option value="">Select category</option>
+                <option value="Product">Product / Stock</option>
+                <option value="Packaging">Packaging</option>
+                <option value="Delivery">Delivery / Courier</option>
+                <option value="Advertising">Advertising / Marketing</option>
+                <option value="Website">Website / Software</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="expenseAmount">Amount (LKR) *</label>
+              <input id="expenseAmount" type="number" min="0.01" step="0.01" required placeholder="0.00">
+            </div>
+            <div class="form-group">
+              <label for="expenseDate">Expense Date *</label>
+              <input id="expenseDate" type="date" required>
+            </div>
+          </div>
+          <button class="btn" type="submit" id="expenseSaveButton">SAVE EXPENSE</button>
+          <button class="btn light" type="button" onclick="resetExpenseForm()">CLEAR</button>
+          <p id="expenseMessage" style="margin-top:10px;color:#82766f"></p>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="topbar" style="margin-bottom:15px">
+          <h2 style="margin:0">Business Expenses</h2>
+          <button class="btn light" type="button" onclick="loadExpenses()">REFRESH</button>
+        </div>
+        <input class="search" id="expenseSearch" placeholder="Search description or category..." oninput="displayExpenses()">
+        <div id="expenseList"><p class="media-help">Loading expenses...</p></div>
+      </div>
+    </section>
+
   </main>
 
 </div>
 
-<script>// ======================================
+<script>
+
+// ======================================
 // SUPABASE CONFIGURATION
 // ======================================
 
@@ -932,11 +870,13 @@ const supabaseClient = window.supabase.createClient(
 
 const PRODUCT_TABLE = "store_products";
 const ORDER_TABLE = "zyra_orders";
+const EXPENSE_TABLE = "zyra_expenses";
 const PRODUCT_MEDIA_TABLE = "product_media";
 const PRODUCT_MEDIA_BUCKET = "product-media";
 
 let allOrders = [];
 let allProducts = [];
+let allExpenses = [];
 
 // ======================================
 // HELPERS
@@ -1003,8 +943,7 @@ function renderProductMedia(items) {
       coverButton.disabled = Boolean(item.is_primary);
       coverButton.addEventListener("click", () => setProductMediaCover(item));
       card.append(preview, label, coverButton);
-    } else {
-      card.append(preview, label);
+    } else {      card.append(preview, label);
     }
     const remove = document.createElement("button");
     remove.type = "button";
@@ -1035,214 +974,149 @@ async function loadProductMedia(productId) {
     return;
   }
   renderProductMedia(data || []);
-}// ======================================
-// SET PRODUCT MEDIA AS COVER
-// ======================================
-
-async function setProductMediaCover(item) {
-  if (!item || !item.id || !item.product_id) {
-    alert("Invalid gallery media.");
-    return;
-  }
-
-  if (!confirm("Set this image as the product cover?")) return;
-
-  try {
-    // Only images can be cover images.
-    if (item.media_type === "video") {
-      alert("A video cannot be used as the cover image.");
-      return;
-    }
-
-    const { error: resetError } = await supabaseClient
-      .from(PRODUCT_MEDIA_TABLE)
-      .update({ is_primary: false })
-      .eq("product_id", String(item.product_id));
-
-    if (resetError) throw resetError;
-
-    const { error: updateError } = await supabaseClient
-      .from(PRODUCT_MEDIA_TABLE)
-      .update({ is_primary: true })
-      .eq("id", item.id)
-      .eq("product_id", String(item.product_id));
-
-    if (updateError) throw updateError;
-
-    await loadProductMedia(item.product_id);
-
-    alert("Cover image updated successfully.");
-
-  } catch (error) {
-    console.error("Cover image error:", error);
-    alert("Unable to update cover image: " + error.message);
-  }
 }
-
-
-// ======================================
-// DELETE PRODUCT MEDIA
-// ======================================
-
-async function deleteProductMedia(item) {
-  if (!item || !item.id) {
-    alert("Invalid gallery item.");
-    return;
-  }
-
-  if (!confirm("Remove this gallery media?")) return;
-
-  try {
-    const { error } = await supabaseClient
-      .from(PRODUCT_MEDIA_TABLE)
-      .delete()
-      .eq("id", item.id)
-      .eq("product_id", String(item.product_id));
-
-    if (error) throw error;
-
-    if (item.storage_path) {
-      const { error: storageError } = await supabaseClient
-        .storage
-        .from(PRODUCT_MEDIA_BUCKET)
-        .remove([item.storage_path]);
-
-      if (storageError) {
-        console.warn("Storage cleanup warning:", storageError);
-      }
-    }
-
-    await loadProductMedia(item.product_id);
-
-    alert("Gallery media removed.");
-
-  } catch (error) {
-    console.error("Delete gallery media error:", error);
-    alert("Unable to remove media: " + error.message);
-  }
-}
-
-
-// ======================================
-// UPLOAD PRODUCT GALLERY MEDIA
-// ======================================
 
 async function uploadProductMedia(productId, files) {
-  if (!productId) {
-    alert("Save the product before uploading gallery media.");
-    return;
-  }
-
-  if (!files || !files.length) return;
-
-  const allowedTypes = [
-    "image/jpeg",
-    "image/png",
-    "image/webp",
-    "image/gif",
-    "video/mp4",
-    "video/webm",
-    "video/quicktime"
-  ];
-
-  const maxSize = 50 * 1024 * 1024;
-
-  for (const file of files) {
-    if (!allowedTypes.includes(file.type)) {
-      alert("Unsupported file type: " + file.name);
-      return;
+  const selected = Array.from(files || []);
+  if (!selected.length) return;
+  for (let index = 0; index < selected.length; index++) {
+    const file = selected[index];
+    const isImage = file.type.startsWith("image/");
+    const isVideo = file.type.startsWith("video/");
+    if (!isImage && !isVideo) throw new Error("Unsupported media type: " + file.name);
+    const extension = (file.name.split(".").pop() || (isImage ? "jpg" : "mp4")).toLowerCase().replace(/[^a-z0-9]/g, "");
+    const path = String(productId) + "/" + crypto.randomUUID() + "." + extension;
+    const { error: uploadError } = await supabaseClient.storage
+      .from(PRODUCT_MEDIA_BUCKET)
+      .upload(path, file, { cacheControl: "3600", upsert: false, contentType: file.type || undefined });
+    if (uploadError) throw uploadError;
+    const mediaURL = supabaseClient.storage.from(PRODUCT_MEDIA_BUCKET).getPublicUrl(path).data.publicUrl;
+    const { error: insertError } = await supabaseClient.from(PRODUCT_MEDIA_TABLE).insert({
+      product_id: String(productId),
+      media_type: isVideo ? "video" : "image",
+      media_url: mediaURL,
+      storage_path: path,
+      sort_order: index,
+      is_primary: false
+    });
+    if (insertError) {
+      await supabaseClient.storage.from(PRODUCT_MEDIA_BUCKET).remove([path]);
+      throw insertError;
     }
-
-    if (file.size > maxSize) {
-      alert(file.name + " exceeds the 50 MB limit.");
-      return;
-    }
-  }
-
-  try {
-    const { data: existing, error: existingError } =
-      await supabaseClient
-        .from(PRODUCT_MEDIA_TABLE)
-        .select("id")
-        .eq("product_id", String(productId));
-
-    if (existingError) throw existingError;
-
-    let sortOrder = (existing || []).length;
-
-    for (const file of files) {
-      const extension = file.name.split(".").pop().toLowerCase();
-
-      const safeName = file.name
-        .replace(/\.[^/.]+$/, "")
-        .replace(/[^a-zA-Z0-9_-]/g, "-")
-        .slice(0, 50);
-
-      const storagePath =
-        String(productId) + "/" +
-        Date.now() + "-" +
-        Math.random().toString(36).slice(2, 9) +
-        "-" + safeName + "." + extension;
-
-      const { error: uploadError } = await supabaseClient
-        .storage
-        .from(PRODUCT_MEDIA_BUCKET)
-        .upload(storagePath, file, {
-          cacheControl: "3600",
-          upsert: false,
-          contentType: file.type
-        });
-
-      if (uploadError) throw uploadError;
-
-      const { error: insertError } = await supabaseClient
-        .from(PRODUCT_MEDIA_TABLE)
-        .insert({
-          product_id: String(productId),
-          storage_path: storagePath,
-          media_type: file.type.startsWith("video/")
-            ? "video"
-            : "image",
-          is_primary: false,
-          sort_order: sortOrder
-        });
-
-      if (insertError) {
-        await supabaseClient.storage
-          .from(PRODUCT_MEDIA_BUCKET)
-          .remove([storagePath]);
-
-        throw insertError;
-      }
-
-      sortOrder++;
-    }
-
-    await loadProductMedia(productId);
-
-    alert("Gallery media uploaded successfully.");
-
-  } catch (error) {
-    console.error("Gallery upload error:", error);
-    alert("Upload failed: " + error.message);
   }
 }
 
+async function setProductMediaCover(item) {
+  if (item.media_type !== "image") return;
+  const { error: productError } = await supabaseClient
+    .from(PRODUCT_TABLE)
+    .update({ image_url: productMediaURL(item) })
+    .eq("id", item.product_id);
+  if (productError) { alert("Unable to set cover image: " + productError.message); return; }
+  const { error: clearError } = await supabaseClient
+    .from(PRODUCT_MEDIA_TABLE)
+    .update({ is_primary: false })
+    .eq("product_id", String(item.product_id));
+  if (clearError) { alert("Cover image updated, but gallery primary flag could not be updated: " + clearError.message); }
+  const { error: setError } = await supabaseClient
+    .from(PRODUCT_MEDIA_TABLE)
+    .update({ is_primary: true })
+    .eq("id", item.id);
+  if (setError) { alert("Cover image updated, but gallery primary flag could not be updated: " + setError.message); }
+  await loadProductMedia(item.product_id);
+  await loadProducts();
+}
+
+async function deleteProductMedia(item) {
+  if (!confirm("Remove this media from the product gallery?")) return;
+  const { error } = await supabaseClient.from(PRODUCT_MEDIA_TABLE).delete().eq("id", item.id);
+  if (error) { alert(error.message); return; }
+  if (item.storage_path) {
+    const { error: storageError } = await supabaseClient.storage.from(PRODUCT_MEDIA_BUCKET).remove([item.storage_path]);
+    if (storageError) console.warn("Media record removed, but storage cleanup failed:", storageError);
+  }
+  await loadProductMedia(item.product_id);
+}
+
+function makeTrackingId() {
+  return "ZYR-" +
+    crypto.randomUUID().replace(/-/g, "")
+      .substring(0, 10).toUpperCase();
+}
 
 // ======================================
-// DASHBOARD NAVIGATION
+// AUTHENTICATION
+// ======================================
+
+async function checkSession() {
+  const { data, error } =
+    await supabaseClient.auth.getSession();
+
+  if (error) {
+    console.error(error);
+    return;
+  }
+
+  if (data.session) {
+    showDashboard();
+  } else {
+    showLogin();
+  }
+}
+
+function showLogin() {
+  document.getElementById("loginScreen").classList.remove("hidden");
+  document.getElementById("dashboard").classList.add("hidden");
+}
+
+function showDashboard() {
+  document.getElementById("loginScreen").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+
+  refreshDashboard();
+}
+
+document.getElementById("loginForm")
+  .addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    const email = document.getElementById("loginEmail").value;
+    const password = document.getElementById("loginPassword").value;
+
+    const message = document.getElementById("loginMessage");
+
+    message.textContent = "Signing in...";
+
+    const { error } = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) {
+      message.textContent = error.message;
+      return;
+    }
+
+    showDashboard();
+  });
+
+async function logout() {
+  await supabaseClient.auth.signOut();
+  showLogin();
+}
+
+// ======================================
+// NAVIGATION
 // ======================================
 
 function showPanel(panelId, button) {
+
   document.querySelectorAll(".panel").forEach(panel => {
     panel.classList.remove("active");
   });
 
-  const selectedPanel = document.getElementById(panelId);
-
-  if (!selectedPanel) return;
-
-  selectedPanel.classList.add("active");
+  document.getElementById(panelId).classList.add("active");
 
   document.querySelectorAll(".sidebar button").forEach(btn => {
     btn.classList.remove("active");
@@ -1254,525 +1128,31 @@ function showPanel(panelId, button) {
     overview: "Dashboard",
     products: "Products",
     orders: "All Orders",
+    manual: "Add WhatsApp Order",
+    invoices: "Invoices",
     payments: "Payment Verification",
-    manual: "WhatsApp Orders",
-    invoices: "Invoices"
+    expenses: "Expenses"
   };
 
   document.getElementById("pageTitle").textContent =
-    titles[panelId] || "Admin Dashboard";
-
-  if (panelId === "products") loadProducts();
-  if (panelId === "orders") displayOrders();
-  if (panelId === "payments") displayPaymentVerification();
-  if (panelId === "invoices") displayInvoices();
+    titles[panelId] || "Dashboard";
 }
-
 
 // ======================================
-// LOGIN
+// LOAD DASHBOARD
 // ======================================
 
-document.getElementById("loginForm").addEventListener(
-  "submit",
-  async function(event) {
-    event.preventDefault();
+async function refreshDashboard() {
+  await Promise.all([
+    loadOrders(),
+    loadProducts(),
+    loadExpenses()
+  ]);
 
-    const email = document.getElementById("loginEmail").value.trim();
-    const password = document.getElementById("loginPassword").value;
-
-    const message = document.getElementById("loginMessage");
-
-    message.textContent = "Signing in...";
-
-    try {
-      const { data, error } = await supabaseClient.auth.signInWithPassword({
-        email,
-        password
-      });
-
-      if (error) throw error;
-
-      const user = data.user;
-
-      if (!user) {
-        throw new Error("Unable to identify the logged-in user.");
-      }
-
-      // Verify the user is an authorized Zyra administrator.
-      const { data: adminRecord, error: adminError } =
-        await supabaseClient
-          .from("admin_users")
-          .select("*")
-          .eq("user_id", user.id)
-          .maybeSingle();
-
-      if (adminError) throw adminError;
-
-      if (!adminRecord) {
-        await supabaseClient.auth.signOut();
-        throw new Error("This account is not authorized as an admin.");
-      }
-
-      message.textContent = "";
-
-      await openDashboard();
-
-    } catch (error) {
-      console.error("Login error:", error);
-      message.textContent = error.message;
-    }
-  }
-);
-
-
-// ======================================
-// OPEN ADMIN DASHBOARD
-// ======================================
-
-async function openDashboard() {
-  document.getElementById("loginScreen").classList.add("hidden");
-  document.getElementById("dashboard").classList.remove("hidden");
-
-  await refreshDashboard();
+  updateStats();
 }
-
-
-// ======================================
-// LOGOUT
-// ======================================
-
-async function logout() {
-  if (!confirm("Are you sure you want to log out?")) return;
-
-  const { error } = await supabaseClient.auth.signOut();
-
-  if (error) {
-    alert("Logout error: " + error.message);
-    return;
-  }
-
-  document.getElementById("dashboard").classList.add("hidden");
-  document.getElementById("loginScreen").classList.remove("hidden");
-
-  document.getElementById("loginPassword").value = "";
-  document.getElementById("loginMessage").textContent = "";
-}
-
-
-// ======================================
-// CHECK EXISTING LOGIN SESSION
-// ======================================
-
-async function checkAdminSession() {
-  try {
-    const { data, error } = await supabaseClient.auth.getSession();
-
-    if (error) throw error;
-
-    const session = data.session;
-
-    if (!session) {
-      document.getElementById("dashboard").classList.add("hidden");
-      document.getElementById("loginScreen").classList.remove("hidden");
-      return;
-    }
-
-    const { data: adminRecord, error: adminError } =
-      await supabaseClient
-        .from("admin_users")
-        .select("*")
-        .eq("user_id", session.user.id)
-        .maybeSingle();
-
-    if (adminError) throw adminError;
-
-    if (!adminRecord) {
-      await supabaseClient.auth.signOut();
-
-      document.getElementById("dashboard").classList.add("hidden");
-      document.getElementById("loginScreen").classList.remove("hidden");
-
-      document.getElementById("loginMessage").textContent =
-        "This account is not authorized as an admin.";
-
-      return;
-    }
-
-    await openDashboard();
-
-  } catch (error) {
-    console.error("Session verification error:", error);
-
-    document.getElementById("dashboard").classList.add("hidden");
-    document.getElementById("loginScreen").classList.remove("hidden");
-  }
-}
-
-
-// ======================================
-// AUTH STATE LISTENER
-// ======================================
-
-supabaseClient.auth.onAuthStateChange((event, session) => {
-  if (event === "SIGNED_OUT" || !session) {
-    document.getElementById("dashboard").classList.add("hidden");
-    document.getElementById("loginScreen").classList.remove("hidden");
-  }
-});/* =========================================================
-   PART 3 — PRODUCT MANAGEMENT
-========================================================= */
-
-async function loadProducts() {
-  const table = document.getElementById("productTable");
-
-  if (table) {
-    table.innerHTML = `
-      <tr>
-        <td colspan="6">Loading products...</td>
-      </tr>
-    `;
-  }
-
-  const { data, error } = await supabaseClient
-    .from(PRODUCT_TABLE)
-    .select("*");
-
-  if (error) {
-    console.error("Product loading error:", error);
-
-    if (table) {
-      table.innerHTML = `
-        <tr>
-          <td colspan="6">Unable to load products: ${escapeHTML(error.message)}</td>
-        </tr>
-      `;
-    }
-    return;
-  }
-
-  allProducts = data || [];
-  displayProducts();
-  updateProductCount();
-}
-
-
-function displayProducts() {
-  const table = document.getElementById("productTable");
-  if (!table) return;
-
-  if (!allProducts.length) {
-    table.innerHTML = `
-      <tr>
-        <td colspan="6">No products found.</td>
-      </tr>
-    `;
-    return;
-  }
-
-  table.innerHTML = allProducts.map(product => {
-    const productId = escapeHTML(product.id || "");
-    const name = escapeHTML(product.name || "Unnamed product");
-    const category = escapeHTML(product.category || "Uncategorised");
-    const price = money(product.price || 0);
-    const active = product.is_active === false ? "Inactive" : "Active";
-
-    const image = product.image_url
-      ? `<img
-           src="${escapeHTML(imageURL(product.image_url))}"
-           alt="${name}"
-           style="width:55px;height:55px;object-fit:cover;border-radius:8px;"
-         >`
-      : "No image";
-
-    return `
-      <tr>
-        <td>${image}</td>
-        <td>${name}</td>
-        <td>${category}</td>
-        <td>${price}</td>
-        <td>${active}</td>
-        <td>
-          <button
-            type="button"
-            class="btn btn-secondary"
-            onclick="editProduct('${productId}')"
-          >EDIT</button>
-
-          <button
-            type="button"
-            class="btn btn-danger"
-            onclick="deleteProduct('${productId}')"
-          >DELETE</button>
-        </td>
-      </tr>
-    `;
-  }).join("");
-}
-
-
-function updateProductCount() {
-  const count = document.getElementById("totalProducts");
-
-  if (count) {
-    count.textContent = allProducts.length;
-  }
-}
-
-
-function resetProductForm() {
-  const form = document.getElementById("productForm");
-  if (form) form.reset();
-
-  const productId = document.getElementById("productId");
-  if (productId) productId.value = "";
-
-  const message = document.getElementById("productMessage");
-  if (message) message.textContent = "";
-
-  const mediaList = document.getElementById("productMediaList");
-  if (mediaList) {
-    mediaList.innerHTML = `
-      <p class="muted">Save the product first to upload gallery images.</p>
-    `;
-  }
-}
-
-
-function editProduct(id) {
-  const product = allProducts.find(
-    item => String(item.id) === String(id)
-  );
-
-  if (!product) {
-    alert("Product not found.");
-    return;
-  }
-
-  document.getElementById("productId").value = product.id || "";
-  document.getElementById("productName").value = product.name || "";
-  document.getElementById("productPrice").value = product.price ?? "";
-  document.getElementById("productCategory").value = product.category || "";
-  document.getElementById("productImage").value = product.image_url || "";
-  document.getElementById("productDescription").value =
-    product.description || "";
-
-  document.getElementById("productActive").value =
-    product.is_active === false ? "false" : "true";
-
-  const message = document.getElementById("productMessage");
-  if (message) {
-    message.textContent = "Editing: " + (product.name || "Product");
-  }
-
-  showPanel("products");
-
-  loadProductMedia(product.id);
-
-  document.getElementById("productForm")?.scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
-}
-
-
-async function saveProduct(event) {
-  event.preventDefault();
-
-  const message = document.getElementById("productMessage");
-  const submitButton = document.querySelector(
-    '#productForm button[type="submit"]'
-  );
-
-  const productId = document.getElementById("productId").value.trim();
-  const name = document.getElementById("productName").value.trim();
-  const priceValue = document.getElementById("productPrice").value;
-  const category = document.getElementById("productCategory").value.trim();
-  const image = document.getElementById("productImage").value.trim();
-  const description = document.getElementById("productDescription").value.trim();
-  const activeValue = document.getElementById("productActive").value;
-
-  if (!name) {
-    if (message) message.textContent = "Please enter a product name.";
-    return;
-  }
-
-  const price = Number(priceValue);
-
-  if (!Number.isFinite(price) || price < 0) {
-    if (message) message.textContent = "Please enter a valid product price.";
-    return;
-  }
-
-  const productData = {
-    name,
-    price,
-    category,
-    image_url: image || null,
-    description,
-    is_active: activeValue !== "false"
-  };
-
-  if (submitButton) {
-    submitButton.disabled = true;
-    submitButton.textContent = "SAVING...";
-  }
-
-  if (message) message.textContent = "Saving product...";
-
-  try {
-    let result;
-
-    if (productId) {
-      result = await supabaseClient
-        .from(PRODUCT_TABLE)
-        .update(productData)
-        .eq("id", productId)
-        .select()
-        .single();
-    } else {
-      result = await supabaseClient
-        .from(PRODUCT_TABLE)
-        .insert(productData)
-        .select()
-        .single();
-    }
-
-    if (result.error) {
-      throw result.error;
-    }
-
-    const savedProduct = result.data;
-
-    /*
-      Upload gallery files only after the product has an ID.
-      The gallery uploader is defined in the previous code part.
-    */
-    const mediaInput = document.getElementById("productMediaFiles");
-    const selectedFiles = mediaInput
-      ? Array.from(mediaInput.files || [])
-      : [];
-
-    if (selectedFiles.length) {
-      await uploadProductMedia(savedProduct.id, selectedFiles);
-      mediaInput.value = "";
-    }
-
-    if (message) {
-      message.textContent = productId
-        ? "Product updated successfully."
-        : "Product added successfully.";
-    }
-
-    await loadProducts();
-
-    if (savedProduct.id) {
-      await loadProductMedia(savedProduct.id);
-    }
-
-    document.getElementById("productId").value = savedProduct.id;
-
-  } catch (error) {
-    console.error("Save product error:", error);
-
-    if (message) {
-      message.textContent = "Unable to save product: " + error.message;
-    }
-
-  } finally {
-    if (submitButton) {
-      submitButton.disabled = false;
-      submitButton.textContent = "SAVE PRODUCT";
-    }
-  }
-}
-
-
-async function deleteProduct(id) {
-  const product = allProducts.find(
-    item => String(item.id) === String(id)
-  );
-
-  if (!product) {
-    alert("Product not found.");
-    return;
-  }
-
-  const confirmed = confirm(
-    `Are you sure you want to delete "${product.name}"?`
-  );
-
-  if (!confirmed) return;
-
-  const { error } = await supabaseClient
-    .from(PRODUCT_TABLE)
-    .delete()
-    .eq("id", id);
-
-  if (error) {
-    console.error("Delete product error:", error);
-    alert("Unable to delete product: " + error.message);
-    return;
-  }
-
-  const message = document.getElementById("productMessage");
-  if (message) message.textContent = "Product deleted successfully.";
-
-  await loadProducts();
-}
-
-
-/* Connect the existing product form */
-document.getElementById("productForm")?.addEventListener(
-  "submit",
-  saveProduct
-);
-
-
-/* Load gallery when a product is selected */
-document.getElementById("productMediaFiles")?.addEventListener(
-  "change",
-  function () {
-    const productId = document.getElementById("productId")?.value;
-
-    if (!productId && this.files.length) {
-      const message = document.getElementById("productMessage");
-
-      if (message) {
-        message.textContent =
-          "Save the product first, then upload its gallery images.";
-      }
-
-      this.value = "";
-    }
-  }
-);/* =========================================================
-   PART 4 — WEBSITE ORDER MANAGEMENT
-========================================================= */
-
-const ORDER_STATUSES = [
-  "Pending",
-  "Payment Verification",
-  "Processing",
-  "Confirmed",
-  "Preparing",
-  "Dispatched",
-  "Out for Delivery",
-  "Delivered",
-  "Cancelled"
-];
-
 
 async function loadOrders() {
-  const table = document.getElementById("orderTable");
-
-  if (table) {
-    table.innerHTML = `
-      <tr>
-        <td colspan="8">Loading orders...</td>
-      </tr>
-    `;
-  }
 
   const { data, error } = await supabaseClient
     .from(ORDER_TABLE)
@@ -1780,16 +1160,8 @@ async function loadOrders() {
     .order("created_at", { ascending: false });
 
   if (error) {
-    console.error("Order loading error:", error);
-
-    if (table) {
-      table.innerHTML = `
-        <tr>
-          <td colspan="8">Unable to load orders: ${escapeHTML(error.message)}</td>
-        </tr>
-      `;
-    }
-
+    console.error("Orders error:", error);
+    alert("Unable to load orders: " + error.message);
     return;
   }
 
@@ -1797,1606 +1169,1028 @@ async function loadOrders() {
 
   displayOrders();
   displayRecentOrders();
-  updateOrderMetrics();
+  displayInvoices();
+  displayPaymentVerification();
 }
 
+async function loadProducts() {
 
-function getOrderNumber(order) {
-  return (
-    order.order_number ||
-    order.order_id ||
-    order.id ||
-    "N/A"
-  );
+  const { data, error } = await supabaseClient
+    .from(PRODUCT_TABLE)
+    .select("*")
+    .order("id", { ascending: false });
+
+  if (error) {
+    console.error("Products error:", error);
+    return;
+  }
+
+  allProducts = data || [];
+
+  displayProducts();
 }
 
+// ======================================
+// STATISTICS
+// ======================================
 
-function getCustomerName(order) {
-  return (
-    order.customer_name ||
-    order.full_name ||
-    order.name ||
-    "Customer"
-  );
+function updateStats() {
+
+  document.getElementById("totalOrders").textContent =
+    allOrders.length;
+
+  document.getElementById("pendingOrders").textContent =
+    allOrders.filter(order =>
+      String(order.status || "").toLowerCase() === "pending"
+    ).length;
+
+  document.getElementById("totalProducts").textContent =
+    allProducts.length;
+
+  const revenue = allOrders.reduce((sum, order) => {
+    return sum + Number(order.total_amount || 0);
+  }, 0);
+
+  document.getElementById("totalRevenue").textContent =
+    "LKR " + money(revenue);
 }
 
+// ======================================
+// PRODUCTS
+// ======================================
 
-function getCustomerPhone(order) {
-  return (
-    order.phone ||
-    order.customer_phone ||
-    order.contact_number ||
-    "N/A"
-  );
-}
+function displayProducts() {
 
+  const table = document.getElementById("productTable");
 
-function getOrderTotal(order) {
-  return Number(
-    order.total_amount ??
-    order.total ??
-    order.grand_total ??
-    0
-  );
-}
+  table.innerHTML = "";
 
+  allProducts.forEach(product => {
 
-function getOrderStatus(order) {
-  return order.status || "Pending";
-}
+    const row = document.createElement("tr");
 
+    const image = imageURL(product.image_url);
 
-function formatDate(value) {
-  if (!value) return "N/A";
+    row.innerHTML = `
+      <td>
+        ${image ? `<img src="${escapeHTML(image)}" alt="">` : "No image"}
+      </td>
 
-  const date = new Date(value);
+      <td>${escapeHTML(product.name)}</td>
+      <td>${escapeHTML(product.category)}</td>
+      <td>LKR ${money(product.price)}</td>
 
-  if (Number.isNaN(date.getTime())) return "N/A";
+      <td>
+        <button class="btn light" onclick="editProduct('${escapeHTML(product.id)}')">
+          Edit
+        </button>
 
-  return date.toLocaleString("en-LK", {
-    year: "numeric",
-    month: "short",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit"
+        <button class="btn danger" onclick="deleteProduct('${escapeHTML(product.id)}')">
+          Delete
+        </button>
+      </td>
+    `;
+
+    table.appendChild(row);
   });
 }
 
+document.getElementById("productForm")
+  .addEventListener("submit", async event => {
 
-function displayOrders() {
-  const table = document.getElementById("orderTable");
-  if (!table) return;
+    event.preventDefault();
 
-  const searchValue = (
-    document.getElementById("orderSearch")?.value || ""
-  ).toLowerCase().trim();
+    const id = document.getElementById("productId").value;
+    const mediaFiles = document.getElementById("productMediaFiles").files;
+    const product = {
+      name: document.getElementById("productName").value.trim(),
+      price: Number(document.getElementById("productPrice").value),
+      category: document.getElementById("productCategory").value.trim(),
+      image_url: document.getElementById("productImage").value.trim(),
+      description: document.getElementById("productDescription").value.trim(),
+      is_active: document.getElementById("productActive").value === "true"
+    };
+    const message = document.getElementById("productMessage");
+    const saveButton = event.submitter || event.target.querySelector('button[type="submit"]');
+    if (saveButton) { saveButton.disabled = true; saveButton.textContent = "SAVING..."; }
 
-  const filteredOrders = allOrders.filter(order => {
-    const searchable = [
-      getOrderNumber(order),
-      getCustomerName(order),
-      getCustomerPhone(order),
-      getOrderStatus(order),
-      order.payment_method || "",
-      order.payment_status || ""
-    ].join(" ").toLowerCase();
-
-    return searchable.includes(searchValue);
+    try {
+      let result;
+      if (id) {
+        result = await supabaseClient.from(PRODUCT_TABLE).update(product).eq("id", id).select("id").single();
+      } else {
+        result = await supabaseClient.from(PRODUCT_TABLE).insert(product).select("id").single();
+      }
+      if (result.error) throw result.error;
+      const savedProductId = result.data.id;
+      await uploadProductMedia(savedProductId, mediaFiles);
+      message.textContent = "Product saved successfully.";
+      resetProductForm();
+      await loadProducts();
+      updateStats();
+    } catch (error) {
+      console.error("Product save/media upload error:", error);
+      message.textContent = "Product save or media upload failed: " + error.message;
+    } finally {
+      if (saveButton) { saveButton.disabled = false; saveButton.textContent = "SAVE PRODUCT"; }
+    }
   });
 
-  if (!filteredOrders.length) {
-    table.innerHTML = `
-      <tr>
-        <td colspan="8">No matching orders found.</td>
-      </tr>
-    `;
-    return;
-  }
+function editProduct(id) {
 
-  table.innerHTML = filteredOrders.map(order => {
-    const id = escapeHTML(String(order.id || ""));
-    const orderNumber = escapeHTML(String(getOrderNumber(order)));
-    const customer = escapeHTML(String(getCustomerName(order)));
-    const phone = escapeHTML(String(getCustomerPhone(order)));
-    const status = getOrderStatus(order);
-    const total = money(getOrderTotal(order));
-    const date = escapeHTML(formatDate(order.created_at));
-
-    const statusOptions = ORDER_STATUSES.map(option => `
-      <option
-        value="${escapeHTML(option)}"
-        ${option === status ? "selected" : ""}
-      >${escapeHTML(option)}</option>
-    `).join("");
-
-    return `
-      <tr>
-        <td>${orderNumber}</td>
-        <td>${customer}</td>
-        <td>${phone}</td>
-        <td>${total}</td>
-        <td>${escapeHTML(order.payment_method || "N/A")}</td>
-        <td>
-          <select
-            onchange="updateOrderStatus('${id}', this.value)"
-          >
-            ${statusOptions}
-          </select>
-        </td>
-        <td>${date}</td>
-        <td>
-          <button
-            type="button"
-            class="btn btn-secondary"
-            onclick="viewOrderDetails('${id}')"
-          >VIEW</button>
-        </td>
-      </tr>
-    `;
-  }).join("");
-}
-
-
-function displayRecentOrders() {
-  const table = document.getElementById("recentOrders");
-  if (!table) return;
-
-  const recent = [...allOrders].slice(0, 5);
-
-  if (!recent.length) {
-    table.innerHTML = `
-      <tr>
-        <td colspan="5">No recent orders.</td>
-      </tr>
-    `;
-    return;
-  }
-
-  table.innerHTML = recent.map(order => `
-    <tr>
-      <td>${escapeHTML(String(getOrderNumber(order)))}</td>
-      <td>${escapeHTML(String(getCustomerName(order)))}</td>
-      <td>${money(getOrderTotal(order))}</td>
-      <td>${escapeHTML(String(getOrderStatus(order)))}</td>
-      <td>${escapeHTML(formatDate(order.created_at))}</td>
-    </tr>
-  `).join("");
-}
-
-
-function updateOrderMetrics() {
-  const total = document.getElementById("totalOrders");
-  const pending = document.getElementById("pendingOrders");
-  const revenue = document.getElementById("totalRevenue");
-
-  if (total) {
-    total.textContent = allOrders.length;
-  }
-
-  if (pending) {
-    pending.textContent = allOrders.filter(order => {
-      const status = String(getOrderStatus(order)).toLowerCase();
-
-      return [
-        "pending",
-        "payment verification",
-        "processing"
-      ].includes(status);
-    }).length;
-  }
-
-  if (revenue) {
-    const totalRevenue = allOrders
-      .filter(order => {
-        const status = String(getOrderStatus(order)).toLowerCase();
-        return status !== "cancelled";
-      })
-      .reduce((sum, order) => sum + getOrderTotal(order), 0);
-
-    revenue.textContent = money(totalRevenue);
-  }
-}
-
-
-async function updateOrderStatus(id, newStatus) {
-  if (!ORDER_STATUSES.includes(newStatus)) {
-    alert("Invalid order status.");
-    await loadOrders();
-    return;
-  }
-
-  const order = allOrders.find(
+  const product = allProducts.find(
     item => String(item.id) === String(id)
   );
 
-  if (!order) {
-    alert("Order not found.");
-    await loadOrders();
+  if (!product) return;
+
+  document.getElementById("productId").value = product.id;
+  document.getElementById("productName").value = product.name || "";
+  document.getElementById("productPrice").value = product.price || "";
+  document.getElementById("productCategory").value = product.category || "";
+  document.getElementById("productImage").value = product.image_url || "";
+  document.getElementById("productDescription").value = product.description || "";
+
+  document.getElementById("productActive").value =
+    String(product.is_active !== false);
+  document.getElementById("productMediaFiles").value = "";
+  loadProductMedia(product.id);
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function resetProductForm() {
+  document.getElementById("productForm").reset();
+  document.getElementById("productId").value = "";
+  document.getElementById("productMediaList").innerHTML = '<span class="media-help">Save the product first, then upload its gallery media.</span>';
+}
+
+async function deleteProduct(id) {
+
+  if (!confirm("Are you sure you want to delete this product?")) return;
+
+  const { data: mediaRows, error: mediaLoadError } = await supabaseClient
+    .from(PRODUCT_MEDIA_TABLE).select("id,storage_path").eq("product_id", String(id));
+  if (mediaLoadError) { alert("Unable to check product media: " + mediaLoadError.message); return; }
+
+  const { error } = await supabaseClient
+    .from(PRODUCT_TABLE)
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+    alert(error.message);
     return;
   }
 
-  const previousStatus = getOrderStatus(order);
+  const { error: mediaDeleteError } = await supabaseClient
+    .from(PRODUCT_MEDIA_TABLE).delete().eq("product_id", String(id));
+  if (mediaDeleteError) console.warn("Product deleted, but gallery records could not be removed:", mediaDeleteError);
+  const paths = (mediaRows || []).map(item => item.storage_path).filter(Boolean);
+  if (paths.length) {
+    const { error: storageError } = await supabaseClient.storage.from(PRODUCT_MEDIA_BUCKET).remove(paths);
+    if (storageError) console.warn("Product media storage cleanup failed:", storageError);
+  }
+
+  resetProductForm();
+  await loadProducts();
+  updateStats();
+}
+
+// ======================================
+// ORDER DISPLAY
+// ======================================
+
+function displayOrders() {
+
+  const search = document.getElementById("orderSearch")
+    .value.toLowerCase();
+
+  const table = document.getElementById("orderTable");
+
+  table.innerHTML = "";
+
+  allOrders.filter(order => {
+
+    const text = [
+      order.tracking_id,
+      order.customer_name,
+      order.customer_phone
+    ].join(" ").toLowerCase();
+
+    return text.includes(search);
+
+  }).forEach(order => {
+
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+      <td>${escapeHTML(order.tracking_id)}</td>
+      <td>${escapeHTML(order.customer_name)}</td>
+      <td>${escapeHTML(order.customer_phone)}</td>
+      <td>LKR ${money(order.total_amount)}</td>
+      <td><span class="status">${escapeHTML(order.status)}</span></td>
+      <td>
+        <button class="btn light"
+          onclick="changeOrderStatus('${escapeHTML(order.id)}')">
+          Status
+        </button>
+
+        <button class="btn secondary"
+          onclick="printInvoice('${escapeHTML(order.id)}')">
+          Invoice
+        </button>
+      </td>
+    `;
+
+    table.appendChild(row);
+  });
+}
+
+function paymentStatus(order) {
+  return String(order.payment_status || "Pending").trim().toLowerCase();
+}
+
+function isBankTransfer(order) {
+  return String(order.payment_method || "").toLowerCase().includes("bank") || Boolean(order.payment_slip_path);
+}
+
+function displayPaymentVerification() {
+  const table = document.getElementById("paymentVerificationTable");
+  if (!table) return;
+  const searchInput = document.getElementById("paymentSearch");
+  const search = (searchInput ? searchInput.value : "").toLowerCase();
+  const bankOrders = allOrders.filter(isBankTransfer);
+  const pending = bankOrders.filter(order => !["verified", "paid", "rejected"].includes(paymentStatus(order)));
+  const verified = bankOrders.filter(order => ["verified", "paid"].includes(paymentStatus(order)));
+  const rejected = bankOrders.filter(order => paymentStatus(order) === "rejected");
+  document.getElementById("paymentsPendingCount").textContent = pending.length;
+  document.getElementById("paymentsVerifiedCount").textContent = verified.length;
+  document.getElementById("paymentsRejectedCount").textContent = rejected.length;
+
+  const filtered = bankOrders.filter(order => [order.tracking_id, order.customer_name, order.customer_phone, order.payment_reference, order.selected_bank].join(" ").toLowerCase().includes(search));
+  table.innerHTML = "";
+  if (!filtered.length) {
+    table.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:22px">No bank-transfer payments found.</td></tr>';
+    return;
+  }
+  filtered.forEach(order => {
+    const status = paymentStatus(order);
+    const statusClass = ["verified", "paid"].includes(status) ? "verified" : status === "rejected" ? "rejected" : "pending";
+    const row = document.createElement("tr");
+    const slipButton = order.payment_slip_path
+      ? `<button class="btn light" type="button" onclick="viewPaymentSlip('${String(order.id).replace(/'/g, "\\'")}')">VIEW SLIP</button>`
+      : '<span style="color:#922d2d">No slip uploaded</span>';
+    const canReview = !["verified", "paid", "rejected"].includes(status);
+    row.innerHTML = `
+      <td>${escapeHTML(order.tracking_id || order.id)}</td>
+      <td>${escapeHTML(order.customer_name || "—")}<br><small>${escapeHTML(order.customer_phone || "")}</small></td>
+      <td>LKR ${money(order.total_amount)}</td>
+      <td>${escapeHTML(order.selected_bank || "—")}</td>
+      <td>${escapeHTML(order.payment_reference || "—")}</td>
+      <td>${slipButton}</td>
+      <td><span class="payment-status ${statusClass}">${escapeHTML(order.payment_status || "Pending")}</span></td>
+      <td><div class="payment-actions">
+        ${canReview ? `<button class="btn" type="button" onclick="verifyPayment('${String(order.id).replace(/'/g, "\\'")}')">VERIFY</button><button class="btn danger" type="button" onclick="rejectPayment('${String(order.id).replace(/'/g, "\\'")}')">REJECT</button>` : "—"}
+      </div></td>`;
+    table.appendChild(row);
+  });
+}
+
+async function viewPaymentSlip(orderId) {
+  const order = allOrders.find(item => String(item.id) === String(orderId));
+  if (!order || !order.payment_slip_path) {
+    alert("No payment slip is attached to this order.");
+    return;
+  }
+  const path = String(order.payment_slip_path);
+  if (/^https?:\/\//i.test(path)) {
+    window.open(path, "_blank", "noopener");
+    return;
+  }
+  const { data, error } = await supabaseClient.storage
+    .from("payment-slips")
+    .createSignedUrl(path, 300);
+  if (error || !data || !data.signedUrl) {
+    alert("Unable to open payment slip. Check the payment-slips bucket permissions and stored file path. " + (error ? error.message : ""));
+    return;
+  }
+  window.open(data.signedUrl, "_blank", "noopener");
+}
+
+async function verifyPayment(orderId) {
+  const order = allOrders.find(item => String(item.id) === String(orderId));
+  if (!order) return;
+  if (!confirm("Have you checked your bank account and confirmed that this exact payment was received? Only continue if the money is actually credited.")) return;
+  const { error } = await supabaseClient.from(ORDER_TABLE)
+    .update({ payment_status: "Verified" })
+    .eq("id", orderId);
+  if (error) {
+    alert("Payment verification failed: " + error.message);
+    return;
+  }
+  const message = document.getElementById("paymentVerificationMessage");
+  if (message) message.textContent = "Payment marked as Verified for " + (order.tracking_id || order.id) + ". Order status was not changed automatically.";
+  await loadOrders();
+}async function rejectPayment(orderId) {
+  const order = allOrders.find(item => String(item.id) === String(orderId));
+  if (!order) return;
+
+  const reason = prompt("Enter the reason for rejecting this payment:");
+  if (reason === null) return;
+
+  if (!reason.trim()) {
+    alert("Please enter a rejection reason.");
+    return;
+  }
+
+  const existing =
+    order.customization_details &&
+    typeof order.customization_details === "object"
+      ? order.customization_details
+      : {};
+
+  const updatedDetails = {
+    ...existing,
+    payment_rejection_reason: reason.trim()
+  };
 
   const { error } = await supabaseClient
     .from(ORDER_TABLE)
     .update({
-      status: newStatus
+      payment_status: "Rejected",
+      customization_details: updatedDetails
     })
-    .eq("id", id);
+    .eq("id", orderId);
 
   if (error) {
-    console.error("Order status update error:", error);
-    alert("Unable to update order status: " + error.message);
-    await loadOrders();
+    alert("Payment rejection failed: " + error.message);
     return;
   }
-
-  order.status = newStatus;
-
-  displayOrders();
-  displayRecentOrders();
-  updateOrderMetrics();
-
-  alert(
-    `Order ${getOrderNumber(order)} updated from "${previousStatus}" to "${newStatus}".`
-  );
-}
-
-
-function viewOrderDetails(id) {
-  const order = allOrders.find(
-    item => String(item.id) === String(id)
-  );
-
-  if (!order) {
-    alert("Order not found.");
-    return;
-  }
-
-  const details = [
-    `Order: ${getOrderNumber(order)}`,
-    `Customer: ${getCustomerName(order)}`,
-    `Phone: ${getCustomerPhone(order)}`,
-    `Status: ${getOrderStatus(order)}`,
-    `Payment method: ${order.payment_method || "N/A"}`,
-    `Payment status: ${order.payment_status || "N/A"}`,
-    `Total: ${money(getOrderTotal(order))}`,
-    `Date: ${formatDate(order.created_at)}`,
-    `Address: ${order.address || order.delivery_address || "N/A"}`,
-    `District: ${order.district || "N/A"}`,
-    `Town: ${order.town || "N/A"}`,
-    `Notes: ${order.customer_note || order.notes || "N/A"}`
-  ];
-
-  alert(details.join("\n"));
-}
-
-
-/* Connect the existing order search field */
-document.getElementById("orderSearch")?.addEventListener(
-  "input",
-  displayOrders
-);/* =========================================================
-   PART 5 — PAYMENT VERIFICATION
-========================================================= */
-
-function getPaymentStatus(order) {
-  return (
-    order.payment_status ||
-    order.payment_verification_status ||
-    "Pending"
-  );
-}
-
-
-function getPaymentSlip(order) {
-  return (
-    order.payment_slip_path ||
-    order.payment_slip ||
-    order.slip_url ||
-    ""
-  );
-}
-
-
-function getPaymentReference(order) {
-  return (
-    order.payment_reference ||
-    order.reference_number ||
-    order.bank_reference ||
-    "N/A"
-  );
-}
-
-
-function getPaymentStorageURL(path) {
-  if (!path) return "";
-
-  if (/^https?:\/\//i.test(path)) {
-    return path;
-  }
-
-  const { data } = supabaseClient.storage
-    .from("payment-slips")
-    .getPublicUrl(path);
-
-  return data?.publicUrl || "";
-}
-
-
-function updatePaymentCounters() {
-  const pending = document.getElementById("paymentsPendingCount");
-  const verified = document.getElementById("paymentsVerifiedCount");
-  const rejected = document.getElementById("paymentsRejectedCount");
-
-  const pendingCount = allOrders.filter(order => {
-    return getPaymentStatus(order).toLowerCase() === "pending";
-  }).length;
-
-  const verifiedCount = allOrders.filter(order => {
-    return getPaymentStatus(order).toLowerCase() === "verified";
-  }).length;
-
-  const rejectedCount = allOrders.filter(order => {
-    return getPaymentStatus(order).toLowerCase() === "rejected";
-  }).length;
-
-  if (pending) pending.textContent = pendingCount;
-  if (verified) verified.textContent = verifiedCount;
-  if (rejected) rejected.textContent = rejectedCount;
-}
-
-
-function displayPaymentVerifications() {
-  const table = document.getElementById("paymentVerificationTable");
-  if (!table) return;
-
-  const searchValue = (
-    document.getElementById("paymentSearch")?.value || ""
-  ).toLowerCase().trim();
-
-  const paymentOrders = allOrders.filter(order => {
-    const searchable = [
-      getOrderNumber(order),
-      getCustomerName(order),
-      getCustomerPhone(order),
-      getPaymentStatus(order),
-      getPaymentReference(order)
-    ].join(" ").toLowerCase();
-
-    return searchable.includes(searchValue);
-  });
-
-  if (!paymentOrders.length) {
-    table.innerHTML = `
-      <tr>
-        <td colspan="8">No payment records found.</td>
-      </tr>
-    `;
-    updatePaymentCounters();
-    return;
-  }
-
-  table.innerHTML = paymentOrders.map(order => {
-    const id = escapeHTML(String(order.id || ""));
-    const slip = getPaymentSlip(order);
-    const slipURL = getPaymentStorageURL(slip);
-    const paymentStatus = getPaymentStatus(order);
-
-    const slipLink = slipURL
-      ? `<a href="${escapeHTML(slipURL)}" target="_blank" rel="noopener">VIEW SLIP</a>`
-      : "No slip uploaded";
-
-    const actions = paymentStatus.toLowerCase() === "verified"
-      ? `<span>Verified</span>`
-      : paymentStatus.toLowerCase() === "rejected"
-        ? `<span>Rejected</span>`
-        : `
-          <button
-            type="button"
-            class="btn btn-primary"
-            onclick="reviewPayment('${id}', 'Verified')"
-          >VERIFY</button>
-
-          <button
-            type="button"
-            class="btn btn-danger"
-            onclick="reviewPayment('${id}', 'Rejected')"
-          >REJECT</button>
-        `;
-
-    return `
-      <tr>
-        <td>${escapeHTML(String(getOrderNumber(order)))}</td>
-        <td>${escapeHTML(String(getCustomerName(order)))}</td>
-        <td>${escapeHTML(String(getCustomerPhone(order)))}</td>
-        <td>${money(getOrderTotal(order))}</td>
-        <td>${escapeHTML(String(getPaymentReference(order)))}</td>
-        <td>${slipLink}</td>
-        <td>${escapeHTML(String(paymentStatus))}</td>
-        <td>${actions}</td>
-      </tr>
-    `;
-  }).join("");
-
-  updatePaymentCounters();
-}
-
-
-async function reviewPayment(id, decision) {
-  if (!["Verified", "Rejected"].includes(decision)) {
-    alert("Invalid payment decision.");
-    return;
-  }
-
-  const order = allOrders.find(
-    item => String(item.id) === String(id)
-  );
-
-  if (!order) {
-    alert("Order not found.");
-    return;
-  }
-
-  const confirmed = confirm(
-    `Are you sure you want to mark order ${getOrderNumber(order)} as ${decision.toLowerCase()}?`
-  );
-
-  if (!confirmed) return;
 
   const message = document.getElementById("paymentVerificationMessage");
 
   if (message) {
-    message.textContent = `Updating payment status to ${decision}...`;
-  }
-
-  const { error } = await supabaseClient
-    .from(ORDER_TABLE)
-    .update({
-      payment_status: decision
-    })
-    .eq("id", id);
-
-  if (error) {
-    console.error("Payment verification error:", error);
-
-    if (message) {
-      message.textContent = "Payment update failed: " + error.message;
-    }
-
-    alert("Unable to update payment: " + error.message);
-    return;
-  }
-
-  order.payment_status = decision;
-
-  if (message) {
     message.textContent =
-      `Order ${getOrderNumber(order)} payment marked ${decision.toLowerCase()}.`;
+      "Payment marked as Rejected for " +
+      (order.tracking_id || order.id) + ".";
   }
 
-  displayPaymentVerifications();
-  displayOrders();
-  displayRecentOrders();
-  updateOrderMetrics();
+  await loadOrders();
 }
 
+function displayRecentOrders() {
+  const table = document.getElementById("recentOrders");
+  table.innerHTML = "";
 
-/* Connect payment search */
-document.getElementById("paymentSearch")?.addEventListener(
-  "input",
-  displayPaymentVerifications
-);/* =========================================================
-   PART 6 — MANUAL WHATSAPP ORDERS
-========================================================= */
+  allOrders.slice(0, 5).forEach(order => {
+    const row = document.createElement("tr");
 
-function getManualField(id) {
-  return document.getElementById(id);
-}
-
-
-function manualValue(id) {
-  return getManualField(id)?.value?.trim() || "";
-}
-
-
-function createManualOrderNumber() {
-  const date = new Date();
-
-  const datePart = [
-    date.getFullYear(),
-    String(date.getMonth() + 1).padStart(2, "0"),
-    String(date.getDate()).padStart(2, "0")
-  ].join("");
-
-  const randomPart = Math.floor(1000 + Math.random() * 9000);
-
-  return `ZYR-M-${datePart}-${randomPart}`;
-}
-
-
-async function saveManualOrder(event) {
-  event.preventDefault();
-
-  const submitButton = document.getElementById("manualSubmit");
-  const message = document.getElementById("manualMessage");
-
-  const customerName = manualValue("manualCustomerName");
-  const phone = manualValue("manualCustomerPhone");
-  const address = manualValue("manualAddress");
-  const district = manualValue("manualDistrict");
-  const town = manualValue("manualTown");
-  const productName = manualValue("manualProductName");
-  const quantity = Number(manualValue("manualQuantity") || 1);
-  const unitPrice = Number(manualValue("manualUnitPrice") || 0);
-  const deliveryFee = Number(manualValue("manualDeliveryFee") || 0);
-  const paymentMethod = manualValue("manualPaymentMethod") || "Bank Transfer";
-  const notes = manualValue("manualNotes");
-
-  if (!customerName || !phone || !productName) {
-    if (message) {
-      message.textContent =
-        "Please enter the customer name, phone number and product.";
-    }
-    return;
-  }
-
-  if (!Number.isInteger(quantity) || quantity < 1) {
-    if (message) message.textContent = "Enter a valid quantity.";
-    return;
-  }
-
-  if (
-    !Number.isFinite(unitPrice) ||
-    unitPrice < 0 ||
-    !Number.isFinite(deliveryFee) ||
-    deliveryFee < 0
-  ) {
-    if (message) message.textContent = "Enter valid price and delivery amounts.";
-    return;
-  }
-
-  const subtotal = quantity * unitPrice;
-  const total = subtotal + deliveryFee;
-
-  const orderNumber = createManualOrderNumber();
-
-  const manualOrderData = {
-    order_number: orderNumber,
-    customer_name: customerName,
-    phone,
-    address,
-    district,
-    town,
-    total_amount: total,
-    delivery_fee: deliveryFee,
-    payment_method: paymentMethod,
-    payment_status: paymentMethod.toLowerCase() === "cash on delivery"
-      ? "Not Required"
-      : "Pending",
-    status: "Pending",
-    customer_note: notes,
-    source: "Manual WhatsApp Order"
-  };
-
-  if (submitButton) {
-    submitButton.disabled = true;
-    submitButton.textContent = "SAVING...";
-  }
-
-  if (message) message.textContent = "Creating manual order...";
-
-  try {
-    const { data: order, error } = await supabaseClient
-      .from(ORDER_TABLE)
-      .insert(manualOrderData)
-      .select()
-      .single();
-
-    if (error) throw error;
-
-    /*
-      This manual-order record is saved first.
-      The item insert below assumes your order-items table
-      uses the column names shown here.
-    */
-
-    const { error: itemError } = await supabaseClient
-      .from("store_order_items")
-      .insert({
-        order_id: order.id,
-        product_name: productName,
-        quantity,
-        unit_price: unitPrice,
-        line_total: subtotal
-      });
-
-    if (itemError) {
-      console.error("Manual order item insert error:", itemError);
-
-      if (message) {
-        message.textContent =
-          `Order ${orderNumber} was created, but its item could not be saved: ${itemError.message}`;
-      }
-
-      await loadOrders();
-      return;
-    }
-
-    if (message) {
-      message.textContent =
-        `Manual order ${orderNumber} created successfully.`;
-    }
-
-    document.getElementById("manualOrderForm")?.reset();
-
-    await loadOrders();
-
-  } catch (error) {
-    console.error("Manual order creation error:", error);
-
-    if (message) {
-      message.textContent =
-        "Unable to create manual order: " + error.message;
-    }
-
-  } finally {
-    if (submitButton) {
-      submitButton.disabled = false;
-      submitButton.textContent = "CREATE MANUAL ORDER";
-    }
-  }
-}
-
-
-/* Connect existing manual order form */
-document.getElementById("manualOrderForm")?.addEventListener(
-  "submit",
-  saveManualOrder
-);/* =========================================================
-   PART 7 — INVOICE MANAGEMENT
-========================================================= */
-
-function displayInvoices() {
-  const table = document.getElementById("invoiceTable");
-  if (!table) return;
-
-  if (!allOrders.length) {
-    table.innerHTML = `
-      <tr>
-        <td colspan="6">No invoices available.</td>
-      </tr>
-    `;
-    return;
-  }
-
-  table.innerHTML = allOrders.map(order => `
-    <tr>
-      <td>${escapeHTML(String(getOrderNumber(order)))}</td>
-      <td>${escapeHTML(String(getCustomerName(order)))}</td>
-      <td>${money(getOrderTotal(order))}</td>
-      <td>${escapeHTML(String(getOrderStatus(order)))}</td>
-      <td>${escapeHTML(formatDate(order.created_at))}</td>
-      <td>
-        <button
-          type="button"
-          class="btn btn-secondary"
-          onclick="viewInvoice('${escapeHTML(String(order.id))}')"
-        >VIEW</button>
-
-        <button
-          type="button"
-          class="btn btn-primary"
-          onclick="printInvoice('${escapeHTML(String(order.id))}')"
-        >PRINT / PDF</button>
-      </td>
-    </tr>
-  `).join("");
-}
-
-
-function getInvoiceItems(order) {
-  return (
-    order.items ||
-    order.order_items ||
-    []
-  );
-}
-
-
-function invoiceHTML(order) {
-  const items = getInvoiceItems(order);
-
-  const itemRows = items.length
-    ? items.map(item => {
-        const name = escapeHTML(
-          item.product_name ||
-          item.name ||
-          "Product"
-        );
-
-        const quantity = Number(item.quantity || 1);
-        const price = Number(
-          item.unit_price ??
-          item.price ??
-          0
-        );
-
-        const lineTotal = Number(
-          item.line_total ??
-          item.total ??
-          quantity * price
-        );
-
-        return `
-          <tr>
-            <td>${name}</td>
-            <td>${quantity}</td>
-            <td>${money(price)}</td>
-            <td>${money(lineTotal)}</td>
-          </tr>
-        `;
-      }).join("")
-    : `
-      <tr>
-        <td colspan="4">
-          Item details are not available in the loaded order record.
-        </td>
-      </tr>
+    row.innerHTML = `
+      <td>${escapeHTML(order.tracking_id)}</td>
+      <td>${escapeHTML(order.customer_name)}</td>
+      <td>LKR ${money(order.total_amount)}</td>
+      <td>${escapeHTML(order.status)}</td>
     `;
 
-  const subtotal = Number(
-    order.subtotal ??
-    order.sub_total ??
-    getOrderTotal(order) - Number(order.delivery_fee || 0)
-  );
-
-  const delivery = Number(order.delivery_fee || 0);
-  const total = getOrderTotal(order);
-
-  return `
-    <!DOCTYPE html>
-    <html lang="en">
-    <head>
-      <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>Invoice ${escapeHTML(String(getOrderNumber(order)))}</title>
-
-      <style>
-        * {
-          box-sizing: border-box;
-        }
-
-        body {
-          margin: 0;
-          padding: 35px;
-          font-family: Arial, sans-serif;
-          color: #292326;
-          background: #fff;
-        }
-
-        .invoice {
-          max-width: 760px;
-          margin: auto;
-          border: 1px solid #eadde0;
-          padding: 35px;
-        }
-
-        .brand {
-          color: #842d40;
-          font-size: 30px;
-          font-weight: 700;
-          letter-spacing: 3px;
-        }
-
-        .subtitle {
-          color: #777;
-          margin-top: 5px;
-          font-size: 12px;
-        }
-
-        .invoice-title {
-          margin-top: 35px;
-          color: #842d40;
-          font-size: 23px;
-        }
-
-        .details {
-          display: flex;
-          justify-content: space-between;
-          gap: 25px;
-          margin: 25px 0;
-        }
-
-        .details div {
-          flex: 1;
-          line-height: 1.8;
-        }
-
-        table {
-          width: 100%;
-          border-collapse: collapse;
-          margin-top: 25px;
-        }
-
-        th, td {
-          border-bottom: 1px solid #eadde0;
-          padding: 12px 8px;
-          text-align: left;
-          font-size: 13px;
-        }
-
-        th {
-          background: #faf4f5;
-          color: #842d40;
-        }
-
-        .totals {
-          margin: 25px 0 0 auto;
-          max-width: 300px;
-          line-height: 2;
-        }
-
-        .grand-total {
-          border-top: 2px solid #842d40;
-          margin-top: 8px;
-          padding-top: 8px;
-          font-weight: bold;
-          font-size: 18px;
-        }
-
-        .footer {
-          margin-top: 45px;
-          text-align: center;
-          color: #777;
-          font-size: 12px;
-        }
-
-        @media print {
-          body {
-            padding: 0;
-          }
-
-          .invoice {
-            border: none;
-          }
-        }
-      </style>
-    </head>
-
-    <body>
-      <main class="invoice">
-        <div class="brand">ZYRA.LK</div>
-        <div class="subtitle">Jewellery • Personalised Gifts • Accessories</div>
-
-        <div class="invoice-title">INVOICE</div>
-
-        <div class="details">
-          <div>
-            <strong>Customer Details</strong><br>
-            ${escapeHTML(String(getCustomerName(order)))}<br>
-            ${escapeHTML(String(getCustomerPhone(order)))}<br>
-            ${escapeHTML(String(order.address || order.delivery_address || ""))}
-          </div>
-
-          <div>
-            <strong>Invoice Details</strong><br>
-            Order: ${escapeHTML(String(getOrderNumber(order)))}<br>
-            Date: ${escapeHTML(formatDate(order.created_at))}<br>
-            Status: ${escapeHTML(String(getOrderStatus(order)))}
-          </div>
-        </div>
-
-        <table>
-          <thead>
-            <tr>
-              <th>Product</th>
-              <th>Qty</th>
-              <th>Unit Price</th>
-              <th>Total</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            ${itemRows}
-          </tbody>
-        </table>
-
-        <div class="totals">
-          <div>Subtotal: ${money(subtotal)}</div>
-          <div>Delivery: ${money(delivery)}</div>
-          <div class="grand-total">
-            Grand Total: ${money(total)}
-          </div>
-        </div>
-
-        <div class="footer">
-          Thank you for shopping with Zyra.lk.
-        </div>
-      </main>
-    </body>
-    </html>
-  `;
+    table.appendChild(row);
+  });
 }
 
+// ======================================
+// UPDATE ORDER STATUS
+// ======================================
 
-function viewInvoice(id) {
+async function changeOrderStatus(id) {
   const order = allOrders.find(
     item => String(item.id) === String(id)
   );
 
-  if (!order) {
-    alert("Invoice order not found.");
+  if (!order) return;
+
+  const status = prompt(
+    "Enter new order status:\nOrder Confirmed\nProcessing\nReady to Dispatch\nShipped\nDelivered\nCancelled",
+    order.status || "Processing"
+  );
+
+  if (!status || !status.trim()) return;
+
+  const { error } = await supabaseClient
+    .from(ORDER_TABLE)
+    .update({ status: status.trim() })
+    .eq("id", id);
+
+  if (error) {
+    alert(error.message);
     return;
   }
 
-  const invoiceWindow = window.open("", "_blank");
+  alert("Order status updated.");
 
-  if (!invoiceWindow) {
-    alert("Please allow pop-ups to view the invoice.");
-    return;
-  }
-
-  invoiceWindow.document.open();
-  invoiceWindow.document.write(invoiceHTML(order));
-  invoiceWindow.document.close();
+  await loadOrders();
+  updateStats();
 }
 
+// ======================================
+// MANUAL WHATSAPP ORDER
+// ======================================
+
+document.getElementById("manualOrderForm")
+  .addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const form = new FormData(event.target);
+    const button = document.getElementById("manualSubmit");
+    const message = document.getElementById("manualMessage");
+
+    button.disabled = true;
+    button.textContent = "SAVING ORDER...";
+
+    try {
+      const quantity = Number(form.get("quantity"));
+      const unitPrice = Number(form.get("unit_price"));
+      const deliveryFee = Number(form.get("delivery_fee") || 0);
+
+      if (
+        !Number.isInteger(quantity) ||
+        quantity < 1 ||
+        !Number.isFinite(unitPrice) ||
+        unitPrice < 0 ||
+        !Number.isFinite(deliveryFee) ||
+        deliveryFee < 0
+      ) {
+        throw new Error("Please enter valid quantity and prices.");
+      }
+
+      const trackingId = makeTrackingId();
+
+      const order = {
+        tracking_id: trackingId,
+        customer_name: form.get("customer_name"),
+        customer_phone: form.get("customer_phone"),
+        customer_whatsapp: form.get("customer_phone"),
+        delivery_address: form.get("delivery_address"),
+        district: form.get("district"),
+
+        order_items: [{
+          product_name: form.get("product_name"),
+          quantity: quantity,
+          unit_price: unitPrice,
+          subtotal: quantity * unitPrice
+        }],
+
+        total_amount: quantity * unitPrice + deliveryFee,
+        payment_method: form.get("payment_method"),
+        payment_status: form.get("payment_status"),
+
+        customization_details: {
+          instructions: form.get("customization_details"),
+          customer_email: form.get("customer_email"),
+          delivery_fee: deliveryFee
+        },
+
+        status: "Order Confirmed"
+      };
+
+      const { data, error } = await supabaseClient
+        .from(ORDER_TABLE)
+        .insert(order)
+        .select("tracking_id")
+        .single();
+
+      if (error) throw error;
+
+      message.textContent =
+        "Order saved successfully. Tracking ID: " + data.tracking_id;
+
+      event.target.reset();
+
+      await loadOrders();
+      updateStats();
+
+    } catch (error) {
+      console.error(error);
+
+      message.textContent =
+        "Unable to save order: " + error.message;
+
+    } finally {
+      button.disabled = false;
+      button.textContent = "CREATE ORDER";
+    }
+  });
+
+// ======================================
+// INVOICES
+// ======================================
+
+function displayInvoices() {
+  const table = document.getElementById("invoiceTable");
+  table.innerHTML = "";
+
+  allOrders.forEach(order => {
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+      <td>${escapeHTML(order.tracking_id)}</td>
+      <td>${escapeHTML(order.customer_name)}</td>
+      <td>LKR ${money(order.total_amount)}</td>
+      <td>
+        <button class="btn secondary"
+          onclick="printInvoice('${escapeHTML(order.id)}')">
+          PRINT INVOICE
+        </button>
+      </td>
+    `;
+
+    table.appendChild(row);
+  });
+}
 
 function printInvoice(id) {
   const order = allOrders.find(
     item => String(item.id) === String(id)
   );
 
-  if (!order) {
-    alert("Invoice order not found.");
+  if (!order) return;
+
+  const items = Array.isArray(order.order_items)
+    ? order.order_items
+    : [];
+
+  const custom = order.customization_details;
+
+  const customData =
+    custom && typeof custom === "object" ? custom : {};
+
+  const deliveryFee = Number(customData.delivery_fee || 0);
+
+  const itemRows = items.map(item => `
+    <tr>
+      <td>${escapeHTML(item.product_name || item.name)}</td>
+      <td>${Number(item.quantity || 1)}</td>
+      <td>LKR ${money(item.unit_price || item.price)}</td>
+      <td>LKR ${money(item.subtotal || 0)}</td>
+    </tr>
+  `).join("");
+
+  const printWindow = window.open("", "_blank");
+
+  if (!printWindow) {
+    alert("Please allow pop-ups to print invoices.");
     return;
   }
 
-  const invoiceWindow = window.open("", "_blank");
+  printWindow.document.write(`
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <title>Zyra.lk Invoice</title>
 
-  if (!invoiceWindow) {
-    alert("Please allow pop-ups to print or save the invoice.");
-    return;
-  }
+      <style>
+        body {
+          font-family: Arial, sans-serif;
+          padding: 40px;
+          color: #292522;
+        }
 
-  invoiceWindow.document.open();
-  invoiceWindow.document.write(invoiceHTML(order));
-  invoiceWindow.document.close();
+        h1 {
+          color: #842d40;
+          letter-spacing: 3px;
+        }
 
-  invoiceWindow.onload = function () {
-    invoiceWindow.focus();
-    invoiceWindow.print();
-  };
-}/* =========================================================
-   PART 8 — DASHBOARD REFRESH AND INITIALISATION
-========================================================= */
+        .top {
+          display: flex;
+          justify-content: space-between;
+        }
 
-let dashboardRefreshing = false;
+        table {
+          width: 100%;
+          border-collapse: collapse;
+          margin-top: 30px;
+        }
 
+        th, td {
+          border-bottom: 1px solid #ddd;
+          padding: 13px;
+          text-align: left;
+        }
 
-async function refreshDashboard() {
-  if (dashboardRefreshing) return;
+        .total {
+          text-align: right;
+          margin-top: 25px;
+          font-weight: bold;
+          font-size: 20px;
+        }
 
-  dashboardRefreshing = true;
+        @media print {
+          button {
+            display: none;
+          }
+        }
+      </style>
+    </head>
 
-  const refreshButton = document.querySelector(
-    '[onclick="refreshDashboard()"]'
-  );
+    <body>
+      <div class="top">
+        <div>
+          <h1>ZYRA.LK</h1>
+          <p>Exclusive Collection</p>
+        </div>
 
-  if (refreshButton) {
-    refreshButton.disabled = true;
-  }
+        <div>
+          <h2>INVOICE</h2>
+          <p>Invoice: ${escapeHTML(order.tracking_id)}</p>
+          <p>Date: ${escapeHTML(order.created_at || "")}</p>
+        </div>
+      </div>
 
-  try {
-    await Promise.all([
-      loadProducts(),
-      loadOrders()
-    ]);
+      <hr>
 
-    displayPaymentVerifications();
-    displayInvoices();
+      <h3>Customer Details</h3>
 
-  } catch (error) {
-    console.error("Dashboard refresh error:", error);
-    alert("Unable to refresh the dashboard: " + error.message);
+      <p>${escapeHTML(order.customer_name)}</p>
+      <p>${escapeHTML(order.customer_phone)}</p>
+      <p>${escapeHTML(order.delivery_address)}</p>
+      <p>${escapeHTML(order.district)}</p>
 
-  } finally {
-    dashboardRefreshing = false;
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Subtotal</th>
+          </tr>
+        </thead>
 
-    if (refreshButton) {
-      refreshButton.disabled = false;
-    }
-  }
+        <tbody>
+          ${itemRows}
+        </tbody>
+      </table>
+
+      <div class="total">
+        Delivery Fee: LKR ${money(deliveryFee)}<br><br>
+        Total: LKR ${money(order.total_amount)}
+      </div>
+
+      <p style="margin-top:40px">
+        Thank you for shopping with Zyra.lk.
+      </p>
+
+      <button onclick="window.print()">PRINT INVOICE</button>
+    </body>
+    </html>
+  `);
+
+  printWindow.document.close();
 }
 
+// ======================================
+// BUSINESS EXPENSE MANAGEMENT
+// Uses the existing public.zyra_expenses table:
+// id, description, category, amount, expense_date, created_at
+// ======================================
 
-/* =========================================================
-   UPDATE ALL RELATED ORDER SECTIONS
-========================================================= */
+function localDateInputValue(date = new Date()) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
 
-function refreshOrderSections() {
-  displayOrders();
-  displayRecentOrders();
-  displayPaymentVerifications();
-  displayInvoices();
-  updateOrderMetrics();
-  updatePaymentCounters();
+  return `${year}-${month}-${day}`;
 }
 
+function resetExpenseForm() {
+  const form = document.getElementById("expenseForm");
+  if (!form) return;
 
-/* =========================================================
-   NAVIGATION CONNECTIONS
-========================================================= */
+  form.reset();
 
-document.querySelectorAll("[data-panel]").forEach(button => {
-  button.addEventListener("click", function () {
-    const panelId = this.dataset.panel;
+  document.getElementById("expenseId").value = "";
+  document.getElementById("expenseDate").value =
+    localDateInputValue();
 
-    if (panelId) {
-      showPanel(panelId, this);
-    }
-  });
-});
+  document.getElementById("expenseFormHeading").textContent =
+    "Add Business Expense";
 
+  document.getElementById("expenseSaveButton").textContent =
+    "SAVE EXPENSE";
 
-/* =========================================================
-   INITIAL DASHBOARD LOAD
-========================================================= */
+  document.getElementById("expenseMessage").textContent = "";
+}
 
-document.addEventListener("DOMContentLoaded", async function () {
-  try {
-    await checkAdminSession();
-  } catch (error) {
-    console.error("Admin initialisation error:", error);
+async function loadExpenses() {
+  const list = document.getElementById("expenseList");
+
+  if (list) {
+    list.textContent = "Loading expenses...";
   }
-});/* =========================================================
-   PART 9 — INVOICE ORDER ITEM LOADING
-========================================================= */
 
-async function loadInvoiceItems(orderId) {
   const { data, error } = await supabaseClient
-    .from("store_order_items")
-    .select("*")
-    .eq("order_id", orderId);
-
-  if (error) {
-    console.error("Invoice item loading error:", error);
-    throw error;
-  }
-
-  return data || [];
-}
-
-
-/* Load the order and its items together */
-async function getCompleteInvoiceOrder(id) {
-  const order = allOrders.find(
-    item => String(item.id) === String(id)
-  );
-
-  if (!order) {
-    throw new Error("Order not found.");
-  }
-
-  const items = await loadInvoiceItems(order.id);
-
-  return {
-    ...order,
-    items
-  };
-}
-
-
-/* Replace the previous viewInvoice function */
-async function viewInvoice(id) {
-  try {
-    const order = await getCompleteInvoiceOrder(id);
-
-    const invoiceWindow = window.open("", "_blank");
-
-    if (!invoiceWindow) {
-      alert("Please allow pop-ups to view the invoice.");
-      return;
-    }
-
-    invoiceWindow.document.open();
-    invoiceWindow.document.write(invoiceHTML(order));
-    invoiceWindow.document.close();
-
-  } catch (error) {
-    console.error("Invoice error:", error);
-    alert("Unable to open invoice: " + error.message);
-  }
-}
-
-
-/* Replace the previous printInvoice function */
-async function printInvoice(id) {
-  try {
-    const order = await getCompleteInvoiceOrder(id);
-
-    const invoiceWindow = window.open("", "_blank");
-
-    if (!invoiceWindow) {
-      alert("Please allow pop-ups to print or save the invoice.");
-      return;
-    }
-
-    invoiceWindow.document.open();
-    invoiceWindow.document.write(invoiceHTML(order));
-    invoiceWindow.document.close();
-
-    invoiceWindow.onload = function () {
-      invoiceWindow.focus();
-      invoiceWindow.print();
-    };
-
-  } catch (error) {
-    console.error("Invoice printing error:", error);
-    alert("Unable to print invoice: " + error.message);
-  }
-}/* =========================================================
-   PART 10 — ORDER TRACKING
-========================================================= */
-
-const TRACKING_TABLE = "zyra_tracking_events";
-
-
-async function loadTrackingHistory(orderId) {
-  const { data, error } = await supabaseClient
-    .from(TRACKING_TABLE)
-    .select("*")
-    .eq("order_id", orderId)
+    .from(EXPENSE_TABLE)
+    .select("id, description, category, amount, expense_date, created_at")
+    .order("expense_date", { ascending: false })
     .order("created_at", { ascending: false });
 
   if (error) {
-    console.error("Tracking history error:", error);
-    throw error;
-  }
+    console.error("Expense loading error:", error);
 
-  return data || [];
-}
+    allExpenses = [];
 
-
-async function addTrackingUpdate(
-  orderId,
-  status,
-  location,
-  note,
-  estimatedDelivery = null
-) {
-  if (!orderId || !status) {
-    throw new Error("Order and tracking status are required.");
-  }
-
-  const trackingData = {
-    order_id: orderId,
-    status,
-    location: location || null,
-    note: note || null,
-    estimated_delivery: estimatedDelivery || null
-  };
-
-  const { error: trackingError } = await supabaseClient
-    .from(TRACKING_TABLE)
-    .insert(trackingData);
-
-  if (trackingError) {
-    console.error("Tracking insert error:", trackingError);
-    throw trackingError;
-  }
-
-  const { error: orderError } = await supabaseClient
-    .from(ORDER_TABLE)
-    .update({ status })
-    .eq("id", orderId);
-
-  if (orderError) {
-    console.error("Order status update error:", orderError);
-    throw orderError;
-  }
-
-  await loadOrders();
-
-  return true;
-}
-
-
-async function showTrackingHistory(orderId) {
-  try {
-    const history = await loadTrackingHistory(orderId);
-
-    if (!history.length) {
-      alert("No tracking updates have been added for this order.");
-      return;
+    if (list) {
+      list.textContent =
+        "Unable to load expenses: " + error.message;
     }
 
-    const historyText = history.map(item => {
-      return [
-        `Status: ${item.status || "N/A"}`,
-        `Location: ${item.location || "N/A"}`,
-        `Note: ${item.note || "N/A"}`,
-        `Date: ${formatDate(item.created_at)}`
-      ].join("\n");
-    }).join("\n\n--------------------\n\n");
+    const total = document.getElementById("monthlyExpenseTotal");
+    const count = document.getElementById("expenseRecordCount");
 
-    alert(historyText);
+    if (total) total.textContent = "Unavailable";
+    if (count) count.textContent = "—";
 
-  } catch (error) {
-    alert("Unable to load tracking history: " + error.message);
-  }
-}
-
-
-/* Add a tracking update using a simple admin prompt */
-async function promptTrackingUpdate(orderId) {
-  const status = prompt(
-    "Enter the new tracking status:"
-  );
-
-  if (!status) return;
-
-  const location = prompt(
-    "Enter the current delivery location:"
-  );
-
-  const note = prompt(
-    "Enter a delivery note:"
-  );
-
-  const estimatedDelivery = prompt(
-    "Enter estimated delivery date (YYYY-MM-DD), or leave blank:"
-  );
-
-  try {
-    await addTrackingUpdate(
-      orderId,
-      status.trim(),
-      location?.trim() || "",
-      note?.trim() || "",
-      estimatedDelivery?.trim() || null
-    );
-
-    alert("Tracking update saved successfully.");
-
-  } catch (error) {
-    console.error("Tracking update error:", error);
-    alert("Unable to save tracking update: " + error.message);
-  }
-}/* =========================================================
-   PART 11 — ADMIN INTEGRATION
-========================================================= */
-
-/* Refresh the sections after an order-related action */
-async function refreshAllAdminSections() {
-  try {
-    await Promise.all([
-      loadProducts(),
-      loadOrders()
-    ]);
-
-    displayPaymentVerifications();
-    displayInvoices();
-
-  } catch (error) {
-    console.error("Admin refresh failed:", error);
-  }
-}
-
-
-/* Open a dashboard section and refresh its data */
-async function openAdminSection(panelId, button) {
-  showPanel(panelId, button);
-
-  try {
-    if (panelId === "products") {
-      await loadProducts();
-    }
-
-    if (
-      panelId === "orders" ||
-      panelId === "overview" ||
-      panelId === "payments" ||
-      panelId === "invoices"
-    ) {
-      await loadOrders();
-
-      if (panelId === "payments") {
-        displayPaymentVerifications();
-      }
-
-      if (panelId === "invoices") {
-        displayInvoices();
-      }
-    }
-
-  } catch (error) {
-    console.error("Section loading error:", error);
-  }
-}
-
-
-/* Replace existing navigation click handlers */
-document.querySelectorAll("[data-panel]").forEach(button => {
-  button.addEventListener("click", function () {
-    openAdminSection(this.dataset.panel, this);
-  });
-});
-
-
-/* Keep the dashboard metrics synchronised */
-function syncAdminDashboard() {
-  updateProductCount();
-  updateOrderMetrics();
-  updatePaymentCounters();
-
-  displayRecentOrders();
-  displayPaymentVerifications();
-  displayInvoices();
-}
-
-
-/* Check that the Supabase client is available */
-function checkSupabaseConnection() {
-  if (!window.supabase || !supabaseClient) {
-    console.error("Supabase client is not available.");
-    return false;
-  }
-
-  return true;
-}
-
-
-/* Start the admin application */
-document.addEventListener("DOMContentLoaded", function () {
-  if (!checkSupabaseConnection()) {
-    alert("The database connection could not be initialised.");
     return;
   }
 
-  console.log("Zyra admin application initialised.");
-});/* =========================================================
-   PART 12 — ADMIN SESSION SAFETY
-========================================================= */
+  allExpenses = data || [];
 
-async function verifyAdminAccess(user) {
-  if (!user || !user.id) {
-    return false;
-  }
-
-  try {
-    /*
-      This assumes admin_users has a user_id column.
-      Confirm the actual schema before using this query.
-    */
-    const { data, error } = await supabaseClient
-      .from("admin_users")
-      .select("user_id")
-      .eq("user_id", user.id)
-      .maybeSingle();
-
-    if (error) {
-      console.error("Admin permission check failed:", error);
-      return false;
-    }
-
-    return Boolean(data);
-
-  } catch (error) {
-    console.error("Admin access verification error:", error);
-    return false;
-  }
+  displayExpenses();
+  updateExpenseSummary();
 }
 
+function updateExpenseSummary() {
+  const now = new Date();
 
-async function protectAdminDashboard() {
-  const {
-    data: { session },
-    error
-  } = await supabaseClient.auth.getSession();
-
-  if (error || !session?.user) {
-    document.getElementById("dashboard")?.classList.add("hidden");
-    document.getElementById("loginScreen")?.classList.remove("hidden");
-    return false;
-  }
-
-  const authorised = await verifyAdminAccess(session.user);
-
-  if (!authorised) {
-    await supabaseClient.auth.signOut();
-
-    document.getElementById("dashboard")?.classList.add("hidden");
-    document.getElementById("loginScreen")?.classList.remove("hidden");
-
-    alert("You do not have permission to access the Zyra admin dashboard.");
-
-    return false;
-  }
-
-  return true;
-}
-/* =========================================================
-   PART 13 — FINAL ADMIN ACCESS PROTECTION
-========================================================= */
-
-/*
-  This function checks the current Supabase session
-  and verifies that the logged-in user is an admin.
-*/
-
-async function initialiseProtectedAdmin() {
-  try {
-    if (!checkSupabaseConnection()) {
-      throw new Error("Supabase connection is unavailable.");
-    }
-
-    const {
-      data: { session },
-      error
-    } = await supabaseClient.auth.getSession();
-
-    if (error) {
-      throw error;
-    }
-
-    if (!session || !session.user) {
-      document.getElementById("dashboard")
-        ?.classList.add("hidden");
-
-      document.getElementById("loginScreen")
-        ?.classList.remove("hidden");
-
-      return;
-    }
-
-    const authorised = await verifyAdminAccess(session.user);
-
-    if (!authorised) {
-      await supabaseClient.auth.signOut();
-
-      document.getElementById("dashboard")
-        ?.classList.add("hidden");
-
-      document.getElementById("loginScreen")
-        ?.classList.remove("hidden");
-
-      return;
-    }
-
-    openDashboard();
-
-  } catch (error) {
-    console.error("Admin initialisation failed:", error);
-
-    document.getElementById("dashboard")
-      ?.classList.add("hidden");
-
-    document.getElementById("loginScreen")
-      ?.classList.remove("hidden");
-  }
-}
-
-
-/* =========================================================
-   AUTHENTICATION STATE
-========================================================= */
-
-supabaseClient.auth.onAuthStateChange(
-  async function (event, session) {
-
-    if (event === "SIGNED_OUT" || !session) {
-      document.getElementById("dashboard")
-        ?.classList.add("hidden");
-
-      document.getElementById("loginScreen")
-        ?.classList.remove("hidden");
-
-      return;
-    }
-
-    if (event === "SIGNED_IN") {
-      const authorised = await verifyAdminAccess(session.user);
-
-      if (!authorised) {
-        await supabaseClient.auth.signOut();
-
-        alert(
-          "You do not have permission to access the Zyra admin dashboard."
-        );
-
-        return;
-      }
-
-      openDashboard();
-    }
-  }
-);
-
-
-/* =========================================================
-   FINAL INITIALISATION
-========================================================= */
-
-document.addEventListener(
-  "DOMContentLoaded",
-  initialiseProtectedAdmin
-);
-
-/* =========================================================
-   PART 14 — PAYMENT FUNCTION COMPATIBILITY
-========================================================= */
-
-function displayPaymentVerification() {
-  return displayPaymentVerifications();
-}
-
-/* =========================================================
-   PART 15 — ADMIN REFRESH HELPERS
-========================================================= */
-
-async function refreshProductsAndOrders() {
-  try {
-    await Promise.all([
-      loadProducts(),
-      loadOrders()
-    ]);
-
-    syncAdminDashboard();
-
-    return true;
-
-  } catch (error) {
-    console.error("Admin refresh failed:", error);
-
-    alert(
-      "Unable to refresh the admin dashboard: " +
-      error.message
-    );
-
-    return false;
-  }
-}
-
-
-/* Refresh button compatibility */
-async function refreshAdminDashboard() {
-  return await refreshProductsAndOrders();
-}
-
-
-/* =========================================================
-   ADMIN LOGOUT
-========================================================= */
-
-async function secureAdminLogout() {
-  const confirmed = confirm(
-    "Are you sure you want to log out?"
+  const monthStart = localDateInputValue(
+    new Date(now.getFullYear(), now.getMonth(), 1)
   );
 
-  if (!confirmed) return;
+  const nextMonthStart = localDateInputValue(
+    new Date(now.getFullYear(), now.getMonth() + 1, 1)
+  );
 
-  try {
-    const { error } = await supabaseClient.auth.signOut();
+  const monthTotal = allExpenses.reduce((sum, expense) => {
+    const date = String(expense.expense_date || "").slice(0, 10);
 
-    if (error) throw error;
+    return date >= monthStart && date < nextMonthStart
+      ? sum + Number(expense.amount || 0)
+      : sum;
+  }, 0);
 
-    document.getElementById("dashboard")
-      ?.classList.add("hidden");
+  const total = document.getElementById("monthlyExpenseTotal");
+  const count = document.getElementById("expenseRecordCount");
 
-    document.getElementById("loginScreen")
-      ?.classList.remove("hidden");
+  if (total) {
+    total.textContent = "LKR " + money(monthTotal);
+  }
 
-  } catch (error) {
-    console.error("Logout error:", error);
-
-    alert(
-      "Unable to log out: " + error.message
-    );
+  if (count) {
+    count.textContent = String(allExpenses.length);
   }
 }
 
+function displayExpenses() {
+  const list = document.getElementById("expenseList");
+  if (!list) return;
+
+  const search = (
+    document.getElementById("expenseSearch")?.value || ""
+  ).trim().toLowerCase();
+
+  const filtered = allExpenses.filter(expense =>
+    [
+      expense.description,
+      expense.category,
+      expense.expense_date,
+      expense.amount
+    ].join(" ").toLowerCase().includes(search)
+  );
+
+  list.replaceChildren();
+
+  if (!filtered.length) {
+    const empty = document.createElement("p");
+    empty.className = "media-help";
+
+    empty.textContent = allExpenses.length
+      ? "No expenses match your search."
+      : "No expenses recorded yet.";
+
+    list.appendChild(empty);
+    return;
+  }
+
+  filtered.forEach(expense => {
+    const row = document.createElement("div");
+    row.className = "expense-row";
+
+    const details = document.createElement("div");
+
+    const heading = document.createElement("strong");
+    heading.textContent = expense.description || "Expense";
+
+    const meta = document.createElement("p");
+    meta.className = "media-help";
+
+    meta.textContent =
+      `${expense.category || "Other"} · ${expense.expense_date || "No date"}`;
+
+    details.append(heading, meta);
+
+    const right = document.createElement("div");
+    right.className = "expense-actions";
+
+    const amount = document.createElement("strong");
+    amount.textContent = "LKR " + money(expense.amount);
+
+    const edit = document.createElement("button");
+    edit.type = "button";
+    edit.className = "btn light";
+    edit.textContent = "EDIT";
+
+    edit.addEventListener("click", () => {
+      editExpense(expense.id);
+    });
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "btn danger";
+    remove.textContent = "DELETE";
+
+    remove.addEventListener("click", () => {
+      deleteExpense(expense.id);
+    });
+
+    right.append(amount, edit, remove);
+    row.append(details, right);
+
+    list.appendChild(row);
+  });
+}
+
+function editExpense(id) {
+  const expense = allExpenses.find(
+    item => String(item.id) === String(id)
+  );
+
+  if (!expense) return;
+
+  document.getElementById("expenseId").value = expense.id;
+  document.getElementById("expenseTitle").value =
+    expense.description || "";
+
+  document.getElementById("expenseCategory").value =
+    expense.category || "Other";
+
+  document.getElementById("expenseAmount").value =
+    Number(expense.amount || 0);
+
+  document.getElementById("expenseDate").value =
+    String(expense.expense_date || "").slice(0, 10);
+
+  document.getElementById("expenseFormHeading").textContent =
+    "Edit Business Expense";
+
+  document.getElementById("expenseSaveButton").textContent =
+    "UPDATE EXPENSE";
+
+  document.getElementById("expenseMessage").textContent =
+    "Editing selected expense.";
+
+  document.getElementById("expenseTitle").focus();
+
+  document.getElementById("expenses").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+async function deleteExpense(id) {
+  const expense = allExpenses.find(
+    item => String(item.id) === String(id)
+  );
+
+  if (!expense) return;
+
+  if (!confirm(
+    `Delete expense “${expense.description}” (LKR ${money(expense.amount)})?`
+  )) {
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from(EXPENSE_TABLE)
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+    alert("Unable to delete expense: " + error.message);
+    return;
+  }
+
+  await loadExpenses();
+}
+
+document.getElementById("expenseForm").addEventListener(
+  "submit",
+  async event => {
+    event.preventDefault();
+
+    const button = document.getElementById("expenseSaveButton");
+    const message = document.getElementById("expenseMessage");
+
+    const id = document.getElementById("expenseId").value;
+    const description =
+      document.getElementById("expenseTitle").value.trim();
+
+    const category =
+      document.getElementById("expenseCategory").value;
+
+    const amount =
+      Number(document.getElementById("expenseAmount").value);
+
+    const expenseDate =
+      document.getElementById("expenseDate").value;
+
+    if (
+      !description ||
+      !category ||
+      !expenseDate ||
+      !Number.isFinite(amount) ||
+      amount <= 0
+    ) {
+      message.textContent =
+        "Enter a description, category, valid amount and date.";
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = id ? "UPDATING..." : "SAVING...";
+    message.textContent = "";
+
+    const payload = {
+      description,
+      category,
+      amount,
+      expense_date: expenseDate
+    };
+
+    try {
+      const query = id
+        ? supabaseClient
+            .from(EXPENSE_TABLE)
+            .update(payload)
+            .eq("id", id)
+        : supabaseClient
+            .from(EXPENSE_TABLE)
+            .insert(payload);
+
+      const { error } = await query;
+
+      if (error) throw error;
+
+      message.textContent = id
+        ? "Expense updated successfully."
+        : "Expense saved successfully.";
+
+      resetExpenseForm();
+      await loadExpenses();
+
+    } catch (error) {
+      console.error("Expense save error:", error);
+
+      message.textContent =
+        "Unable to save expense: " + error.message;
+
+    } finally {
+      button.disabled = false;
+
+      button.textContent =
+        document.getElementById("expenseId").value
+          ? "UPDATE EXPENSE"
+          : "SAVE EXPENSE";
+    }
+  }
+);
+
+// ======================================
+// START
+// ======================================
+
+resetExpenseForm();
+
+supabaseClient.auth.onAuthStateChange(
+  (event, session) => {
+    if (session) {
+      showDashboard();
+    } else {
+      showLogin();
+    }
+  }
+);
+
+checkSession();
+
 </script>
+
 </body>
 </html>
