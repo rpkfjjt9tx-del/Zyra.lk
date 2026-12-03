@@ -386,21 +386,91 @@ async function saveCourierDetails(storeOrderId,details,button){
 // Payment slip viewing uses the shared openStorageFile() helper above.
 
 async function verifyPayment(orderId,decision,button){let reason=null;if(decision==="REJECT"){reason=prompt("Please enter the reason for rejecting this payment:");if(reason===null)return;reason=reason.trim();if(!reason){alert("A rejection reason is required.");return;}}button.disabled=true;const old=button.textContent;button.textContent="PROCESSING...";try{const {error}=await sb.rpc("verify_zyra_payment",{p_order_id:orderId,p_decision:decision,p_rejection_reason:reason});if(error)throw error;alert(decision==="ACCEPT"?"Payment accepted successfully.":"Payment rejected.");await loadOrders();}catch(e){alert("Payment verification failed: "+e.message+"\nConfirm verify_zyra_payment exists and your admin account is authorised.");}finally{button.disabled=false;button.textContent=old;}}
-function printInvoice(o,track={}){const rows=(o.store_order_items||[]).map(i=>`<tr><td>${escapeHtml(i.product_name)}</td><td>${i.quantity}</td><td>${money(i.unit_price)}</td><td>${money(Number(i.quantity)*Number(i.unit_price))}</td></tr>`).join("");const w=window.open("","_blank");if(!w){alert("Please allow pop-ups to print invoices.");return;}w.document.write(`<!doctype html><html><head><title>Invoice ${escapeHtml(o.order_number)}</title><style>body{font-family:Arial;padding:30px;color:#292522}h1{color:#842d40}table{width:100%;border-collapse:collapse;margin-top:25px}td,th{padding:10px;border-bottom:1px solid #ddd;text-align:left}.total{text-align:right;font-weight:bold;margin-top:20px}</style></head><body><h1>ZYRA.LK</h1><h2>Order Invoice</h2><p><b>Order:</b> ${escapeHtml(o.order_number)}<br><b>Date:</b> ${o.created_at?new Date(o.created_at).toLocaleString():""}<br><b>Customer:</b> ${escapeHtml(o.customer_name)}<br><b>Phone:</b> ${escapeHtml(o.phone)}<br><b>Address:</b> ${escapeHtml(o.delivery_address)}, ${escapeHtml(o.city)}<br><b>Payment:</b> ${escapeHtml(o.payment_method)}<br><b>Payment status:</b> ${escapeHtml(o.payment_status||"Pending")}</p><table><thead><tr><th>Product</th><th>Qty</th><th>Unit price</th><th>Total</th></tr></thead><tbody>${rows}</tbody></table><p class="total">Order total: ${money(o.total_amount)}</p><h3>Pre-order preparation</h3><p>Pre-order status: ${escapeHtml(o.preorder_status||"Pending")}<br>Estimated ready: ${escapeHtml(o.preorder_estimated_ready_from||"Not set")} to ${escapeHtml(o.preorder_estimated_ready_to||"Not set")}<br>Actual ready date: ${escapeHtml(o.actual_ready_for_dispatch_date||"Not set")}</p><h3>Courier / Tracking</h3><p>Courier: ${escapeHtml(track.courier_method||track.courier||"Not assigned")}<br>Tracking ID: ${escapeHtml(track.tracking_id||"Not assigned")}<br>Courier reference: ${escapeHtml(track.courier_reference||"Not provided")}<br>Status: ${escapeHtml(track.status||"Pending")}<br>Location: ${escapeHtml(track.location||"Not updated")}<br>Handover date: ${escapeHtml(track.handover_date||"Not set")}<br>Courier status: ${escapeHtml(track.status||"Not dispatched")}<br>Estimated courier arrival: ${escapeHtml(track.courier_estimated_delivery_date||track.estimated_delivery||"Not provided")}<br>Customer delivery charge: ${money(o.delivery_fee)}<br>Actual courier cost: ${money(track.courier_cost)}</p><p>Thank you for shopping with Zyra.lk.</p><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close();}
-
+function printInvoice(o,track={}){
+ const items=o.store_order_items||[];
+ const rows=items.map(i=>{const details=parseCustomisationDetails(i.customisation_details);return `<tr><td><strong>${escapeHtml(i.product_name)}</strong>${details.instructions?`<small class="custom">Customisation: ${escapeHtml(details.instructions)}</small>`:""}</td><td class="center">${Number(i.quantity)||0}</td><td class="money">${money(i.unit_price)}</td><td class="money"><strong>${money(Number(i.quantity)*Number(i.unit_price))}</strong></td></tr>`;}).join("");
+ const w=window.open("","_blank");if(!w){alert("Please allow pop-ups to print invoices.");return;}
+ const orderNo=escapeHtml(o.order_number||o.id||"");
+ w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Zyra Invoice ${orderNo}</title><style>
+ *{box-sizing:border-box}body{margin:0;background:#f5f1ed;color:#302a28;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55}
+ .sheet{width:800px;max-width:100%;margin:28px auto;background:#fff;padding:48px 54px;box-shadow:0 12px 45px #33221b12}
+ .top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #842d40;padding-bottom:24px}
+ .brand{font-family:Georgia,serif;font-size:32px;letter-spacing:3px;color:#842d40;font-weight:bold}.tag{font-size:10px;letter-spacing:2px;color:#9a806a;text-transform:uppercase}
+ .invoice-title{text-align:right}.invoice-title h1{margin:0;color:#302a28;font:normal 27px Georgia,serif;letter-spacing:1px}.invoice-title p{margin:5px 0 0;color:#8a7770;font-size:11px}
+ .ribbon{margin:22px 0;padding:13px 17px;background:#faf6f1;border-left:3px solid #b18a54;display:flex;justify-content:space-between;gap:12px}
+ .ribbon span{color:#8a7770;font-size:10px;text-transform:uppercase;letter-spacing:1px}.ribbon strong{display:block;color:#302a28;font-size:13px;margin-top:3px}
+ .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0}.panel{padding:17px 18px;background:#fcfaf8;border:1px solid #eee7e1;border-radius:5px}
+ .eyebrow{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#842d40;font-weight:bold;margin:0 0 10px}
+ .panel p{margin:3px 0;color:#554a45}.panel strong{color:#302a28}
+ .section{margin-top:25px}.section h2{font:normal 18px Georgia,serif;margin:0 0 12px;color:#842d40}
+ table{width:100%;border-collapse:collapse}thead th{background:#842d40;color:#fff;padding:11px 10px;text-align:left;font-size:10px;letter-spacing:.8px;text-transform:uppercase;font-weight:600}tbody td{padding:13px 10px;border-bottom:1px solid #eee7e1;vertical-align:top}tbody tr:nth-child(even){background:#fdfbf9}.center{text-align:center}.money{text-align:right;white-space:nowrap}.custom{display:block;color:#8a7770;font-size:10px;margin-top:4px}
+ .totals{width:320px;max-width:100%;margin:18px 0 0 auto}.total-row{display:flex;justify-content:space-between;padding:6px 0;color:#756963}.grand{margin-top:8px;padding:13px 14px;background:#842d40;color:white;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:bold}
+ .note{margin-top:28px;padding:16px;background:#faf6f1;text-align:center;color:#756963;font-size:11px}.note strong{display:block;font:normal 18px Georgia,serif;color:#842d40;margin-bottom:4px}
+ .foot{margin-top:20px;padding-top:12px;border-top:1px solid #eee7e1;text-align:center;color:#a08e83;font-size:9px;letter-spacing:1px}
+ @media print{body{background:#fff}.sheet{width:auto;max-width:none;margin:0;padding:20px 24px;box-shadow:none}.panel{break-inside:avoid}thead{display:table-header-group}tr{break-inside:avoid}}
+ </style></head><body><main class="sheet">
+ <header class="top"><div><div class="brand">ZYRA.LK</div><div class="tag">Thoughtfully made. Just for you.</div></div><div class="invoice-title"><h1>Order Invoice</h1><p>Thank you for choosing Zyra</p></div></header>
+ <div class="ribbon"><div><span>Invoice number</span><strong>${orderNo}</strong></div><div><span>Order date</span><strong>${o.created_at?escapeHtml(new Date(o.created_at).toLocaleDateString()):"—"}</strong></div><div><span>Order status</span><strong>${escapeHtml(o.order_status||"Pending")}</strong></div></div>
+ <div class="grid"><section class="panel"><h3 class="eyebrow">Billed to</h3><p><strong>${escapeHtml(o.customer_name||"Customer")}</strong></p><p>${escapeHtml(o.phone||"")}</p><p>${escapeHtml(o.email||"")}</p></section><section class="panel"><h3 class="eyebrow">Delivery address</h3><p>${escapeHtml(o.delivery_address||"")}</p><p>${escapeHtml(o.city||"")}${o.district?", "+escapeHtml(o.district):""}</p><p>${escapeHtml(o.postal_code||"")}</p></section></div>
+ <section class="section"><h2>Order summary</h2><table><thead><tr><th>Item description</th><th class="center">Qty</th><th class="money">Unit price</th><th class="money">Amount</th></tr></thead><tbody>${rows||'<tr><td colspan="4">No item details available</td></tr>'}</tbody></table>
+ <div class="totals"><div class="total-row"><span>Subtotal</span><strong>${money(o.subtotal_amount??o.total_amount)}</strong></div><div class="total-row"><span>Discount</span><strong>− ${money(o.discount_amount)}</strong></div><div class="total-row"><span>Delivery fee</span><strong>${money(o.delivery_fee)}</strong></div><div class="grand"><span>Grand total</span><span>${money(o.total_amount)}</span></div></div></section>
+ <div class="grid"><section class="panel"><h3 class="eyebrow">Payment details</h3><p><strong>Method:</strong> ${escapeHtml(o.payment_method||"—")}</p><p><strong>Payment status:</strong> ${escapeHtml(o.payment_status||"Pending")}</p></section><section class="panel"><h3 class="eyebrow">Pre-order preparation</h3><p><strong>Status:</strong> ${escapeHtml(o.preorder_status||"Pending")}</p><p><strong>Estimated ready:</strong> ${escapeHtml(o.preorder_estimated_ready_from||"Not set")} to ${escapeHtml(o.preorder_estimated_ready_to||"Not set")}</p><p><strong>Ready date:</strong> ${escapeHtml(o.actual_ready_for_dispatch_date||"Not set")}</p></section></div><div class="grid"><section class="panel"><h3 class="eyebrow">Delivery tracking</h3><p><strong>Courier:</strong> ${escapeHtml(track.courier_method||track.courier||"Not assigned")}</p><p><strong>Tracking ID:</strong> ${escapeHtml(track.tracking_id||"Not assigned")}</p><p><strong>Status:</strong> ${escapeHtml(track.status||"Pending")}</p><p><strong>Estimated arrival:</strong> ${escapeHtml(track.courier_estimated_delivery_date||track.estimated_delivery||"Not set")}</p></section></div>
+ <div class="note"><strong>Thank you for shopping with Zyra.lk</strong>Every order is prepared with care. We appreciate your support.</div><footer class="foot">ZYRA.LK · MADE WITH CARE</footer></main><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close();
+}
 function downloadInvoicePDF(order,track={}){
  if(!window.jspdf||!window.jspdf.jsPDF){alert("The PDF library is unavailable. Check your internet connection and reload the Admin page.");return;}
- try{const {jsPDF}=window.jspdf,pdf=new jsPDF();let y=20;
-  function line(text,size=10,bold=false){pdf.setFont("helvetica",bold?"bold":"normal");pdf.setFontSize(size);pdf.splitTextToSize(String(text??""),175).forEach(t=>{if(y>275){pdf.addPage();y=20;}pdf.text(t,18,y);y+=6;});}
-  pdf.setTextColor(132,45,64);line("ZYRA.LK",22,true);pdf.setTextColor(41,37,34);line("ORDER INVOICE",15,true);line("Order: "+(order.order_number||order.id),11,true);line("Date: "+(order.created_at?new Date(order.created_at).toLocaleString():""));
-  line("CUSTOMER DETAILS",12,true);line("Customer: "+order.customer_name);line("Phone: "+order.phone);line("Email: "+(order.email||"Not provided"));line("Address: "+order.delivery_address);line("District: "+(order.district||""));line("City: "+order.city);line("Postal code: "+(order.postal_code||""));
-  line("ORDER ITEMS",12,true);(order.store_order_items||[]).forEach(i=>{line(i.product_name,10,true);line("Quantity: "+i.quantity);line("Unit price: "+money(i.unit_price));line("Line total: "+money(Number(i.unit_price)*Number(i.quantity)));const d=parseCustomisationDetails(i.customisation_details);if(d.instructions)line("Customisation: "+d.instructions);});
-  line("Subtotal: "+money(order.subtotal_amount??order.total_amount),11,true);line("Discount: - "+money(order.discount_amount));line("Delivery fee: "+money(order.delivery_fee));line("GRAND TOTAL: "+money(order.total_amount),15,true);
-  line("Payment: "+order.payment_method+" · "+order.payment_status);line("Order status: "+order.order_status);line("COURIER DETAILS",12,true);line("Courier: "+(track.courier||"Not assigned"));line("Tracking ID: "+(track.tracking_id||"Not assigned"));line("Courier reference: "+(track.courier_reference||""));line("Status: "+(track.status||"Pending"));line("Tracking location: "+(track.location||""));line("Handover date: "+(track.handover_date||"Not set"));line("Courier status: "+(track.status||"Not dispatched"));line("Estimated courier arrival: "+(track.courier_estimated_delivery_date||track.estimated_delivery||"Not set"));line("Actual courier cost (internal): "+money(track.courier_cost));line("Pre-order status: "+(order.preorder_status||"Pending"));line("Estimated ready: "+(order.preorder_estimated_ready_from||"Not set")+" to "+(order.preorder_estimated_ready_to||"Not set"));line("Actual ready-for-dispatch date: "+(order.actual_ready_for_dispatch_date||"Not set"));
-  line("Thank you for shopping with Zyra.lk.",11,true);const safe=String(order.order_number||order.id).replace(/[^a-zA-Z0-9_-]/g,"_");pdf.save("Zyra-Invoice-"+safe+".pdf");
+ try{
+  const {jsPDF}=window.jspdf,pdf=new jsPDF({unit:"mm",format:"a4"}),W=210,left=16,right=194,items=order.store_order_items||[];
+  const maroon=[132,45,64],ink=[48,42,40],muted=[125,110,102],cream=[250,246,241],lineColor=[235,226,219];let y=18;
+  const moneyText=v=>String(money(v));
+  function text(v,x,yy,size=9,bold=false,color=ink,opts={}){pdf.setFont("helvetica",bold?"bold":"normal");pdf.setFontSize(size);pdf.setTextColor(...color);pdf.text(String(v??"—"),x,yy,opts);}
+  function section(title){if(y>255){pdf.addPage();y=18;}pdf.setFillColor(...cream);pdf.roundedRect(left,y,178,8,1,1,"F");text(title.toUpperCase(),left+4,y+5.5,8,true,maroon);y+=14;}
+  function wrapped(v,x,yy,max,size=8,color=ink){pdf.setFont("helvetica","normal");pdf.setFontSize(size);pdf.setTextColor(...color);const lines=pdf.splitTextToSize(String(v??"—"),max);pdf.text(lines,x,yy);return lines.length;}
+  // Header
+  pdf.setFillColor(...maroon);pdf.rect(0,0,W,43,"F");
+  text("ZYRA.LK",left,20,22,true,[255,255,255]);text("THOUGHTFULLY MADE. JUST FOR YOU.",left,28,7,false,[244,224,216]);
+  text("ORDER INVOICE",right,17,15,true,[255,255,255],{align:"right"});text("Thank you for choosing Zyra",right,25,7,false,[244,224,216],{align:"right"});
+  y=54;
+  // Order details band
+  pdf.setFillColor(...cream);pdf.roundedRect(left,y,178,19,2,2,"F");
+  text("INVOICE NUMBER",left+5,y+6,6,true,muted);text(order.order_number||order.id,left+5,y+13,9,true,ink);
+  text("ORDER DATE",105,y+6,6,true,muted);text(order.created_at?new Date(order.created_at).toLocaleDateString():"—",105,y+13,9,true,ink);
+  text("ORDER STATUS",right-5,y+6,6,true,muted,{align:"right"});text(order.order_status||"Pending",right-5,y+13,9,true,ink,{align:"right"});y+=28;
+  section("Customer & delivery");
+  const customerLines=[order.customer_name||"Customer",order.phone||"",order.email||""].filter(Boolean);
+  const addressLines=[order.delivery_address||"",[order.city,order.district].filter(Boolean).join(", "),order.postal_code||""].filter(Boolean);
+  text("BILLED TO",left,y,7,true,maroon);text("DELIVERY ADDRESS",105,y,7,true,maroon);y+=6;
+  const cy=wrapped(customerLines.join("\n"),left,y,78,8),ay=wrapped(addressLines.join("\n"),105,y,82,8);y+=Math.max(cy,ay)*4+7;
+  section("Order summary");
+  const col=[left,105,130,158, right];pdf.setFillColor(...maroon);pdf.roundedRect(left,y-3,178,9,1,1,"F");
+  text("ITEM",left+3,y+3,7,true,[255,255,255]);text("QTY",121,y+3,7,true,[255,255,255],{align:"center"});text("UNIT PRICE",155,y+3,7,true,[255,255,255],{align:"right"});text("AMOUNT",right-3,y+3,7,true,[255,255,255],{align:"right"});y+=12;
+  items.forEach((it,index)=>{
+   const name=String(it.product_name||"Item"),details=parseCustomisationDetails(it.customisation_details),desc=details.instructions?name+"\\nCustomisation: "+details.instructions:name;
+   const lines=pdf.splitTextToSize(desc,82);const h=Math.max(9,lines.length*4+3);
+   if(y+h>270){pdf.addPage();y=18;pdf.setFillColor(...maroon);pdf.roundedRect(left,y-3,178,9,1,1,"F");text("ITEM",left+3,y+3,7,true,[255,255,255]);text("QTY",121,y+3,7,true,[255,255,255],{align:"center"});text("UNIT PRICE",155,y+3,7,true,[255,255,255],{align:"right"});text("AMOUNT",right-3,y+3,7,true,[255,255,255],{align:"right"});y+=12;}
+   if(index%2===0){pdf.setFillColor(253,251,249);pdf.rect(left,y-5,178,h+1,"F");}
+   pdf.setDrawColor(...lineColor);pdf.line(left,y+h-3,right,y+h-3);
+   pdf.setFont("helvetica","normal");pdf.setFontSize(8);pdf.setTextColor(...ink);pdf.text(lines,left+3,y);
+   text(it.quantity||0,121,y,8,false,ink,{align:"center"});text(moneyText(it.unit_price),155,y,8,false,ink,{align:"right"});text(moneyText(Number(it.unit_price)*Number(it.quantity)),right-3,y,8,true,ink,{align:"right"});y+=h;
+  });
+  y+=7;if(y>245){pdf.addPage();y=18;}
+  const totals=[["Subtotal",moneyText(order.subtotal_amount??order.total_amount)],["Discount","− "+moneyText(order.discount_amount)],["Delivery fee",moneyText(order.delivery_fee)]];
+  totals.forEach(([label,value])=>{text(label,132,y,8,false,muted);text(value,right-2,y,8,true,ink,{align:"right"});y+=6;});
+  pdf.setFillColor(...maroon);pdf.roundedRect(112,y-2,82,13,1,1,"F");text("GRAND TOTAL",117,y+6.5,8,true,[255,255,255]);text(moneyText(order.total_amount),189,y+6.5,10,true,[255,255,255],{align:"right"});y+=21;
+  section("Payment & delivery tracking");
+  const info=[
+   ["Payment method",order.payment_method||"—"],["Payment status",order.payment_status||"Pending"],
+   ["Pre-order status",order.preorder_status||"Pending"],["Estimated ready",((order.preorder_estimated_ready_from||"Not set")+" to "+(order.preorder_estimated_ready_to||"Not set"))],["Ready-for-dispatch date",order.actual_ready_for_dispatch_date||"Not set"],
+   ["Courier",track.courier_method||track.courier||"Not assigned"],["Tracking ID",track.tracking_id||"Not assigned"],
+   ["Delivery status",track.status||"Pending"],["Estimated arrival",track.courier_estimated_delivery_date||track.estimated_delivery||"Not set"]
+  ];
+  info.forEach(([k,v],i)=>{if(y>270){pdf.addPage();y=18;}text(k+":",left+2,y,8,true,muted);wrapped(v,65,y,120,8,ink);y+=7;});
+  if(y>275){pdf.addPage();y=18;}y+=7;pdf.setDrawColor(...lineColor);pdf.line(left,y,right,y);y+=9;
+  text("Thank you for shopping with Zyra.lk",W/2,y,11,true,maroon,{align:"center"});y+=6;text("Every order is prepared with care. We appreciate your support.",W/2,y,7,false,muted,{align:"center"});
+  const pages=pdf.getNumberOfPages();for(let p=1;p<=pages;p++){pdf.setPage(p);pdf.setDrawColor(...lineColor);pdf.line(left,285,right,285);text("ZYRA.LK  ·  MADE WITH CARE",left,291,6,false,muted);text("PAGE "+p+" OF "+pages,right,291,6,false,muted,{align:"right"});}
+  const safe=String(order.order_number||order.id).replace(/[^a-zA-Z0-9_-]/g,"_");pdf.save("Zyra-Invoice-"+safe+".pdf");
  }catch(e){console.error(e);alert("Could not generate PDF invoice: "+e.message);}
 }
-
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 
 /* MANUAL ORDERS */
