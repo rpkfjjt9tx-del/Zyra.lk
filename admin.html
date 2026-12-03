@@ -388,9 +388,10 @@ async function saveCourierDetails(storeOrderId,details,button){
 async function verifyPayment(orderId,decision,button){let reason=null;if(decision==="REJECT"){reason=prompt("Please enter the reason for rejecting this payment:");if(reason===null)return;reason=reason.trim();if(!reason){alert("A rejection reason is required.");return;}}button.disabled=true;const old=button.textContent;button.textContent="PROCESSING...";try{const {error}=await sb.rpc("verify_zyra_payment",{p_order_id:orderId,p_decision:decision,p_rejection_reason:reason});if(error)throw error;alert(decision==="ACCEPT"?"Payment accepted successfully.":"Payment rejected.");await loadOrders();}catch(e){alert("Payment verification failed: "+e.message+"\nConfirm verify_zyra_payment exists and your admin account is authorised.");}finally{button.disabled=false;button.textContent=old;}}
 function printInvoice(o,track={}){
  const items=o.store_order_items||[];
- const rows=items.map(i=>{const details=parseCustomisationDetails(i.customisation_details);return `<tr><td><strong>${escapeHtml(i.product_name)}</strong>${details.instructions?`<small class="custom">Customisation: ${escapeHtml(details.instructions)}</small>`:""}</td><td class="center">${Number(i.quantity)||0}</td><td class="money">${money(i.unit_price)}</td><td class="money"><strong>${money(Number(i.quantity)*Number(i.unit_price))}</strong></td></tr>`;}).join("");
+ const rows=items.map(i=>`<tr><td><strong>${escapeHtml(i.product_name)}</strong></td><td class="center">${Number(i.quantity)||0}</td><td class="money">${money(i.unit_price)}</td><td class="money"><strong>${money(Number(i.quantity)*Number(i.unit_price))}</strong></td></tr>`).join("");
  const w=window.open("","_blank");if(!w){alert("Please allow pop-ups to print invoices.");return;}
  const orderNo=escapeHtml(o.order_number||o.id||"");
+ const invoiceTrackingId=escapeHtml(track.tracking_id||o.tracking_id||"Not assigned");
  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Zyra Invoice ${orderNo}</title><style>
  *{box-sizing:border-box}body{margin:0;background:#f5f1ed;color:#302a28;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.55}
  .sheet{width:800px;max-width:100%;margin:28px auto;background:#fff;padding:48px 54px;box-shadow:0 12px 45px #33221b12}
@@ -410,11 +411,11 @@ function printInvoice(o,track={}){
  @media print{body{background:#fff}.sheet{width:auto;max-width:none;margin:0;padding:20px 24px;box-shadow:none}.panel{break-inside:avoid}thead{display:table-header-group}tr{break-inside:avoid}}
  </style></head><body><main class="sheet">
  <header class="top"><div><div class="brand">ZYRA.LK</div><div class="tag">Thoughtfully made. Just for you.</div></div><div class="invoice-title"><h1>Order Invoice</h1><p>Thank you for choosing Zyra</p></div></header>
- <div class="ribbon"><div><span>Invoice number</span><strong>${orderNo}</strong></div><div><span>Order date</span><strong>${o.created_at?escapeHtml(new Date(o.created_at).toLocaleDateString()):"—"}</strong></div><div><span>Order status</span><strong>${escapeHtml(o.order_status||"Pending")}</strong></div></div>
+ <div class="ribbon"><div><span>Invoice number</span><strong>${orderNo}</strong></div><div><span>Order date</span><strong>${o.created_at?escapeHtml(new Date(o.created_at).toLocaleDateString()):"—"}</strong></div><div><span>Order status</span><strong>${escapeHtml(o.order_status||"Pending")}</strong></div></div><div class="ribbon" style="margin-top:-10px"><div><span>Courier tracking ID</span><strong>${invoiceTrackingId}</strong></div></div>
  <div class="grid"><section class="panel"><h3 class="eyebrow">Billed to</h3><p><strong>${escapeHtml(o.customer_name||"Customer")}</strong></p><p>${escapeHtml(o.phone||"")}</p><p>${escapeHtml(o.email||"")}</p></section><section class="panel"><h3 class="eyebrow">Delivery address</h3><p>${escapeHtml(o.delivery_address||"")}</p><p>${escapeHtml(o.city||"")}${o.district?", "+escapeHtml(o.district):""}</p><p>${escapeHtml(o.postal_code||"")}</p></section></div>
  <section class="section"><h2>Order summary</h2><table><thead><tr><th>Item description</th><th class="center">Qty</th><th class="money">Unit price</th><th class="money">Amount</th></tr></thead><tbody>${rows||'<tr><td colspan="4">No item details available</td></tr>'}</tbody></table>
  <div class="totals"><div class="total-row"><span>Subtotal</span><strong>${money(o.subtotal_amount??o.total_amount)}</strong></div><div class="total-row"><span>Discount</span><strong>− ${money(o.discount_amount)}</strong></div><div class="total-row"><span>Delivery fee</span><strong>${money(o.delivery_fee)}</strong></div><div class="grand"><span>Grand total</span><span>${money(o.total_amount)}</span></div></div></section>
- <div class="grid"><section class="panel"><h3 class="eyebrow">Payment details</h3><p><strong>Method:</strong> ${escapeHtml(o.payment_method||"—")}</p><p><strong>Payment status:</strong> ${escapeHtml(o.payment_status||"Pending")}</p></section><section class="panel"><h3 class="eyebrow">Pre-order preparation</h3><p><strong>Status:</strong> ${escapeHtml(o.preorder_status||"Pending")}</p><p><strong>Estimated ready:</strong> ${escapeHtml(o.preorder_estimated_ready_from||"Not set")} to ${escapeHtml(o.preorder_estimated_ready_to||"Not set")}</p><p><strong>Ready date:</strong> ${escapeHtml(o.actual_ready_for_dispatch_date||"Not set")}</p></section></div><div class="grid"><section class="panel"><h3 class="eyebrow">Delivery tracking</h3><p><strong>Courier:</strong> ${escapeHtml(track.courier_method||track.courier||"Not assigned")}</p><p><strong>Tracking ID:</strong> ${escapeHtml(track.tracking_id||"Not assigned")}</p><p><strong>Status:</strong> ${escapeHtml(track.status||"Pending")}</p><p><strong>Estimated arrival:</strong> ${escapeHtml(track.courier_estimated_delivery_date||track.estimated_delivery||"Not set")}</p></section></div>
+ <div class="grid"><section class="panel"><h3 class="eyebrow">Payment details</h3><p><strong>Method:</strong> ${escapeHtml(o.payment_method||"—")}</p><p><strong>Payment status:</strong> ${escapeHtml(o.payment_status||"Pending")}</p></section><section class="panel"><h3 class="eyebrow">Pre-order preparation</h3><p><strong>Status:</strong> ${escapeHtml(o.preorder_status||"Pending")}</p><p><strong>Estimated ready:</strong> ${escapeHtml(o.preorder_estimated_ready_from||"Not set")} to ${escapeHtml(o.preorder_estimated_ready_to||"Not set")}</p><p><strong>Ready date:</strong> ${escapeHtml(o.actual_ready_for_dispatch_date||"Not set")}</p></section></div><div class="grid"><section class="panel"><h3 class="eyebrow">Delivery tracking</h3><p><strong>Courier:</strong> ${escapeHtml(track.courier_method||track.courier||"Not assigned")}</p><p><strong>Tracking ID:</strong> ${invoiceTrackingId}</p><p><strong>Status:</strong> ${escapeHtml(track.status||"Pending")}</p><p><strong>Estimated arrival:</strong> ${escapeHtml(track.courier_estimated_delivery_date||track.estimated_delivery||"Not set")}</p></section></div>
  <div class="note"><strong>Thank you for shopping with Zyra.lk</strong>Every order is prepared with care. We appreciate your support.</div><footer class="foot">ZYRA.LK · MADE WITH CARE</footer></main><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close();
 }
 function downloadInvoicePDF(order,track={}){
@@ -435,7 +436,8 @@ function downloadInvoicePDF(order,track={}){
   pdf.setFillColor(...cream);pdf.roundedRect(left,y,178,19,2,2,"F");
   text("INVOICE NUMBER",left+5,y+6,6,true,muted);text(order.order_number||order.id,left+5,y+13,9,true,ink);
   text("ORDER DATE",105,y+6,6,true,muted);text(order.created_at?new Date(order.created_at).toLocaleDateString():"—",105,y+13,9,true,ink);
-  text("ORDER STATUS",right-5,y+6,6,true,muted,{align:"right"});text(order.order_status||"Pending",right-5,y+13,9,true,ink,{align:"right"});y+=28;
+  text("ORDER STATUS",right-5,y+6,6,true,muted,{align:"right"});text(order.order_status||"Pending",right-5,y+13,9,true,ink,{align:"right"});y+=25;
+  pdf.setFillColor(...cream);pdf.roundedRect(left,y,178,12,2,2,"F");text("COURIER TRACKING ID",left+5,y+7.5,6,true,muted);text(track.tracking_id||order.tracking_id||"Not assigned",right-5,y+7.5,9,true,maroon,{align:"right"});y+=19;
   section("Customer & delivery");
   const customerLines=[order.customer_name||"Customer",order.phone||"",order.email||""].filter(Boolean);
   const addressLines=[order.delivery_address||"",[order.city,order.district].filter(Boolean).join(", "),order.postal_code||""].filter(Boolean);
@@ -445,8 +447,8 @@ function downloadInvoicePDF(order,track={}){
   const col=[left,105,130,158, right];pdf.setFillColor(...maroon);pdf.roundedRect(left,y-3,178,9,1,1,"F");
   text("ITEM",left+3,y+3,7,true,[255,255,255]);text("QTY",121,y+3,7,true,[255,255,255],{align:"center"});text("UNIT PRICE",155,y+3,7,true,[255,255,255],{align:"right"});text("AMOUNT",right-3,y+3,7,true,[255,255,255],{align:"right"});y+=12;
   items.forEach((it,index)=>{
-   const name=String(it.product_name||"Item"),details=parseCustomisationDetails(it.customisation_details),desc=details.instructions?name+"\\nCustomisation: "+details.instructions:name;
-   const lines=pdf.splitTextToSize(desc,82);const h=Math.max(9,lines.length*4+3);
+   const name=String(it.product_name||"Item");
+   const lines=pdf.splitTextToSize(name,82);const h=Math.max(9,lines.length*4+3);
    if(y+h>270){pdf.addPage();y=18;pdf.setFillColor(...maroon);pdf.roundedRect(left,y-3,178,9,1,1,"F");text("ITEM",left+3,y+3,7,true,[255,255,255]);text("QTY",121,y+3,7,true,[255,255,255],{align:"center"});text("UNIT PRICE",155,y+3,7,true,[255,255,255],{align:"right"});text("AMOUNT",right-3,y+3,7,true,[255,255,255],{align:"right"});y+=12;}
    if(index%2===0){pdf.setFillColor(253,251,249);pdf.rect(left,y-5,178,h+1,"F");}
    pdf.setDrawColor(...lineColor);pdf.line(left,y+h-3,right,y+h-3);
@@ -461,7 +463,7 @@ function downloadInvoicePDF(order,track={}){
   const info=[
    ["Payment method",order.payment_method||"—"],["Payment status",order.payment_status||"Pending"],
    ["Pre-order status",order.preorder_status||"Pending"],["Estimated ready",((order.preorder_estimated_ready_from||"Not set")+" to "+(order.preorder_estimated_ready_to||"Not set"))],["Ready-for-dispatch date",order.actual_ready_for_dispatch_date||"Not set"],
-   ["Courier",track.courier_method||track.courier||"Not assigned"],["Tracking ID",track.tracking_id||"Not assigned"],
+   ["Courier",track.courier_method||track.courier||"Not assigned"],["Tracking ID",track.tracking_id||order.tracking_id||"Not assigned"],
    ["Delivery status",track.status||"Pending"],["Estimated arrival",track.courier_estimated_delivery_date||track.estimated_delivery||"Not set"]
   ];
   info.forEach(([k,v],i)=>{if(y>270){pdf.addPage();y=18;}text(k+":",left+2,y,8,true,muted);wrapped(v,65,y,120,8,ink);y+=7;});
@@ -732,3 +734,4 @@ if(sb){
 }
 checkSession();
 </script></body></html>
+ 
