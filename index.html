@@ -89,6 +89,10 @@ button,.btn,.checkout-button,.add-button,.cart-button,.invoice-button,.copy-acco
 .zyra-media-gallery video{width:90px;height:64px;object-fit:cover;background:#eee}
 @media(max-width:650px){.zyra-preview-stage{height:310px}.zyra-preview{padding:10px}.modal-content{max-width:100%}}
 
+
+/* Zyra iPhone case editor */
+.phone-case-editor{grid-column:1/-1;background:#faf7f2;border:1px solid #eadfe0;border-radius:14px;padding:15px;margin-top:12px}.phone-case-editor h4{margin:0 0 6px;color:#842d40;font:20px Georgia,serif}.phone-case-editor p{font-size:12px;color:#82766f;line-height:1.5}.phone-editor-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,260px);gap:16px;align-items:start}.phone-editor-stage{display:flex;justify-content:center;align-items:center;min-height:350px;background:#eee8e2;border-radius:12px;padding:18px}.phone-case-shell{position:relative;width:min(100%,220px);aspect-ratio:0.49/1;background:#fff;border:7px solid #d7d0ca;border-radius:34px;overflow:hidden;box-shadow:0 8px 25px #0002;touch-action:none}.phone-case-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.phone-case-camera{position:absolute;top:3.5%;left:5%;width:29%;height:18%;background:#292522;border:5px solid #b9b2ac;border-radius:25%;z-index:2;box-shadow:inset 0 0 0 2px #111}.phone-case-camera:before,.phone-case-camera:after{content:"";position:absolute;width:34%;aspect-ratio:1;border-radius:50%;background:#111;border:2px solid #777;left:9%;top:10%}.phone-case-camera:after{left:54%;top:45%}.phone-editor-controls{display:grid;gap:10px}.phone-editor-controls label{font-size:12px;color:#6f5d55}.phone-editor-controls input[type=range],.phone-editor-controls input[type=file]{width:100%}.phone-editor-buttons{display:flex;flex-wrap:wrap;gap:7px}.phone-editor-buttons button{border:1px solid #842d40;background:white;color:#842d40;padding:8px 10px;border-radius:20px;font-size:11px}.phone-editor-buttons button.primary{background:#842d40;color:white}.phone-editor-status{font-size:11px;color:#6f5d55}.phone-editor-tip{font-size:11px;color:#82766f}.phone-case-empty{font-size:12px;color:#82766f;text-align:center;padding:30px 12px}.phone-case-art.dragging{cursor:grabbing}@media(max-width:650px){.phone-editor-layout{grid-template-columns:1fr}.phone-editor-stage{min-height:300px}.phone-case-shell{width:170px}.products{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style></head>
 <body>
 <header><a class="brand" href="#home" style="text-decoration:none"><img src="ZYRA-LOGO.PNG" alt="Zyra.lk" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('beforeend','<span class=\"brand-fallback\">ZYRA.LK</span>')"></a><nav class="nav"><a href="#home">HOME</a><a href="#products">SHOP</a><a href="#custom">CUSTOMISE</a><a href="#jewellery-care">CARE GUIDE</a><a href="#delivery">DELIVERY</a><a href="#tracking">TRACK ORDER</a><button class="cart-button" onclick="openCart()">BAG (<span id="cartCount">0</span>)</button></nav></header>
@@ -324,6 +328,44 @@ function photoUploadControl(unit,product,unitNumber){
   if(String(product.name||"").toLowerCase().includes("photo roll")){const msg=document.createElement("input");msg.type="text";msg.maxLength=200;msg.placeholder="Birthday message (optional)";msg.value=unit.details.birthday_message||"";msg.style.cssText="width:100%;margin-top:10px;padding:10px;border:1px solid #ddd;border-radius:12px";msg.oninput=()=>unit.details.birthday_message=msg.value;wrap.append(msg);}
   return wrap;
 }
+function isIphoneCaseProduct(p){return /iphone|phone case|mobile case/i.test(String(p?.name||""))||p?.customization_options?.phone_enabled===true;}
+function createPhoneCaseEditor(unit){
+  const wrap=document.createElement("section");wrap.className="phone-case-editor";
+  const heading=document.createElement("h4");heading.textContent="Design your phone case";
+  const intro=document.createElement("p");intro.textContent="Upload your picture, then zoom, rotate and drag it into position. The preview updates as you edit.";
+  const layout=document.createElement("div");layout.className="phone-editor-layout";
+  const stage=document.createElement("div");stage.className="phone-editor-stage";
+  const shell=document.createElement("div");shell.className="phone-case-shell";
+  const art=document.createElement("img");art.className="phone-case-art";art.alt="Your phone case design";art.hidden=true;
+  const camera=document.createElement("div");camera.className="phone-case-camera";camera.setAttribute("aria-label","Camera cutout preview");
+  shell.append(art,camera);stage.append(shell);
+  const controls=document.createElement("div");controls.className="phone-editor-controls";
+  const fileLabel=document.createElement("label");fileLabel.textContent="Upload your photo";
+  const file=document.createElement("input");file.type="file";file.accept="image/jpeg,image/png,image/webp";file.setAttribute("aria-label","Upload phone case photo");fileLabel.append(file);
+  const zoomLabel=document.createElement("label");zoomLabel.textContent="Zoom";
+  const zoom=document.createElement("input");zoom.type="range";zoom.min="1";zoom.max="3";zoom.step="0.01";zoom.value="1";
+  const buttons=document.createElement("div");buttons.className="phone-editor-buttons";
+  const rotate=document.createElement("button");rotate.type="button";rotate.textContent="Rotate 90°";
+  const reset=document.createElement("button");reset.type="button";reset.textContent="Reset position";
+  const save=document.createElement("button");save.type="button";save.className="primary";save.textContent="Apply design";
+  buttons.append(rotate,reset,save);
+  const status=document.createElement("div");status.className="phone-editor-status";status.textContent="Choose a photo to start.";
+  const tip=document.createElement("div");tip.className="phone-editor-tip";tip.textContent="Tip: drag the image inside the case preview to reposition it.";
+  controls.append(fileLabel,zoomLabel,zoom,buttons,status,tip);layout.append(stage,controls);wrap.append(heading,intro,layout);
+  const state=unit.phoneCaseEditor||(unit.phoneCaseEditor={scale:1,x:0,y:0,rotation:0,file:null,objectUrl:null,blob:null});
+  let image=null,drag=null;
+  function draw(){if(!image)return;const box=shell.getBoundingClientRect();const base=Math.max(box.width/image.width,box.height/image.height);const scale=base*state.scale;art.style.width=(image.width*scale/box.width*100)+"%";art.style.height=(image.height*scale/box.height*100)+"%";art.style.maxWidth="none";art.style.maxHeight="none";art.style.left="50%";art.style.top="50%";art.style.transform=`translate(calc(-50% + ${state.x}px),calc(-50% + ${state.y}px)) rotate(${state.rotation}deg)`;}
+  function loadFile(f){if(!f)return;if(!["image/jpeg","image/png","image/webp"].includes(f.type)||f.size>5*1024*1024){alert("Please choose a JPG, PNG or WEBP image up to 5MB.");file.value="";return;}state.file=f;image=new Image();if(state.objectUrl)URL.revokeObjectURL(state.objectUrl);state.objectUrl=URL.createObjectURL(f);image.onload=()=>{art.src=state.objectUrl;art.hidden=false;state.scale=1;state.x=0;state.y=0;state.rotation=0;zoom.value="1";draw();status.textContent="Photo loaded. Drag it to position, then apply your design.";};image.onerror=()=>status.textContent="This image could not be opened. Please choose another.";image.src=state.objectUrl;}
+  file.addEventListener("change",()=>loadFile(file.files?.[0]));zoom.addEventListener("input",()=>{state.scale=Number(zoom.value);draw();});
+  rotate.addEventListener("click",()=>{state.rotation=(state.rotation+90)%360;draw();});reset.addEventListener("click",()=>{state.scale=1;state.x=0;state.y=0;state.rotation=0;zoom.value="1";draw();});
+  shell.addEventListener("pointerdown",e=>{if(!image)return;drag={x:e.clientX-state.x,y:e.clientY-state.y};shell.setPointerCapture(e.pointerId);});shell.addEventListener("pointermove",e=>{if(!drag)return;state.x=e.clientX-drag.x;state.y=e.clientY-drag.y;draw();});shell.addEventListener("pointerup",()=>drag=null);shell.addEventListener("pointercancel",()=>drag=null);
+  save.addEventListener("click",async()=>{if(!image||!state.file){alert("Please upload a photo first.");return;}const w=1200,h=2400,canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;const ctx=canvas.getContext("2d");ctx.fillStyle="#ffffff";ctx.fillRect(0,0,w,h);const scale=Math.max(w/image.width,h/image.height)*state.scale;ctx.save();ctx.translate(w/2+state.x*(w/shell.clientWidth),h/2+state.y*(h/shell.clientWidth));ctx.rotate(state.rotation*Math.PI/180);ctx.drawImage(image,-image.width*scale/2,-image.height*scale/2,image.width*scale,image.height*scale);ctx.restore();
+    // Transparent print-safe camera opening, positioned to match the live mock-up.
+    ctx.globalCompositeOperation="destination-out";const cx=w*.05,cy=h*.035,cw=w*.29,ch=h*.18,r=w*.035;ctx.beginPath();ctx.roundRect(cx,cy,cw,ch,r);ctx.fill();ctx.globalCompositeOperation="source-over";
+    state.blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png",0.95));if(!state.blob){status.textContent="Could not prepare your design. Please try again.";return;}unit.phoneCaseDesign={phone_model:unit.details.phone_model||"",rotation:state.rotation,zoom:state.scale,offset_x:state.x,offset_y:state.y,original_file_name:state.file.name,applied:true};status.textContent="Design applied. It will be included with your order.";});
+  return wrap;
+}
+
 function appendGenericProductFields(fields,item,unit){
   const p=item.product||{},customFields=productTextFields(p),opts=p.customization_options||{};
   customFields.forEach((field,index)=>{
@@ -335,12 +377,12 @@ function appendGenericProductFields(fields,item,unit){
     else{input=document.createElement("input");input.type=field.type==="number"?"text":"text";input.maxLength=Math.min(1000,Number(field.max_length||120));}
     input.placeholder=field.placeholder||field.label;input.value=unit.details[field.key]||"";input.required=field.required!==false;input.oninput=input.onchange=()=>{unit.details[field.key]=input.value;refreshZyraPreview(item,unit,previewHostFor(unit));};wrap.append(label,input);fields.append(wrap);
   });
-  if((opts.phone_enabled===true||/phone case|mobile case|iphone case/i.test(p.name||item.name))){const phoneModels=(Array.isArray(opts.phone_models)&&opts.phone_models.length)?opts.phone_models:ZYRA_IPHONE_MODELS;const wrap=document.createElement("div");wrap.className="wide";const label=document.createElement("label");label.textContent="Phone model *";label.style.cssText="display:block;font-size:12px;margin-bottom:5px;color:#6f5d55";const select=document.createElement("select");select.innerHTML='<option value="">Select phone model</option>'+phoneModels.map(m=>'<option value="'+escapeHtml(m)+'">'+escapeHtml(m)+'</option>').join("");select.value=unit.details.phone_model||"";select.required=true;select.onchange=()=>{unit.details.phone_model=select.value;refreshZyraPreview(item,unit,previewHostFor(unit));};wrap.append(label,select);fields.append(wrap);}
+  if((opts.phone_enabled===true||/phone case|mobile case|iphone case/i.test(p.name||item.name))){const phoneModels=ZYRA_IPHONE_MODELS;const wrap=document.createElement("div");wrap.className="wide";const label=document.createElement("label");label.textContent="Phone model *";label.style.cssText="display:block;font-size:12px;margin-bottom:5px;color:#6f5d55";const select=document.createElement("select");select.innerHTML='<option value="">Select phone model</option>'+phoneModels.map(m=>'<option value="'+escapeHtml(m)+'">'+escapeHtml(m)+'</option>').join("");select.value=unit.details.phone_model||"";select.required=true;select.onchange=()=>{unit.details.phone_model=select.value;refreshZyraPreview(item,unit,previewHostFor(unit));};wrap.append(label,select);fields.append(wrap);if(isIphoneCaseProduct(p)){fields.append(createPhoneCaseEditor(unit));}}
 }
 function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function appendUnitCustomisationFields(fields,item,unit,unitNumber){
   const p=item.product||{},n=item.name.toLowerCase(),metadataFields=productTextFields(p),hasMetadata=metadataFields.length>0;unit._item=item;
-  if(hasMetadata||p.customization_options?.phone_enabled){appendGenericProductFields(fields,item,unit);}
+  if(hasMetadata||p.customization_options?.phone_enabled||isIphoneCaseProduct(p)){appendGenericProductFields(fields,item,unit);}
   else if(n.includes("initial couple ring")){fields.append(customField(unit,"first_box_initial","First box initial","First box — 1 character",1),customField(unit,"second_box_initial","Second box initial","Second box — 1 character",1));}
   else if(n.includes("customised ring")){fields.append(customField(unit,"name","Ring name","Enter name — max 6 characters",6,true));}
   else if(n.includes("double layered name necklace")){fields.append(customField(unit,"first_layer_name","First layer name","First layer — max 8 characters",8),customField(unit,"second_layer_name","Second layer name","Second layer — max 8 characters",8));}
@@ -411,6 +453,7 @@ function validateCustomisationUnit(item,unit,unitNumber){
     else if(!fields.length&&(n.includes("name necklace")||n.includes("name bracelet"))&&!d.name)throw new Error("Enter the name for Piece "+unitNumber+".");
     else if(!fields.length&&!n.includes("photo")&&!legacyPhotoProduct(n)&&!String(d.instructions||"").trim()&&!n.includes("name necklace")&&!n.includes("name bracelet")&&!n.includes("couple name")&&!n.includes("infinity")&&!n.includes("customised ring")&&!n.includes("initial couple ring")&&!n.includes("engraved bracelet")&&!n.includes("engraving bracelet")&&!n.includes("engraved bangle"))throw new Error("Please enter the customisation details for "+item.name+" — Piece "+unitNumber+".");
     if((opts.phone_enabled===true||/phone case|mobile case|iphone case/i.test(p.name||item.name))&&!String(d.phone_model||"").trim())throw new Error("Select a phone model for Piece "+unitNumber+".");
+    if(isIphoneCaseProduct(p)&&(!unit.phoneCaseEditor?.blob||!unit.phoneCaseDesign?.applied))throw new Error("Please upload and apply your phone case design for Piece "+unitNumber+".");
   }
   const photoCount=photoCountFor(p.name?p:{...p,name:item.name});if(photoCount){const required=p.customization_photo_required!==false;const count=(unit.photoFiles||[]).length;if(required&&count!==photoCount)throw new Error(item.name+" — Piece "+unitNumber+": please upload exactly "+photoCount+" photo(s) before checkout.");if(count&&count!==photoCount)throw new Error(item.name+" — Piece "+unitNumber+": please upload exactly "+photoCount+" photo(s).");}
 }
@@ -443,6 +486,17 @@ $("checkoutForm").addEventListener("submit",async function(e){
           const photoMeta=await uploadItemPhotos(item,unit,i+1);
           Object.assign(unitDetails,photoMeta||{});
           if(photoMeta){allPhotoPaths.push(...photoMeta.photo_paths);allPhotoNames.push(...photoMeta.photo_file_names);uploadedCustomerPhotoPaths.push(...photoMeta.photo_paths);}
+        }
+        if(unit.phoneCaseEditor?.blob&&unit.phoneCaseDesign?.applied){
+          button.textContent=`UPLOADING CASE DESIGN — ${item.name}, PIECE ${i+1}...`;
+          const designPath=`customer-orders/${Date.now()}-${Math.random().toString(36).slice(2,10)}-iphone-case-piece${i+1}.png`;
+          const designFile=new File([unit.phoneCaseEditor.blob],`iphone-case-design-piece-${i+1}.png`,{type:"image/png"});
+          const designUpload=await db.storage.from(CUSTOMER_PHOTO_BUCKET).upload(designPath,designFile,{contentType:"image/png",upsert:false});
+          if(designUpload.error)throw new Error("Edited phone case design upload failed: "+designUpload.error.message);
+          uploadedCustomerPhotoPaths.push(designPath);
+          unitDetails.phone_case_design_path=designPath;
+          unitDetails.phone_case_design_file_name=designFile.name;
+          unitDetails.phone_case_design=unit.phoneCaseDesign;
         }
         savedUnits.push({unit_number:i+1,...unitDetails});
       }
