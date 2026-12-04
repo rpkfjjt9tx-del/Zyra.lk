@@ -850,8 +850,103 @@ $("customerReviewForm")?.addEventListener("submit", async e => {
 
 loadApprovedZyraReviews();
 loadProducts();renderCart();updatePaymentOptions();
+
+/* =====================================
+   ZYRA PASSPORT CUSTOMER VERIFICATION
+===================================== */
+
+async function verifyZyraPassport() {
+  const input = document.getElementById("zyraPassportCode");
+  const result = document.getElementById("zyraPassportResult");
+  const button = document.getElementById("verifyZyraPassportBtn");
+
+  if (!input || !result || !button) {
+    console.error("Zyra Passport HTML elements are missing.");
+    return;
+  }
+
+  const code = input.value.trim().toUpperCase();
+
+  if (!code) {
+    result.textContent = "Please enter your Zyra Passport code.";
+    input.focus();
+    return;
+  }
+
+  // Use the existing Supabase client.
+  const client =
+    typeof db !== "undefined" ? db :
+    typeof supabaseClient !== "undefined" ? supabaseClient :
+    null;
+
+  if (!client || typeof client.rpc !== "function") {
+    result.textContent =
+      "Verification is temporarily unavailable. Please try again later.";
+    console.error("Zyra Passport: Supabase client was not found.");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "VERIFYING...";
+  result.textContent = "Checking your Zyra Passport...";
+
+  try {
+    const { data, error } = await client.rpc(
+      "verify_zyra_passport",
+      { p_passport_code: code }
+    );
+
+    if (error) throw error;
+
+    const passport = Array.isArray(data) ? data[0] : data;
+
+    if (!passport || !passport.passport_code) {
+      result.textContent =
+        "Passport not found. Please check your code and try again.";
+      return;
+    }
+
+    const safe = value =>
+      String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[character]);
+
+    const issuedDate = passport.issued_at
+      ? new Date(passport.issued_at).toLocaleDateString()
+      : "Not available";
+
+    result.innerHTML = `
+      <div class="zyra-passport-result-card">
+        <h3>${passport.status === "active"
+          ? "ZYRA AUTHENTICITY VERIFIED"
+          : "PASSPORT STATUS: " + safe(passport.status).toUpperCase()}</h3>
+
+        <p><strong>Passport Code:</strong> ${safe(passport.passport_code)}</p>
+        <p><strong>Product:</strong> ${safe(passport.product_name)}</p>
+        <p><strong>Collection:</strong> ${safe(passport.collection_name)}</p>
+        <p><strong>Edition:</strong> ${safe(passport.edition_number)} of ${safe(passport.edition_total)}</p>
+        <p><strong>Issued:</strong> ${safe(issuedDate)}</p>
+        <p><strong>Status:</strong> ${safe(passport.status)}</p>
+        ${passport.description
+          ? `<p>${safe(passport.description)}</p>`
+          : ""}
+      </div>
+    `;
+  } catch (error) {
+    console.error("Zyra Passport verification error:", error);
+    result.textContent =
+      "Verification failed: " + (error.message || String(error));
+  } finally {
+    button.disabled = false;
+    button.textContent = "VERIFY PASSPORT";
+  }
+}
 </script>
-</script>
+
 
 <section id="zyraPassportSection" class="zyra-passport-section">
   <div class="zyra-passport-inner">
