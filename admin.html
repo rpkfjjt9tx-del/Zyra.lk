@@ -46,18 +46,14 @@ iPhone 12 Pro Max"></textarea></div>
 <div class="tablewrap"><table><thead><tr><th>Product</th><th>Cost price</th><th>Selling price</th><th>Profit / item</th><th>Category</th><th>Quantity</th><th>Stock status</th><th>Customisation setup</th><th>Active</th><th>Action</th></tr></thead><tbody id="productsBody"></tbody></table></div>
 </section>
 
-<section class="panel dashboard-page" data-page="reviews"><div class="topline"><div><h2 class="section-title">Customer Reviews</h2><p class="muted">Add WhatsApp or Instagram testimonials shared by customers, and manage website submissions. Approve reviews before they appear publicly.</p></div><button class="btn light" type="button" onclick="loadCustomerReviews()">REFRESH REVIEWS</button></div>
-<div class="subpanel"><h3 class="section-title">Add a Customer Review</h3><p class="muted">Paste the customer's message from WhatsApp and upload their review screenshot or product photos. The review is saved as a general customer review and starts as pending approval.</p>
-<form id="adminCommunityReviewForm"><div class="manual-grid">
-<div class="field"><label for="adminReviewCustomerName">Customer name *</label><input id="adminReviewCustomerName" required maxlength="60" placeholder="Name to display"></div>
-<div class="field"><label for="adminReviewInstagram">Instagram username (optional)</label><input id="adminReviewInstagram" maxlength="60" placeholder="@username"></div>
-<div class="field"><label for="adminReviewProduct">Product name *</label><input id="adminReviewProduct" required maxlength="160" placeholder="Product reviewed"></div>
-<div class="field"><label for="adminReviewRating">Customer rating *</label><select id="adminReviewRating" required><option value="5">★★★★★ — 5 stars</option><option value="4">★★★★☆ — 4 stars</option><option value="3">★★★☆☆ — 3 stars</option><option value="2">★★☆☆☆ — 2 stars</option><option value="1">★☆☆☆☆ — 1 star</option></select></div>
+<section class="panel dashboard-page" data-page="reviews"><div class="topline"><div><h2 class="section-title">Customer Reviews</h2><p class="muted">Manage verified purchases, customer submissions and WhatsApp screenshot reviews. Approve pending reviews before they appear publicly.</p></div><button class="btn light" type="button" onclick="loadCustomerReviews()">REFRESH REVIEWS</button></div>
+<div class="subpanel"><h3 class="section-title">Add WhatsApp Screenshot Review</h3><p class="muted">Upload the screenshot exactly as the customer sent it. Choose the rating you want displayed with it. No customer name, product name or review text is required.</p>
+<form id="adminScreenshotReviewForm"><div class="manual-grid">
+<div class="field"><label for="adminScreenshotReviewRating">Customer rating *</label><select id="adminScreenshotReviewRating" required><option value="5">★★★★★ — 5 stars</option><option value="4">★★★★☆ — 4 stars</option><option value="3">★★★☆☆ — 3 stars</option><option value="2">★★☆☆☆ — 2 stars</option><option value="1">★☆☆☆☆ — 1 star</option></select></div>
+<div class="field"><label for="adminScreenshotReviewStatus">Publishing option</label><select id="adminScreenshotReviewStatus"><option value="pending">Save as pending</option><option value="approved">Publish immediately</option></select></div>
 </div>
-<div class="field"><label for="adminReviewText">Customer review message *</label><textarea id="adminReviewText" required minlength="10" maxlength="1200" placeholder="Paste the review the customer sent on WhatsApp..."></textarea><small class="muted">Keep the customer's wording accurate. Only publish testimonials and screenshots you have permission to share.</small></div>
-<div class="field"><label>Review tags (optional)</label><div class="row"><label class="checkline"><input type="checkbox" name="adminReviewTag" value="Packaging"> Packaging</label><label class="checkline"><input type="checkbox" name="adminReviewTag" value="Quality"> Quality</label><label class="checkline"><input type="checkbox" name="adminReviewTag" value="Finishing"> Finishing</label><label class="checkline"><input type="checkbox" name="adminReviewTag" value="Delivery"> Delivery</label><label class="checkline"><input type="checkbox" name="adminReviewTag" value="Customer service"> Customer service</label></div></div>
-<div class="field"><label for="adminReviewPhotos">WhatsApp screenshot / customer photos (optional, up to 3)</label><input id="adminReviewPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple><small class="muted">JPG, PNG or WEBP only. Maximum 3 MB per image.</small></div>
-<div class="actions"><button id="adminSubmitReviewBtn" class="btn" type="submit">SAVE CUSTOMER REVIEW</button><button class="btn light" type="reset">CLEAR FORM</button></div><p id="adminReviewFormMessage" class="message" role="status" aria-live="polite"></p></form></div>
+<div class="field"><label for="adminScreenshotReviewFiles">WhatsApp review screenshot(s) *</label><input id="adminScreenshotReviewFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple required><small class="muted">Upload up to 5 JPG, PNG or WEBP screenshots. Maximum 3 MB per image. Only upload customer messages you have permission to share.</small></div>
+<div class="actions"><button id="adminSubmitScreenshotReviewBtn" class="btn" type="submit">UPLOAD SCREENSHOT REVIEW</button><button class="btn light" type="reset">CLEAR</button></div><p id="adminScreenshotReviewMessage" class="message" role="status" aria-live="polite"></p></form></div>
 <p id="reviewsAdminMessage" class="message" role="status"></p><div id="customerReviewsAdminList"></div></section>
 
 <section class="panel dashboard-page" data-page="manual">
@@ -223,36 +219,32 @@ async function logout(){
  showDashboard(false);
 }
 
-// ADMIN-ADDED WHATSAPP / SOCIAL CUSTOMER TESTIMONIALS.
-// Reuses the same general-review RPC and storage path convention as the storefront form.
-const adminCommunityReviewForm=el("adminCommunityReviewForm");
-if(adminCommunityReviewForm){
- adminCommunityReviewForm.addEventListener("submit",async event=>{
+// ADMIN-ADDED WHATSAPP SCREENSHOT REVIEWS — screenshot + manually selected star rating only.
+const adminScreenshotReviewForm=el("adminScreenshotReviewForm");
+if(adminScreenshotReviewForm){
+ adminScreenshotReviewForm.addEventListener("submit",async event=>{
   event.preventDefault();
-  const button=el("adminSubmitReviewBtn"),message=el("adminReviewFormMessage");
-  const displayName=el("adminReviewCustomerName").value.trim();
-  const instagram=el("adminReviewInstagram").value.trim();
-  const productName=el("adminReviewProduct").value.trim();
-  const rating=Number(el("adminReviewRating").value);
-  const reviewText=el("adminReviewText").value.trim();
-  const tags=Array.from(document.querySelectorAll('input[name="adminReviewTag"]:checked')).map(x=>x.value);
-  const files=Array.from(el("adminReviewPhotos").files||[]);
-  if(!displayName||!productName||reviewText.length<10||reviewText.length>1200){message.textContent="Enter the customer name, product name and a review between 10 and 1200 characters.";return;}
-  if(files.length>3){message.textContent="You can upload a maximum of 3 images per review.";return;}
-  for(const file of files){if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>3*1024*1024){message.textContent="Choose JPG, PNG or WEBP images, each no larger than 3 MB.";return;}}
+  const button=el("adminSubmitScreenshotReviewBtn"),message=el("adminScreenshotReviewMessage");
+  const rating=Number(el("adminScreenshotReviewRating").value);
+  const status=el("adminScreenshotReviewStatus").value==="approved"?"approved":"pending";
+  const files=Array.from(el("adminScreenshotReviewFiles").files||[]);
+  if(!Number.isInteger(rating)||rating<1||rating>5){message.textContent="Choose a rating from 1 to 5 stars.";return;}
+  if(!files.length){message.textContent="Please select at least one WhatsApp screenshot.";return;}
+  if(files.length>5){message.textContent="You can upload a maximum of 5 screenshots at a time.";return;}
+  for(const file of files){if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>3*1024*1024){message.textContent="Choose JPG, PNG or WEBP screenshots, each no larger than 3 MB.";return;}}
   if(!sb){message.textContent=supabaseInitError||"Supabase is unavailable.";return;}
-  const previous=button.textContent;button.disabled=true;button.textContent="SAVING REVIEW...";message.textContent="Uploading customer photos and saving the review...";
+  const oldText=button.textContent;button.disabled=true;button.textContent="UPLOADING...";message.textContent="Uploading screenshots and saving the rating...";
   const uploadedPaths=[];
   try{
-   if(files.length){const folder="community/"+(crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(36).slice(2));
-    for(const file of files){const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";const unique=crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(36).slice(2);const path=folder+"/"+Date.now()+"-"+unique+"."+ext;const result=await sb.storage.from("zyra-review-photos").upload(path,file,{contentType:file.type,upsert:false});if(result.error)throw result.error;uploadedPaths.push(path);}
-   }
-   const {error}=await sb.rpc("submit_zyra_community_review",{p_display_name:displayName,p_instagram_username:instagram||null,p_product_name:productName,p_rating:rating,p_tags:tags,p_review_text:reviewText,p_photo_paths:uploadedPaths});
-   if(error)throw error;
-   adminCommunityReviewForm.reset();message.textContent="Customer review saved successfully as PENDING. Review it below and click APPROVE when ready to publish.";
+   const folder="whatsapp/"+(crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(36).slice(2));
+   for(const file of files){const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";const unique=crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(36).slice(2);const path=folder+"/"+Date.now()+"-"+unique+"."+ext;const result=await sb.storage.from("zyra-review-photos").upload(path,file,{contentType:file.type,upsert:false});if(result.error)throw result.error;uploadedPaths.push(path);}
+   const payload={customer_name:"Customer",customer_phone:null,review_source:"general",social_handle:null,display_name:"Customer",order_id:null,product_id:null,order_number:null,product_name:"WhatsApp screenshot",rating,review_text:null,review_tags:[],tags:[],photo_paths:uploadedPaths,status,moderated_at:status==="approved"?new Date().toISOString():null};
+   const {data,error}=await sb.from("zyra_product_reviews").insert(payload).select("id");
+   if(error)throw error;if(!data?.length)throw new Error("The screenshots uploaded, but the review record could not be confirmed.");
+   adminScreenshotReviewForm.reset();message.textContent=status==="approved"?"Screenshot review published successfully with its star rating.":"Screenshot review saved as pending with its star rating. Approve it below when ready.";
    await loadCustomerReviews();
-  }catch(error){if(uploadedPaths.length){const cleanup=await sb.storage.from("zyra-review-photos").remove(uploadedPaths);if(cleanup.error)console.warn("Could not clean up review photos after a failed submission:",cleanup.error.message);}message.textContent="Could not save the customer review: "+(error?.message||String(error));}
-  finally{button.disabled=false;button.textContent=previous;}
+  }catch(error){if(uploadedPaths.length){const cleanup=await sb.storage.from("zyra-review-photos").remove(uploadedPaths);if(cleanup.error)console.warn("Could not clean up screenshot uploads after a failed save:",cleanup.error.message);}message.textContent="Could not save the screenshot review: "+(error?.message||String(error))+". If this is a database or permission error, run the supplied SQL setup patch.";}
+  finally{button.disabled=false;button.textContent=oldText;}
  });
 }
 
