@@ -217,10 +217,29 @@ async function loadCustomerReviews(){
  try{const {data,error}=await sb.from("zyra_product_reviews").select("*").order("created_at",{ascending:false}).limit(300);if(error)throw error;const rows=data||[];root.replaceChildren();if(!rows.length){root.textContent="No customer reviews have been submitted yet.";message.textContent="";return;}message.textContent=rows.filter(x=>x.status==="pending").length+" review(s) awaiting approval.";
   for(const r of rows){const card=document.createElement("article");card.className="order-card";const title=document.createElement("h3");title.textContent=(r.product_name||"Product")+" · "+(r.display_name||"Customer");const meta=document.createElement("p");meta.className="muted";meta.textContent=(r.review_source==="general"?"GENERAL CUSTOMER REVIEW":"VERIFIED PURCHASE")+" · "+(r.order_number?"Order: "+r.order_number+" · ":"")+(r.social_handle?"Instagram: "+r.social_handle+" · ":"")+(r.created_at?new Date(r.created_at).toLocaleString("en-LK"):"")+" · "+"★".repeat(Number(r.rating)||0)+"☆".repeat(5-(Number(r.rating)||0))+" · "+String(r.status||"pending").toUpperCase();const body=document.createElement("p");body.textContent=r.review_text||"";const tags=document.createElement("p");tags.className="muted";tags.textContent=Array.isArray(r.tags)?r.tags.join(" · "):"";card.append(title,meta,body);if(tags.textContent)card.append(tags);
    if(Array.isArray(r.photo_paths)&&r.photo_paths.length){const photos=document.createElement("div");photos.className="actions";for(const path of r.photo_paths){const {data:signed,error:signedError}=await sb.storage.from("zyra-review-photos").createSignedUrl(path,1800);if(!signedError&&signed?.signedUrl){const link=document.createElement("a");link.href=signed.signedUrl;link.target="_blank";link.rel="noopener";link.textContent="VIEW CUSTOMER PHOTO";link.className="btn light";photos.append(link);}}if(photos.childElementCount)card.append(photos);}
-   const actions=document.createElement("div");actions.className="actions";const approve=document.createElement("button");approve.type="button";approve.className="btn success";approve.textContent="APPROVE";approve.disabled=r.status==="approved";approve.onclick=()=>setCustomerReviewStatus(r.id,"approved",approve);const reject=document.createElement("button");reject.type="button";reject.className="btn danger";reject.textContent="REJECT";reject.disabled=r.status==="rejected";reject.onclick=()=>setCustomerReviewStatus(r.id,"rejected",reject);const del=document.createElement("button");del.type="button";del.className="btn light";del.textContent="DELETE";del.onclick=()=>deleteCustomerReview(r.id,del);actions.append(approve,reject,del);card.append(actions);root.append(card);
+   const actions=document.createElement("div");actions.className="actions";const addPhotos=document.createElement("button");addPhotos.type="button";addPhotos.className="btn light";addPhotos.textContent="ADD PHOTOS";const photoInput=document.createElement("input");photoInput.type="file";photoInput.accept="image/*";photoInput.multiple=true;photoInput.hidden=true;photoInput.addEventListener("change",()=>{if(photoInput.files&&photoInput.files.length)addCustomerReviewPhotos(r.id,r.photo_paths||[],photoInput.files,addPhotos);photoInput.value="";});addPhotos.onclick=()=>photoInput.click();const approve=document.createElement("button");approve.type="button";approve.className="btn success";approve.textContent="APPROVE";approve.disabled=r.status==="approved";approve.onclick=()=>setCustomerReviewStatus(r.id,"approved",approve);const reject=document.createElement("button");reject.type="button";reject.className="btn danger";reject.textContent="REJECT";reject.disabled=r.status==="rejected";reject.onclick=()=>setCustomerReviewStatus(r.id,"rejected",reject);const del=document.createElement("button");del.type="button";del.className="btn light";del.textContent="DELETE";del.onclick=()=>deleteCustomerReview(r.id,del);actions.append(addPhotos,photoInput,approve,reject,del);card.append(actions);root.append(card);
   }
  }catch(e){root.textContent="Could not load customer reviews: "+(e.message||String(e));message.textContent="Check the Zyra review SQL setup and admin RLS policy.";}
 }
+async function addCustomerReviewPhotos(reviewId,existingPaths,files,button){
+ const selected=Array.from(files||[]);if(!selected.length)return;const oldText=button.textContent;button.disabled=true;button.textContent="UPLOADING...";const uploadedPaths=[];
+ try{
+  const currentPaths=Array.isArray(existingPaths)?existingPaths.slice():[];
+  for(const file of selected){
+   if(!file.type||!file.type.startsWith("image/"))throw new Error("Please select image files only.");
+   const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
+   const path=`reviews/${reviewId}/${Date.now()}-${crypto.randomUUID()}.${ext}`;
+   const result=await sb.storage.from("zyra-review-photos").upload(path,file,{contentType:file.type,upsert:false});
+   if(result.error)throw new Error("Photo upload failed: "+result.error.message);
+   uploadedPaths.push(path);
+  }
+  const combinedPaths=[...currentPaths,...uploadedPaths];
+  const {data,error}=await sb.from("zyra_product_reviews").update({photo_paths:combinedPaths}).eq("id",reviewId).select("id");
+  if(error)throw error;if(!data?.length)throw new Error("Photos uploaded, but the review was not updated. Check admin review permissions.");
+  el("reviewsAdminMessage").textContent=uploadedPaths.length+" photo(s) added to the existing review.";await loadCustomerReviews();
+ }catch(error){if(uploadedPaths.length){try{await sb.storage.from("zyra-review-photos").remove(uploadedPaths);}catch(cleanupError){console.warn("Could not remove incomplete review photo uploads:",cleanupError);}}alert("Could not add review photos: "+(error?.message||String(error)));button.disabled=false;button.textContent=oldText;}
+}
+
 async function setCustomerReviewStatus(id,status,button){const old=button.textContent;button.disabled=true;button.textContent="SAVING...";try{const {data,error}=await sb.from("zyra_product_reviews").update({status,moderated_at:new Date().toISOString()}).eq("id",id).select("id");if(error)throw error;if(!data?.length)throw new Error("No review was updated. Check admin review permissions.");await loadCustomerReviews();}catch(e){alert("Review update failed: "+e.message);button.disabled=false;button.textContent=old;}}
 async function deleteCustomerReview(id,button){if(!confirm("Delete this customer review permanently?"))return;button.disabled=true;try{const {error}=await sb.from("zyra_product_reviews").delete().eq("id",id);if(error)throw error;await loadCustomerReviews();}catch(e){alert("Review deletion failed: "+e.message);button.disabled=false;}}
 
@@ -734,4 +753,3 @@ if(sb){
 }
 checkSession();
 </script></body></html>
- 
