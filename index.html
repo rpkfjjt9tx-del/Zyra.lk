@@ -117,7 +117,7 @@ button,.btn,.checkout-button,.add-button,.cart-button,.invoice-button,.copy-acco
 
 </style></head>
 <body>
-<header><a class="brand" href="#home" style="text-decoration:none"><img src="ZYRA-LOGO.PNG" alt="Zyra.lk" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('beforeend','<span class=\"brand-fallback\">ZYRA.LK</span>')"></a><nav class="nav"><a href="#home">HOME</a><a href="#products">SHOP</a><a href="#custom">CUSTOMISE</a><a href="#jewellery-care">CARE GUIDE</a><a href="#delivery">DELIVERY</a><a href="#tracking">TRACK ORDER</a><a href="#customer-reviews">REVIEWS</a><button class="cart-button" onclick="openCart()">BAG (<span id="cartCount">0</span>)</button></nav></header>
+<header><a class="brand" href="#home" style="text-decoration:none"><img src="ZYRA-LOGO.PNG" alt="Zyra.lk" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('beforeend','<span class=\"brand-fallback\">ZYRA.LK</span>')"></a><nav class="nav"><a href="#home">HOME</a><a <a href="#products">SHOP</a><a href="#custom">CUSTOMISE</a><a href="#jewellery-care">CARE GUIDE</a><a href="#delivery">DELIVERY</a><a href="#tracking">TRACK ORDER</a><a href="#customer-reviews">REVIEWS</a><a href="#zyraPassportSection">ZYRA PASSPORT</a><button class="cart-button" onclick="openCart()">BAG (<span id="cartCount">0</span>)</button></nav></header>
 <section class="hero" id="home"><div class="hero-copy"><div class="eyebrow">ZYRA.LK · THE COLLECTION</div><h1>Jewellery,<br>made personal.</h1><p>Discover thoughtfully selected jewellery and personalised pieces, designed to make everyday moments feel special.</p><a class="btn" href="#products" style="text-decoration:none">EXPLORE COLLECTION</a></div></section>
 <section class="section" id="products"><h2 class="section-title">Our Collection</h2><p class="section-subtitle">Thoughtfully selected pieces, exclusively for you.</p><div class="toolbar"><input type="search" id="searchInput" placeholder="Search products..." oninput="filterProducts()"><select id="categoryFilter" onchange="filterProducts()"><option value="">All Collections</option></select></div><div class="products" id="productList" aria-live="polite" aria-busy="true"><div class="empty">Loading collection...</div></div></section>
 <section class="custom-intro" id="custom"><div><div class="eyebrow">YOUR IDEA, YOUR JEWELLERY</div><h2>Make it meaningful.</h2><p>Choose a customisable design from the collection. Add the names, initials, dates or other details for each individual piece in your shopping bag before checkout.</p></div><div class="custom-note"><strong>How personalisation works</strong><br>1. Select a product marked as customisable.<br>2. Add it to your bag and complete the details for every piece.<br>3. Upload a photo when the product requires one.<br>4. Review your details before placing your order.</div></section>
@@ -377,7 +377,8 @@ function appendGenericProductFields(fields,item,unit){
 }
 function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function appendUnitCustomisationFields(fields,item,unit,unitNumber){
-  const p=item.product||{},n=item.name.toLowerCase(),metadataFields=productTextFields(p),hasMetadata=metadataFields.length>0;unit._item=item;
+  const p=item.produc</body>
+</body>t||{},n=item.name.toLowerCase(),metadataFields=productTextFields(p),hasMetadata=metadataFields.length>0;unit._item=item;
   if(hasMetadata||p.customization_options?.phone_enabled||isSupportedCustomPhoneCase(p.name||item.name)){appendGenericProductFields(fields,item,unit);if(!hasMetadata&&normalisePhoneCaseName(p.name||item.name)==="name customized phone case"){fields.append(customField(unit,"name","Name for phone case","Enter the name to print",20,true));}else if(!hasMetadata&&normalisePhoneCaseName(p.name||item.name)==="customized phone case"){fields.append(customField(unit,"instructions","Customisation details","Enter the design or details",200,true));}}
   else if(n.includes("initial couple ring")){fields.append(customField(unit,"first_box_initial","First box initial","First box — 1 character",1),customField(unit,"second_box_initial","Second box initial","Second box — 1 character",1));}
   else if(n.includes("customised ring")){fields.append(customField(unit,"name","Ring name","Enter name — max 6 characters",6,true));}
@@ -722,17 +723,233 @@ $("verifyReviewOrderBtn")?.addEventListener("click",async()=>{
  try{const {data,error}=await db.rpc("get_zyra_reviewable_items",{p_order_number:orderNo,p_phone:phone});if(error)throw error;const result=Array.isArray(data)?data[0]:data;if(!result?.order_id||!Array.isArray(result.products)||!result.products.length)throw new Error("We could not verify an eligible delivered order. Check the order number and phone number, and confirm payment is verified and the order is marked delivered.");zyraReviewOrder=result;const select=$("reviewProduct");select.innerHTML='<option value="">Select the product you received</option>'+result.products.map(x=>`<option value="${reviewEscape(x.product_id)}">${reviewEscape(x.product_name)}</option>`).join("");select.disabled=false;msg.textContent="Order verified. Choose the product you would like to review.";
  }catch(e){msg.textContent=e.message||"Could not verify this order. Please contact Zyra for help.";}finally{button.disabled=false;button.textContent="VERIFY MY ORDER";}
 });
-$("customerReviewForm")?.addEventListener("submit",async e=>{
- e.preventDefault();const button=$("submitCustomerReviewBtn"),msg=$("reviewSubmitMessage");if(!zyraReviewOrder){msg.textContent="Please verify your delivered order first.";return;}const productId=$("reviewProduct").value,displayName=$("reviewDisplayName").value.trim(),rating=Number($("reviewRating").value),reviewText=$("reviewText").value.trim(),tags=Array.from(document.querySelectorAll('input[name="reviewTag"]:checked')).map(x=>x.value),files=Array.from($("reviewPhotos").files||[]);
- if(!productId||!displayName||reviewText.length<10){msg.textContent="Complete the product, display name and review (at least 10 characters).";return;}if(files.length>3||files.some(f=>!(["image/jpeg","image/png","image/webp"].includes(f.type))||f.size>3*1024*1024)){msg.textContent="Choose up to 3 JPG, PNG or WEBP images, each no larger than 3 MB.";return;}
- button.disabled=true;button.textContent="SUBMITTING...";msg.textContent="Uploading your review...";const paths=[];
- try{
-  for(const file of files){const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg",path=`${zyraReviewOrder.order_id}/${Date.now()}-${(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2))}.${ext}`;const {error}=await db.storage.from("zyra-review-photos").upload(path,file,{contentType:file.type,upsert:false});if(error)throw error;paths.push(path);}
-  const {error}=await db.rpc("submit_zyra_product_review",{p_order_number:$("reviewOrderNumber").value.trim(),p_phone:$("reviewPhone").value.trim(),p_product_id:productId,p_display_name:displayName,p_rating:rating,p_tags:tags,p_review_text:reviewText,p_photo_paths:paths});if(error)throw error;
-  msg.textContent="Thank you! Your verified review has been submitted and will appear after Zyra approves it.";$("customerReviewForm").reset();$("reviewProduct").disabled=true;$("reviewProduct").innerHTML='<option value="">Verify your order first</option>';zyraReviewOrder=null;
- }catch(err){msg.textContent="Your review could not be submitted: "+(err.message||String(err))+". If photos uploaded, please contact Zyra if you need help removing them.";}finally{button.disabled=false;button.textContent="SUBMIT CUSTOMER REVIEW";}
+
+$("customerReviewForm")?.addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const button = $("submitCustomerReviewBtn");
+  const msg = $("reviewSubmitMessage");
+
+  if (!zyraReviewOrder) {
+    msg.textContent = "Please verify your delivered order first.";
+    return;
+  }
+
+  const productId = $("reviewProduct").value;
+  const displayName = $("reviewDisplayName").value.trim();
+  const rating = Number($("reviewRating").value);
+  const reviewText = $("reviewText").value.trim();
+
+  const tags = Array.from(
+    document.querySelectorAll('input[name="reviewTag"]:checked')
+  ).map(x => x.value);
+
+  const files = Array.from($("reviewPhotos").files || []);
+
+  const allowedTypes = [
+    "image/jpeg",
+    "image/png",
+    "image/webp"
+  ];
+
+  const maxSize = 3 * 1024 * 1024;
+
+  if (!productId || !displayName || reviewText.length < 10) {
+    msg.textContent =
+      "Complete the product, display name and review (at least 10 characters).";
+    return;
+  }
+
+  if (
+    files.length > 3 ||
+    files.some(file =>
+      !allowedTypes.includes(file.type) ||
+      file.size <= 0 ||
+      file.size > maxSize
+    )
+  ) {
+    msg.textContent =
+      "Choose up to 3 JPG, PNG or WEBP images, each no larger than 3 MB.";
+    return;
+  }
+
+  const makeUniqueId = () =>
+    typeof crypto !== "undefined" && crypto.randomUUID
+      ? crypto.randomUUID()
+      : Date.now().toString(36) + "-" +
+        Math.random().toString(36).slice(2);
+
+  button.disabled = true;
+  button.textContent = "SUBMITTING...";
+  msg.textContent = "Uploading your review...";
+
+  const paths = [];
+
+  try {
+    for (const file of files) {
+      const ext =
+        file.type === "image/png" ? "png" :
+        file.type === "image/webp" ? "webp" : "jpg";
+
+      // Preserve the existing order-specific storage folder.
+      const path =
+        zyraReviewOrder.order_id + "/" +
+        makeUniqueId() + "." + ext;
+
+      const { data, error } = await db.storage
+        .from("zyra-review-photos")
+        .upload(path, file, {
+          contentType: file.type,
+          upsert: false
+        });
+
+      if (error) throw error;
+
+      paths.push(data.path);
+    }
+
+    const { error } = await db.rpc(
+      "submit_zyra_product_review",
+      {
+        p_order_number: $("reviewOrderNumber").value.trim(),
+        p_phone: $("reviewPhone").value.trim(),
+        p_product_id: productId,
+        p_display_name: displayName,
+        p_rating: rating,
+        p_tags: tags,
+        p_review_text: reviewText,
+        p_photo_paths: paths
+      }
+    );
+
+    if (error) throw error;
+
+
+    msg.textContent =
+      "Thank you! Your verified review has been submitted and will appear after Zyra approves it.";
+
+    $("customerReviewForm").reset();
+    $("reviewProduct").disabled = true;
+    $("reviewProduct").innerHTML =
+      '<option value="">Verify your order first</option>';
+
+    zyraReviewOrder = null;
+
+  } catch (err) {
+    msg.textContent =
+      "Your review could not be submitted: " +
+      (err.message || String(err)) +
+      ". If photos uploaded, please contact Zyra if you need help removing them.";
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "SUBMIT CUSTOMER REVIEW";
+  }
 });
+
 
 loadApprovedZyraReviews();
 loadProducts();renderCart();updatePaymentOptions();
-</script></body></html>
+</script>
+</script>
+
+<section id="zyraPassportSection" class="zyra-passport-section">
+  <div class="zyra-passport-inner">
+    <p class="zyra-passport-eyebrow">ZYRA AUTHENTICITY</p>
+    <h2>ZYRA PASSPORT</h2>
+    <p>Every special edition deserves its own identity. Verify your Zyra Passport below.</p>
+
+    <div class="zyra-passport-form">
+      <label for="zyraPassportCode">Your Passport Code</label>
+      <input
+        type="text"
+        id="zyraPassportCode"
+        placeholder="Enter your ZYP code"
+        autocomplete="off"
+      >
+      <button
+        type="button"
+        id="verifyZyraPassportBtn"
+        onclick="verifyZyraPassport()"
+      >
+        VERIFY PASSPORT
+      </button>
+    </div>
+
+    <div
+      id="zyraPassportResult"
+      class="zyra-passport-result"
+      aria-live="polite"
+    ></div>
+  </div>
+</section>
+
+<style>
+.zyra-passport-section {
+  background: #faf7f2;
+  padding: 55px 20px;
+  color: #842d40;
+  text-align: center;
+}
+
+.zyra-passport-inner {
+  max-width: 620px;
+  margin: auto;
+}
+
+.zyra-passport-eyebrow {
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.zyra-passport-section h2 {
+  font-size: 30px;
+  letter-spacing: 2px;
+  margin: 10px 0;
+}
+
+.zyra-passport-form {
+  display: grid;
+  gap: 12px;
+  max-width: 420px;
+  margin: 25px auto;
+  text-align: left;
+}
+
+.zyra-passport-form input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #842d40;
+  border-radius: 5px;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.zyra-passport-form button {
+  padding: 14px;
+  background: #842d40;
+  color: white;
+  border: 0;
+  border-radius: 5px;
+  cursor: pointer;
+  letter-spacing: 1px;
+}
+
+.zyra-passport-result-card {
+  background: white;
+  border: 1px solid #e5d8d5;
+  border-radius: 8px;
+  padding: 20px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.zyra-passport-result-card h3 {
+  color: #842d40;
+  text-align: center;
+}
+</style>
+
+</body>
+</html>
