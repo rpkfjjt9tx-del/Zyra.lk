@@ -653,7 +653,54 @@ let zyraReviewOrder=null;
 function reviewEscape(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function setZyraReviewMode(mode){const verified=mode!=="community";const vTab=$("verifiedReviewTab"),cTab=$("communityReviewTab"),vPanel=$("verifiedReviewPanel"),cPanel=$("communityReviewPanel");if(!vTab||!cTab||!vPanel||!cPanel)return;vTab.classList.toggle("active",verified);cTab.classList.toggle("active",!verified);vTab.setAttribute("aria-selected",String(verified));cTab.setAttribute("aria-selected",String(!verified));vPanel.hidden=!verified;cPanel.hidden=verified;}
 function validateZyraReviewPhotos(files){return files.length<=3&&!files.some(f=>!(["image/jpeg","image/png","image/webp"].includes(f.type))||f.size>3*1024*1024);}
-async function uploadZyraCommunityReviewPhotos(files){const paths=[],folder="community/"+(crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(36).slice(2));for(const file of files){const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg",path=folder+"/"+Date.now()+"-"+(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2))+"."+ext;const {error}=await db.storage.from("zyra-review-photos").upload(path,file,{contentType:file.type,upsert:false});if(error)throw error;paths.push(path);}return paths;}
+
+async function uploadZyraCommunityReviewPhotos(files) {
+  const paths = [];
+
+  if (!files || !files.length) return paths;
+
+  const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+  const maxSize = 3 * 1024 * 1024;
+
+  for (const file of files) {
+    if (!allowedTypes.includes(file.type)) {
+      throw new Error("Only JPG, PNG and WEBP photos are allowed.");
+    }
+
+    if (file.size > maxSize) {
+      throw new Error("Each photo must be 3MB or smaller.");
+    }
+  }
+
+  const folder = "community/" + (
+    crypto.randomUUID
+      ? crypto.randomUUID()
+      : Date.now() + "-" + Math.random().toString(36).slice(2)
+  );
+
+  for (const file of files) {
+    const ext = file.type === "image/png" ? "png" :
+      file.type === "image/webp" ? "webp" : "jpg";
+
+    const unique = crypto.randomUUID
+      ? crypto.randomUUID()
+      : Date.now() + "-" + Math.random().toString(36).slice(2);
+
+    const path = folder + "/" + unique + "." + ext;
+
+    const { data, error } = await db.storage
+      .from("zyra-review-photos")
+      .upload(path, file, {
+        contentType: file.type,
+        upsert: false
+      });
+
+    if (error) throw error;
+    paths.push(data.path);
+  }
+
+  return paths;
+}
 $("communityReviewForm")?.addEventListener("submit",async e=>{e.preventDefault();const button=$("submitCommunityReviewBtn"),msg=$("communityReviewSubmitMessage"),name=$("communityReviewName").value.trim(),instagram=$("communityReviewInstagram").value.trim(),product=$("communityReviewProduct").value.trim(),rating=Number($("communityReviewRating").value),reviewText=$("communityReviewText").value.trim(),tags=Array.from(document.querySelectorAll('input[name="communityReviewTag"]:checked')).map(x=>x.value),files=Array.from($("communityReviewPhotos").files||[]);if(!name||!product||reviewText.length<10){msg.textContent="Complete your name, product name and review (at least 10 characters).";return;}if(!validateZyraReviewPhotos(files)){msg.textContent="Choose up to 3 JPG, PNG or WEBP images, each no larger than 3 MB.";return;}button.disabled=true;button.textContent="SUBMITTING...";msg.textContent="Submitting your review for approval...";try{const paths=await uploadZyraCommunityReviewPhotos(files);const {error}=await db.rpc("submit_zyra_community_review",{p_display_name:name,p_instagram_username:instagram||null,p_product_name:product,p_rating:rating,p_tags:tags,p_review_text:reviewText,p_photo_paths:paths});if(error)throw error;msg.textContent="Thank you! Your review has been submitted and will appear after Zyra approves it.";$("communityReviewForm").reset();}catch(err){msg.textContent="Your review could not be submitted: "+(err.message||String(err));}finally{button.disabled=false;button.textContent="SUBMIT GENERAL REVIEW";}});
 async function loadApprovedZyraReviews(){
  const root=$("approvedReviews"),summary=$("reviewSummary");if(!root||!db)return;
