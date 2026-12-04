@@ -5,6 +5,37 @@
 <title>Zyra.lk | Admin</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
 :root{--wine:#842d40;--cream:#faf7f2;--dark:#292522;--muted:#82766f;--line:#eadfd9;--green:#26734d;--red:#b42318}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--dark);font-family:Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1200px;margin:auto;padding:22px}.brand{color:var(--wine);font:bold 26px Georgia,serif;letter-spacing:2px}.panel{background:#fff;padding:20px;margin:18px 0;border:1px solid var(--line);border-radius:8px}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.btn{border:0;border-radius:4px;background:var(--wine);color:#fff;padding:11px 16px}.btn.secondary{background:var(--dark)}.btn.light{background:#eee;color:var(--dark)}.btn.success{background:var(--green)}.btn.danger{background:var(--red)}button:disabled{opacity:.55;cursor:not-allowed}input,select,textarea{padding:11px;border:1px solid #ddd;border-radius:3px;width:100%;background:white;color:var(--dark)}textarea{min-height:75px}.field{margin:10px 0}.field label{display:block;font-size:13px;margin-bottom:6px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:#f7f1ec;padding:16px;border-radius:5px}.stat strong{display:block;font-size:23px;color:var(--wine);margin-top:8px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:850px}th,td{text-align:left;padding:11px;border-bottom:1px solid #eee;font-size:13px;vertical-align:top}th{background:#faf7f2}.hidden{display:none!important}.muted{color:var(--muted);font-size:13px}.order-card{border:1px solid #eee;padding:15px;margin:12px 0;border-radius:6px}.itemline{padding:8px 0;border-bottom:1px solid #eee}.status{font-weight:bold;color:var(--wine)}.message{margin:10px 0;color:var(--wine);white-space:pre-wrap}.image-preview{max-width:180px;max-height:180px;object-fit:contain;border:1px solid #eee;padding:6px;margin-top:8px;background:#fff}.section-title{margin:0 0 8px;color:var(--wine)}.subpanel{background:#fcfaf8;border:1px solid #eee;padding:13px;margin-top:12px;border-radius:5px}.slip-preview{max-width:260px;max-height:300px;object-fit:contain;display:block;margin:10px 0;border:1px solid #eee;padding:5px}.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#f3e9e6;color:var(--wine);font-size:12px;font-weight:bold}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions>*{flex:0 0 auto}.checkline{display:flex;align-items:center;gap:8px}.checkline input{width:auto}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.admin-nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0;padding:10px;background:#fff;border:1px solid var(--line);border-radius:8px;position:sticky;top:0;z-index:20}.admin-nav button{border:1px solid var(--line);background:#f7f1ec;color:var(--dark);padding:11px 14px;border-radius:5px;font-weight:bold}.admin-nav button.active{background:var(--wine);border-color:var(--wine);color:#fff}.dashboard-page{display:none}.dashboard-page.active{display:block}.dashboard-page.stats.active{display:grid}.expense-grid,.manual-grid,.manual-item-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.manual-item{border:1px solid var(--line);padding:12px;margin:10px 0;border-radius:6px}.manual-item-grid{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:650px){.expense-grid,.manual-grid,.manual-item-grid{grid-template-columns:1fr}}.dashboard-page.panel{margin-top:18px}@media(max-width:650px){.wrap{padding:12px}.stats{grid-template-columns:1fr 1fr}.panel{padding:14px}.row>*{flex-basis:100%}.actions>*{flex:1 1 100%}}
+
+/* ZYRA ADMIN 2026 — EDITORIAL OPERATIONS LAYOUT */
+:root{--wine:#842d40;--cream:#faf7f2;--dark:#292522;--muted:#82766f;--line:#eadfd9}
+body{background:#f7f4f0;font-family:Arial,Helvetica,sans-serif}
+.wrap{max-width:none;margin:0 0 0 250px;padding:24px 34px}
+.topline{gap:18px}
+.brand{font:25px Georgia,serif;letter-spacing:3px}
+.panel{border:1px solid #e9e1dc;border-radius:0;box-shadow:0 10px 30px #30262208;padding:22px;margin:16px 0;background:#fff}
+.admin-nav{position:fixed;left:0;top:0;bottom:0;width:224px;overflow-y:auto;z-index:50;margin:0;padding:100px 14px 20px;border:0;border-right:1px solid var(--line);border-radius:0;background:#fff;box-shadow:8px 0 28px #30262208;display:flex;flex-direction:column;align-items:stretch;gap:5px}
+.admin-nav:before{content:"ZYRA.LK";position:fixed;top:30px;left:22px;color:var(--wine);font:22px Georgia,serif;letter-spacing:3px}
+.admin-nav button{text-align:left;border:0;border-left:2px solid transparent;border-radius:0;background:transparent;padding:13px 12px;font-size:11px;letter-spacing:.7px}
+.admin-nav button.active{background:#f7f0ed;border-left-color:var(--wine);color:var(--wine)}
+.section-title{font:25px Georgia,serif;letter-spacing:-.3px}
+.stat{border:1px solid #eadfd9;border-radius:0;background:#fff;padding:18px}
+.stat strong{font:26px Georgia,serif}
+.subpanel,.order-card,.manual-item{border-radius:0}
+.btn{border-radius:0;letter-spacing:.5px;font-size:11px}
+input,select,textarea{border-radius:0}
+@media(max-width:900px){.wrap{margin:0;padding:18px}.admin-nav{position:sticky;top:0;bottom:auto;width:auto;padding:10px;margin:0 -18px 16px;flex-direction:row;overflow-x:auto;border-bottom:1px solid var(--line);box-shadow:0 5px 20px #3026220b}.admin-nav:before{display:none}.admin-nav button{white-space:nowrap;flex:0 0 auto}.topline{padding-top:5px}}
+
+
+/* ZYRA ADMIN FINISH — calm editorial operations workspace */
+.panel{box-shadow:0 8px 26px #30262208;border-color:#e9e1dc}
+.dashboard-page h2,.dashboard-page h3{font-family:Georgia,serif;font-weight:normal}
+.admin-nav button{line-height:1.45}
+.admin-nav button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #842d40;outline-offset:2px}
+.tablewrap{border:1px solid #eee6e0;background:#fff}
+th{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:#6f625c}
+td{line-height:1.55}
+@media(max-width:900px){.wrap{padding:14px}.admin-nav{padding:8px 10px;margin:0 -14px 14px}.admin-nav button{font-size:10px;padding:10px}.panel{padding:16px}}
+
 </style></head>
 <body><div class="wrap">
 <header class="topline"><div class="brand">ZYRA.LK · ADMIN</div><button id="logoutBtn" class="btn secondary hidden" onclick="logout()">LOG OUT</button></header>
@@ -20,7 +51,9 @@
 <button type="button" data-page="expenses" aria-selected="false" onclick="showAdminSection('expenses',this)">EXPENSES</button>
 <button type="button" data-page="products" aria-selected="false" onclick="showAdminSection('products',this)">PRODUCTS</button>
 <button type="button" data-page="reviews" aria-selected="false" onclick="showAdminSection('reviews',this)">CUSTOMER REVIEWS</button>
+<button type="button" data-page="editorial" aria-selected="false" onclick="showAdminSection('editorial',this)">DROPS · SETS · STORIES</button>
 <button type="button" data-page="passports" aria-selected="false" onclick="showAdminSection('passports',this)">ZYRA PASSPORT</button>
+<button type="button" data-page="giftcards" aria-selected="false" onclick="showAdminSection('giftcards',this)">GIFT CARDS</button><button type="button" data-page="digitalrewards" aria-selected="false" onclick="showAdminSection('digitalrewards',this)">DIGITAL REWARDS</button>
 </nav>
 <!-- Each dashboard section is opened from the navigation tabs. -->
 <section class="stats dashboard-page active" data-page="overview"><div class="stat">Total store orders<strong id="statOrders">0</strong></div><div class="stat">Pending orders<strong id="statPending">0</strong></div><div class="stat">Store sales<strong id="statSales">LKR 0</strong></div><div class="stat">Product cost<strong id="statCost">LKR 0</strong></div><div class="stat">Gross profit<strong id="statProfit">LKR 0</strong></div><div class="stat">Courier costs<strong id="statCourierCost">LKR 0</strong></div><div class="stat">Other expenses<strong id="statExpenses">LKR 0</strong></div><div class="stat">Net profit<strong id="statNetProfit">LKR 0</strong></div><div class="stat">Orders with cost available<strong id="statCostOrders">0</strong></div></section>
@@ -111,101 +144,28 @@ iPhone 12 Pro Max"></textarea></div>
   <div class="field"><label>Amount (LKR) *</label><input name="amount" type="number" min="0.01" step="0.01" required></div>
  </div><div class="actions"><button class="btn" type="submit" id="saveExpenseBtn">SAVE EXPENSE</button><button class="btn light" type="button" onclick="resetExpenseForm()">CLEAR</button></div><p id="expenseMessage" class="message"></p></form>
  <div class="tablewrap"><table><thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Amount</th><th>Actions</th></tr></thead><tbody id="expensesBody"></tbody></table></div>
-
 </section>
-
-<!-- ZYRA PASSPORT MANAGEMENT -->
-<section class="panel dashboard-page" data-page="passports">
-  <h2 class="section-title">Zyra Passport Management</h2>
-  <p class="muted">
-    Issue authenticity Passports for special-edition Zyra products.
-    Each Passport receives its unique code from the database.
-  </p>
-
-  <form id="zyraPassportAdminForm">
-    <input type="hidden" name="id">
-
-    <div class="expense-grid">
-      <div class="field">
-        <label>Product name *</label>
-        <input name="product_name" required maxlength="150">
-      </div>
-
-      <div class="field">
-        <label>Collection name *</label>
-        <input name="collection_name" required maxlength="150">
-      </div>
-
-      <div class="field">
-        <label>Edition number *</label>
-        <input name="edition_number" type="number" min="1" required>
-      </div>
-
-      <div class="field">
-        <label>Total editions *</label>
-        <input name="edition_total" type="number" min="1" required>
-      </div>
-
-      <div class="field">
-        <label>Order number</label>
-        <input name="order_number" maxlength="100">
-      </div>
-
-      <div class="field">
-        <label>Product image URL</label>
-        <input name="image_url" type="url">
-      </div>
-
-      <div class="field">
-        <label>Status</label>
-        <select name="status">
-          <option value="active">Active</option>
-          <option value="revoked">Revoked</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label>Description</label>
-        <textarea name="description" rows="3" maxlength="1000"></textarea>
-      </div>
-    </div>
-
-    <div class="actions">
-      <button class="btn" type="submit" id="saveZyraPassportBtn">
-        ISSUE PASSPORT
-      </button>
-      <button class="btn light" type="button" id="clearZyraPassportBtn">
-        CLEAR FORM
-      </button>
-    </div>
-
-    <p id="zyraPassportAdminMessage" class="message"></p>
-  </form>
-
-  <h3>Issued Zyra Passports</h3>
-
-  <div class="tablewrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Passport code</th>
-          <th>Product</th>
-          <th>Collection</th>
-          <th>Edition</th>
-          <th>Status</th>
-          <th>Issued</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-      <tbody id="zyraPassportsBody">
-        <tr><td colspan="7">Passport records will appear here.</td></tr>
-      </tbody>
-    </table>
-  </div>
+<section class="panel dashboard-page" data-page="editorial">
+<div class="topline"><div><h2 class="section-title">Zyra Editorial &amp; Collections</h2><p class="muted">Manage public Drops, curated Sets and Product Stories. Only published/active records appear on the storefront.</p></div><button class="btn light" type="button" onclick="loadZyraAdminEditorial()">REFRESH</button></div>
+<div class="subpanel"><h3>Create a Drop</h3><form id="zyraDropForm" class="manual-grid"><div class="field"><label>Title *</label><input name="title" required maxlength="160"></div><div class="field"><label>Launch date and time</label><input name="launch_at" type="datetime-local"></div><div class="field"><label>Image URL</label><input name="image_url" type="url"></div><div class="field"><label>Status</label><select name="status"><option value="draft">Draft</option><option value="published">Published</option></select></div><div class="field" style="grid-column:1/-1"><label>Description</label><textarea name="description" rows="3" maxlength="2000"></textarea></div><button class="btn" type="submit">SAVE DROP</button><p id="zyraDropMessage" class="message" aria-live="polite"></p></form></div>
+<div class="subpanel"><h3>Create a Curated Set</h3><form id="zyraSetForm" class="manual-grid"><div class="field"><label>Set title *</label><input name="title" required maxlength="160"></div><div class="field"><label>Set price (LKR)</label><input name="price" type="number" min="0" step="0.01"></div><div class="field"><label>Image URL</label><input name="image_url" type="url"></div><div class="field"><label>Status</label><select name="status"><option value="draft">Draft</option><option value="active">Active</option></select></div><div class="field" style="grid-column:1/-1"><label>Product IDs (JSON array)</label><textarea name="product_ids" rows="2" placeholder='["product-uuid-1","product-uuid-2"]'>[]</textarea></div><div class="field" style="grid-column:1/-1"><label>Description</label><textarea name="description" rows="3" maxlength="2000"></textarea></div><button class="btn" type="submit">SAVE SET</button><p id="zyraSetMessage" class="message" aria-live="polite"></p></form></div>
+<div class="subpanel"><h3>Create a Product Story</h3><form id="zyraStoryForm" class="manual-grid"><div class="field"><label>Product name *</label><input name="product_name" required maxlength="200"></div><div class="field"><label>Story title *</label><input name="title" required maxlength="200"></div><div class="field"><label>Image URL</label><input name="image_url" type="url"></div><div class="field"><label>Status</label><select name="status"><option value="draft">Draft</option><option value="published">Published</option></select></div><div class="field" style="grid-column:1/-1"><label>Story *</label><textarea name="story" required rows="4" maxlength="5000"></textarea></div><button class="btn" type="submit">SAVE STORY</button><p id="zyraStoryMessage" class="message" aria-live="polite"></p></form></div>
+<div id="zyraEditorialAdminList"></div>
 </section>
+<section class="panel dashboard-page" data-page="passports"><div class="topline"><div><h2 class="section-title">Zyra Passport Certificates</h2><p class="muted">Issue numbered edition certificates. Passport codes are generated by the database.</p></div><button class="btn light" type="button" onclick="loadZyraAdminPassports()">REFRESH</button></div>
+<div class="subpanel"><form id="zyraPassportForm" class="manual-grid"><div class="field"><label>Product name *</label><input name="product_name" required maxlength="200"></div><div class="field"><label>Collection name *</label><input name="collection_name" required maxlength="200"></div><div class="field"><label>Edition number *</label><input name="edition_number" type="number" min="1" required></div><div class="field"><label>Total editions *</label><input name="edition_total" type="number" min="1" required></div><div class="field"><label>Image URL</label><input name="image_url" type="url"></div><div class="field"><label>Related order number</label><input name="order_number" maxlength="100"></div><div class="field"><label>Status</label><select name="status"><option value="active">Active</option><option value="revoked">Revoked</option></select></div><div class="field" style="grid-column:1/-1"><label>Description</label><textarea name="description" rows="3" maxlength="2000"></textarea></div><button class="btn" type="submit">ISSUE PASSPORT</button><p id="zyraPassportAdminMessage" class="message" aria-live="polite"></p></form></div><div id="zyraPassportAdminList"></div><div class="subpanel"><div class="topline"><div><h3>Customer Digital Passports</h3><p class="muted">Automatically created after a successful website order. Customer phone numbers remain visible only to authorised admins.</p></div><button class="btn light" type="button" onclick="loadZyraCustomerPassports()">REFRESH</button></div><div id="zyraCustomerPassportAdminList"></div></div></section>
 
+<section class="panel dashboard-page" data-page="giftcards"><div class="topline"><div><h2 class="section-title">Digital Gift Cards</h2><p class="muted">Review gift-card bank transfers, issue unique codes after approval, and inspect active balances.</p></div><button class="btn light" type="button" onclick="loadZyraGiftCardsAdmin()">REFRESH</button></div><div id="zyraGiftCardAdminMessage" class="message" role="status"></div><h3>Purchase requests</h3><div id="zyraGiftCardPurchasesAdmin"></div><h3 style="margin-top:28px">Issued gift cards</h3><div id="zyraGiftCardsAdmin"></div></section>
+<section class="panel dashboard-page" data-page="digitalrewards"><div class="topline"><div><h2 class="section-title">Automatic Digital Rewards</h2><p class="muted">Certificates and collector cards are automatically created after a customer payment is verified.</p></div><button class="btn light" type="button" onclick="loadZyraDigitalRewardsAdmin()">REFRESH</button></div><h3>Digital certificates</h3><div id="zyraDigitalCertificatesAdmin"></div><h3 style="margin-top:26px">Collector achievement cards</h3><div id="zyraCollectorCardsAdmin"></div></section>
 </main></div>
 <script>
+
+async function loadZyraGiftCardsAdmin(){const purchases=el("zyraGiftCardPurchasesAdmin"),cards=el("zyraGiftCardsAdmin"),msg=el("zyraGiftCardAdminMessage");if(!purchases||!cards||!sb)return;msg.textContent="Loading gift cards...";try{const [p,c]=await Promise.all([sb.from("zyra_gift_card_purchases").select("id,purchase_number,purchaser_name,purchaser_phone,recipient_name,recipient_email,amount,selected_bank,bank_reference,payment_slip_path,status,admin_note,created_at").order("created_at",{ascending:false}).limit(250),sb.from("zyra_gift_cards").select("id,code_last4,original_balance,remaining_balance,status,recipient_name,recipient_email,expires_at,created_at").order("created_at",{ascending:false}).limit(250)]);if(p.error)throw p.error;if(c.error)throw c.error;purchases.innerHTML=(p.data||[]).map(x=>`<article class="order-card"><div class="topline"><strong>${zyraAdminEscape(x.purchase_number)} · LKR ${money(x.amount)}</strong><span class="pill">${zyraAdminEscape(x.status)}</span></div><p class="muted">From ${zyraAdminEscape(x.purchaser_name)} (${zyraAdminEscape(x.purchaser_phone)}) · To ${zyraAdminEscape(x.recipient_name)} · ${zyraAdminEscape(x.selected_bank)} · ${x.created_at?new Date(x.created_at).toLocaleString("en-LK"):""}</p><p class="muted">Reference: ${zyraAdminEscape(x.bank_reference||"—")}</p><div class="actions"><button class="btn light" type="button" onclick="viewPaymentSlip('${zyraAdminEscape(x.payment_slip_path)}',this)">VIEW SLIP</button><button class="btn success" type="button" ${x.status!=="pending"?"disabled":""} onclick="reviewZyraGiftCardPurchase('${x.id}','APPROVE',this)">APPROVE PAYMENT</button><button class="btn danger" type="button" ${x.status!=="pending"?"disabled":""} onclick="reviewZyraGiftCardPurchase('${x.id}','REJECT',this)">REJECT</button><button class="btn" type="button" ${x.status!=="approved"?"disabled":""} onclick="issueZyraGiftCard('${x.id}',this)">ISSUE DIGITAL CODE</button></div></article>`).join("")||'<p class="muted">No gift-card purchase requests.</p>';cards.innerHTML=`<div class="tablewrap"><table><thead><tr><th>Last 4</th><th>Recipient</th><th>Original value</th><th>Remaining</th><th>Status</th><th>Expiry</th></tr></thead><tbody>${(c.data||[]).map(x=>`<tr><td>•••• ${zyraAdminEscape(x.code_last4)}</td><td>${zyraAdminEscape(x.recipient_name||"—")}<br>${zyraAdminEscape(x.recipient_email||"")}</td><td>${money(x.original_balance)}</td><td>${money(x.remaining_balance)}</td><td>${zyraAdminEscape(x.status)}</td><td>${x.expires_at?new Date(x.expires_at).toLocaleDateString("en-LK"):"—"}</td></tr>`).join("")||'<tr><td colspan="6">No gift cards issued yet.</td></tr>'}</tbody></table></div>`;msg.textContent="Gift-card records loaded. Full codes are never stored or shown again after issuance.";}catch(e){msg.textContent="Could not load gift cards: "+(e.message||String(e));}}
+async function reviewZyraGiftCardPurchase(id,decision,button){button.disabled=true;try{let note=null;if(decision==="REJECT"){note=prompt("Reason for rejecting this gift-card payment:");if(note===null)return;}const {data,error}=await sb.rpc("review_zyra_gift_card_purchase",{p_purchase_id:id,p_decision:decision,p_admin_note:note});if(error)throw error;await loadZyraGiftCardsAdmin();}catch(e){alert("Could not review gift-card purchase: "+e.message);}finally{button.disabled=false;}}
+async function issueZyraGiftCard(id,button){if(!confirm("Issue this gift card now? The unique code will be shown once. Copy it and send it securely to the recipient."))return;button.disabled=true;try{const {data,error}=await sb.rpc("issue_zyra_gift_card",{p_purchase_id:id});if(error)throw error;const code=data?.gift_card_code;if(!code)throw new Error("The database did not return the one-time gift-card code.");prompt("COPY THIS UNIQUE GIFT CARD CODE NOW. It cannot be displayed again:",code);alert("Gift card issued. Save the code and deliver it to the recipient securely.");await loadZyraGiftCardsAdmin();}catch(e){alert("Could not issue gift card: "+e.message);}finally{button.disabled=false;}}
+async function loadZyraDigitalRewardsAdmin(){const cert=el("zyraDigitalCertificatesAdmin"),cards=el("zyraCollectorCardsAdmin");if(!cert||!cards||!sb)return;try{const [a,b]=await Promise.all([sb.from("zyra_digital_certificates").select("certificate_code,title,order_number,status,issued_at").order("issued_at",{ascending:false}).limit(300),sb.from("zyra_collector_cards").select("card_code,title,milestone_key,order_count,issued_at").order("issued_at",{ascending:false}).limit(300)]);if(a.error)throw a.error;if(b.error)throw b.error;cert.innerHTML=`<div class="tablewrap"><table><thead><tr><th>Certificate</th><th>Order</th><th>Status</th><th>Issued</th></tr></thead><tbody>${(a.data||[]).map(x=>`<tr><td>${zyraAdminEscape(x.title)}<br><small>${zyraAdminEscape(x.certificate_code)}</small></td><td>${zyraAdminEscape(x.order_number)}</td><td>${zyraAdminEscape(x.status)}</td><td>${x.issued_at?new Date(x.issued_at).toLocaleString("en-LK"):"—"}</td></tr>`).join("")||'<tr><td colspan="4">No automatic certificates issued yet.</td></tr>'}</tbody></table></div>`;cards.innerHTML=`<div class="tablewrap"><table><thead><tr><th>Achievement</th><th>Milestone</th><th>Order count</th><th>Issued</th><th>Card code</th></tr></thead><tbody>${(b.data||[]).map(x=>`<tr><td>${zyraAdminEscape(x.title)}</td><td>${zyraAdminEscape(x.milestone_key)}</td><td>${x.order_count}</td><td>${x.issued_at?new Date(x.issued_at).toLocaleString("en-LK"):"—"}</td><td>${zyraAdminEscape(x.card_code)}</td></tr>`).join("")||'<tr><td colspan="5">No collector cards issued yet.</td></tr>'}</tbody></table></div>`;}catch(e){cert.textContent="Could not load certificates: "+e.message;cards.textContent="Could not load collector cards: "+e.message;}}
+
+
 const SUPABASE_URL="https://rouysaipjmzmvoegtign.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_XmZ0RqmzN4uAEtAhJcFgMg_CQ-HWv2D";
 const ZYRA_ADMIN_EMAIL="hamrahhilmi@gmail.com";
@@ -234,9 +194,63 @@ const ZYRA_BANKS=[
 function renderAdminBankAccounts(){const root=el("adminBankAccounts");root.replaceChildren();ZYRA_BANKS.forEach(b=>{const card=document.createElement("div");card.className="order-card";const title=document.createElement("strong");title.textContent=b.bank;const details=document.createElement("p");details.className="muted";details.textContent=`Account name: ${b.holder} · Account number: ${b.number} · Branch: ${b.branch}`;const copy=document.createElement("button");copy.className="btn light";copy.textContent="COPY ACCOUNT NUMBER";copy.onclick=async()=>{try{await navigator.clipboard.writeText(b.number);copy.textContent="COPIED";}catch(e){alert("Copy is unavailable. Account number: "+b.number);}};card.append(title,details,copy);root.append(card);});}
 renderAdminBankAccounts();
 function parseCustomisationDetails(raw){if(typeof raw==="string"){try{return JSON.parse(raw);}catch(_){return {instructions:raw};}}return raw&&typeof raw==="object"?raw:{};}
-function appendCustomisationDetails(parent,raw){const d=parseCustomisationDetails(raw);const photoPaths=Array.isArray(d.photo_paths)?d.photo_paths:(d.photo_path?[d.photo_path]:[]);const textDetails={...d};delete textDetails.photo_path;delete textDetails.photo_paths;delete textDetails.photo_count;delete textDetails.photo_file_names;const detail=document.createElement("div");detail.className="muted";detail.style.marginTop="6px";if(Object.keys(textDetails).length)detail.textContent="Customisation: "+JSON.stringify(textDetails);else if(!photoPaths.length)detail.textContent="Customisation details were not provided.";parent.appendChild(detail);if(photoPaths.length){const photos=document.createElement("div");photos.style.marginTop="8px";const heading=document.createElement("strong");heading.textContent="Customer uploaded reference photo(s): ";photos.appendChild(heading);photoPaths.forEach((path,index)=>{const view=document.createElement("button");view.className="btn light";view.type="button";view.style.margin="4px";view.textContent="VIEW CUSTOMER PHOTO "+(index+1);view.onclick=()=>viewCustomerPhoto(path,view);const download=document.createElement("button");download.className="btn secondary";download.type="button";download.style.margin="4px";download.textContent="DOWNLOAD CUSTOMER PHOTO "+(index+1);download.onclick=()=>downloadCustomerPhoto(path,download,(Array.isArray(d.photo_file_names)?d.photo_file_names[index]:null));photos.append(view,download);});parent.appendChild(photos);if(Array.isArray(d.photo_file_names)&&d.photo_file_names.length){const names=document.createElement("div");names.className="muted";names.textContent="File name(s): "+d.photo_file_names.join(", ");parent.appendChild(names);}}}
+function collectCustomerPhotoEntries(value,entries=[],seen=new Set(),unitLabel=""){
+ if(!value||typeof value!=="object")return entries;
+ if(Array.isArray(value)){value.forEach((item,i)=>collectCustomerPhotoEntries(item,entries,seen,unitLabel||"Piece "+(i+1)));return entries;}
+ const paths=Array.isArray(value.photo_paths)?value.photo_paths:(value.photo_path?[value.photo_path]:[]);
+ const names=Array.isArray(value.photo_file_names)?value.photo_file_names:[];
+ paths.forEach((path,index)=>{if(!path||seen.has(String(path)))return;seen.add(String(path));entries.push({path:String(path),name:names[index]||null,label:unitLabel||"Photo "+(entries.length+1)});});
+ if(Array.isArray(value.units))value.units.forEach((unit,index)=>collectCustomerPhotoEntries(unit,entries,seen,"Piece "+(unit.unit_number||index+1)));
+ for(const [key,child] of Object.entries(value)){
+  if(["photo_paths","photo_path","photo_file_names","units"].includes(key))continue;
+  if(child&&typeof child==="object")collectCustomerPhotoEntries(child,entries,seen,unitLabel);
+ }
+ return entries;
+}
+function stripCustomerPhotoPaths(value){
+ if(Array.isArray(value))return value.map(stripCustomerPhotoPaths);
+ if(!value||typeof value!=="object")return value;
+ const clean={};for(const [key,child] of Object.entries(value)){if(["photo_paths","photo_path","photo_file_names","photo_count"].includes(key))continue;clean[key]=stripCustomerPhotoPaths(child);}return clean;
+}
+function appendCustomisationDetails(parent,raw){
+ const d=parseCustomisationDetails(raw);
+ const photoEntries=collectCustomerPhotoEntries(d);
+ const cleanDetails=stripCustomerPhotoPaths(d);
+ const detail=document.createElement("div");detail.className="muted";detail.style.marginTop="6px";
+ const detailText=JSON.stringify(cleanDetails);
+ if(detailText&&detailText!=="{}"&&detailText!=="[]")detail.textContent="Customisation: "+detailText;
+ else if(!photoEntries.length)detail.textContent="Customisation details were not provided.";
+ parent.appendChild(detail);
+ if(photoEntries.length){
+  const photos=document.createElement("div");photos.style.marginTop="8px";
+  const heading=document.createElement("strong");heading.textContent="Customer uploaded reference photo(s): ";photos.appendChild(heading);
+  photoEntries.forEach((entry,index)=>{
+   const group=document.createElement("div");group.style.cssText="display:inline-flex;flex-direction:column;vertical-align:top;gap:5px;margin:6px;padding:8px;border:1px solid #eadfd9;border-radius:8px;max-width:150px;";
+   const label=document.createElement("small");label.className="muted";label.textContent=entry.label+(photoEntries.length>1?" · "+(index+1):"");
+   const view=document.createElement("button");view.className="btn light";view.type="button";view.textContent="VIEW PHOTO";view.onclick=()=>viewCustomerPhoto(entry.path,view);
+   const download=document.createElement("button");download.className="btn secondary";download.type="button";download.textContent="DOWNLOAD PHOTO";download.onclick=()=>downloadCustomerPhoto(entry.path,download,entry.name||entry.path);
+   group.append(label,view,download);photos.append(group);
+  });
+  parent.appendChild(photos);
+ }
+}
 function storageFileName(path,fallback){const clean=String(path||"").split("?")[0],base=clean.split("/").pop()||fallback;return String(base).replace(/[^a-zA-Z0-9._-]/g,"_")||fallback;}
-async function openStorageFile(bucket,path,button,downloadName=null){const win=window.open("about:blank","_blank");if(!win){alert("Please allow pop-ups to open or download files.");return;}const old=button?.textContent;if(button){button.disabled=true;button.textContent=downloadName?"PREPARING DOWNLOAD...":"OPENING...";}try{const options=downloadName?{download:downloadName}:undefined;const {data,error}=await sb.storage.from(bucket).createSignedUrl(path,600,options);if(error)throw error;if(!data?.signedUrl)throw new Error("No secure file link was returned.");win.location.href=data.signedUrl;}catch(e){win.close();alert("Could not "+(downloadName?"download":"open")+" file: "+e.message+". Check the "+bucket+" bucket and admin read permissions.");}finally{if(button){button.disabled=false;button.textContent=old;}}}
+async function openStorageFile(bucket,path,button,downloadName=null){
+ const win=window.open("about:blank","_blank");
+ if(!win){alert("Please allow pop-ups to open or download files.");return;}
+ const old=button?.textContent;
+ if(button){button.disabled=true;button.textContent=downloadName?"PREPARING DOWNLOAD...":"OPENING...";}
+ try{
+  const options=downloadName?{download:storageFileName(downloadName,"customer-photo")}:undefined;
+  const {data,error}=await sb.storage.from(bucket).createSignedUrl(path,3600,options);
+  if(error)throw error;
+  if(!data?.signedUrl)throw new Error("No fresh secure file link was returned.");
+  win.location.replace(data.signedUrl);
+ }catch(e){
+  try{win.close();}catch(_){ }
+  alert("Could not "+(downloadName?"download":"open")+" file: "+(e?.message||String(e))+". Please sign in again and check admin storage access.");
+ }finally{if(button){button.disabled=false;button.textContent=old;}}
+}
 function viewCustomerPhoto(path,button){return openStorageFile("customer-photos",path,button);}
 function downloadCustomerPhoto(path,button,fileName){return openStorageFile("customer-photos",path,button,storageFileName(fileName||path,"customer-photo"));}
 function viewPaymentSlip(path,button){return openStorageFile("payment-slips",path,button);}
@@ -346,7 +360,7 @@ async function loadCustomerReviews(){
  const root=el("customerReviewsAdminList"),message=el("reviewsAdminMessage");if(!root||!sb)return;root.textContent="Loading customer reviews...";
  try{const {data,error}=await sb.from("zyra_product_reviews").select("*").order("created_at",{ascending:false}).limit(300);if(error)throw error;const rows=data||[];root.replaceChildren();if(!rows.length){root.textContent="No customer reviews have been submitted yet.";message.textContent="";return;}message.textContent=rows.filter(x=>x.status==="pending").length+" review(s) awaiting approval.";
   for(const r of rows){const card=document.createElement("article");card.className="order-card";const title=document.createElement("h3");title.textContent=(r.product_name||"Product")+" · "+(r.display_name||"Customer");const meta=document.createElement("p");meta.className="muted";meta.textContent=(r.review_source==="general"?"GENERAL CUSTOMER REVIEW":"VERIFIED PURCHASE")+" · "+(r.order_number?"Order: "+r.order_number+" · ":"")+(r.social_handle?"Instagram: "+r.social_handle+" · ":"")+(r.created_at?new Date(r.created_at).toLocaleString("en-LK"):"")+" · "+"★".repeat(Number(r.rating)||0)+"☆".repeat(5-(Number(r.rating)||0))+" · "+String(r.status||"pending").toUpperCase();const body=document.createElement("p");body.textContent=r.review_text||"";const tags=document.createElement("p");tags.className="muted";tags.textContent=Array.isArray(r.tags)?r.tags.join(" · "):"";card.append(title,meta,body);if(tags.textContent)card.append(tags);
-   if(Array.isArray(r.photo_paths)&&r.photo_paths.length){const photos=document.createElement("div");photos.className="actions";for(const path of r.photo_paths){const {data:signed,error:signedError}=await sb.storage.from("zyra-review-photos").createSignedUrl(path,1800);if(!signedError&&signed?.signedUrl){const link=document.createElement("a");link.href=signed.signedUrl;link.target="_blank";link.rel="noopener";link.textContent="VIEW CUSTOMER PHOTO";link.className="btn light";photos.append(link);}}if(photos.childElementCount)card.append(photos);}
+   if(Array.isArray(r.photo_paths)&&r.photo_paths.length){const photos=document.createElement("div");photos.className="actions";photos.style.alignItems="flex-start";for(const path of r.photo_paths){const tile=document.createElement("div");tile.style.cssText="display:flex;flex-direction:column;gap:6px;max-width:150px;";const {data:signed,error:signedError}=await sb.storage.from("zyra-review-photos").createSignedUrl(path,3600);if(!signedError&&signed?.signedUrl){const thumb=document.createElement("img");thumb.src=signed.signedUrl;thumb.alt="Customer review photo";thumb.loading="lazy";thumb.style.cssText="width:140px;height:110px;object-fit:contain;background:#faf7f2;border:1px solid #eadfd9;border-radius:6px;cursor:pointer;";thumb.onerror=()=>{thumb.alt="Preview expired — use VIEW PHOTO";thumb.removeAttribute("src");};thumb.addEventListener("click",()=>openStorageFile("zyra-review-photos",path,view));tile.append(thumb);}const view=document.createElement("button");view.type="button";view.className="btn light";view.textContent="VIEW PHOTO";view.onclick=()=>openStorageFile("zyra-review-photos",path,view);tile.append(view);photos.append(tile);}if(photos.childElementCount)card.append(photos);}
    const actions=document.createElement("div");actions.className="actions";const addPhotos=document.createElement("button");addPhotos.type="button";addPhotos.className="btn light";addPhotos.textContent="ADD PHOTOS";const photoInput=document.createElement("input");photoInput.type="file";photoInput.accept="image/*";photoInput.multiple=true;photoInput.hidden=true;photoInput.addEventListener("change",()=>{if(photoInput.files&&photoInput.files.length)addCustomerReviewPhotos(r.id,r.photo_paths||[],photoInput.files,addPhotos);photoInput.value="";});addPhotos.onclick=()=>photoInput.click();const approve=document.createElement("button");approve.type="button";approve.className="btn success";approve.textContent="APPROVE";approve.disabled=r.status==="approved";approve.onclick=()=>setCustomerReviewStatus(r.id,"approved",approve);const reject=document.createElement("button");reject.type="button";reject.className="btn danger";reject.textContent="REJECT";reject.disabled=r.status==="rejected";reject.onclick=()=>setCustomerReviewStatus(r.id,"rejected",reject);const del=document.createElement("button");del.type="button";del.className="btn light";del.textContent="DELETE";del.onclick=()=>deleteCustomerReview(r.id,del);actions.append(addPhotos,photoInput,approve,reject,del);card.append(actions);root.append(card);
   }
  }catch(e){root.textContent="Could not load customer reviews: "+(e.message||String(e));message.textContent="Check the Zyra review SQL setup and admin RLS policy.";}
@@ -377,6 +391,7 @@ async function refreshAll(){
  if(!sb)throw new Error(supabaseInitError||"Supabase is unavailable.");
  await loadZyraHolidays();
  await Promise.all([loadOrders(),loadProducts(),loadExpenses(),loadCustomerReviews()]);
+ initZyraAdminFeatures();
 }
 
 // Reports have their own refresh handler and visible error reporting.
@@ -519,7 +534,7 @@ async function deleteOrder(id,displayName,button){
   button.textContent=old;
  }
 }
-async function updateOrderStatus(id,status,button){button.disabled=true;const old=button.textContent;button.textContent="UPDATING...";try{const {data,error}=await sb.from("store_orders").update({order_status:status}).eq("id",id).select("id");if(error)throw error;if(!data||!data.length)throw new Error("No order was updated. Check the admin UPDATE policy on store_orders.");await loadOrders();}catch(e){alert("Order status update failed: "+e.message);}finally{button.disabled=false;button.textContent=old;}}
+async function updateOrderStatus(id,status,button){button.disabled=true;const old=button.textContent;button.textContent="UPDATING...";try{const {data,error}=await sb.from("store_orders").update({order_status:status}).eq("id",id).select("id");if(error)throw error;if(!data||!data.length)throw new Error("No order was updated. Check the admin UPDATE policy on store_orders.");const {data:track,error:trackError}=await sb.from("zyra_orders").select("id,tracking_id").eq("store_order_id",id).maybeSingle();if(trackError)console.warn("Order status saved, but tracking row lookup failed:",trackError.message);else if(track?.id){const label=String(status||"Update").replaceAll("_"," ").replace(/\b\w/g,c=>c.toUpperCase());const ev=await sb.from("zyra_tracking_events").insert({order_id:track.id,tracking_id:track.tracking_id,status:status,location:null,note:"Order status updated by Zyra."});if(ev.error)console.warn("Order status saved, but tracking event could not be added:",ev.error.message);}await loadOrders();}catch(e){alert("Order status update failed: "+e.message);}finally{button.disabled=false;button.textContent=old;}}
 function deliveryRate(courier,area){if(courier==="Straightway Couriers"&&area==="Colombo 1–15")return 350;if(courier==="Straightway Couriers"&&area==="Colombo suburbs")return 400;if(courier==="Straightway Couriers"&&area==="Outside Colombo")return null;if(courier==="Royal Express")return 450;if(courier==="Speed Post")return 250;if(courier==="Customer Pickup"||courier==="Self pickup")return 0;return null;}
 async function saveCourierDetails(storeOrderId,details,button){
  button.disabled=true;const old=button.textContent;button.textContent="SAVING...";
@@ -882,291 +897,30 @@ if(sb){
  });
 }
 checkSession();
-/* ==========================================
-   ZYRA PASSPORT — ADMIN MANAGEMENT
-========================================== */
 
-let zyraPassportAdminCache = [];
-
-function zyraPassportAdminEscape(value) {
-  return String(value ?? "").replace(/[&<>"']/g, character => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[character]);
+// Admin tools for existing Zyra tables. All writes remain behind the existing authenticated admin session/RLS.
+function zyraAdminEscape(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function zyraFormObject(form){return Object.fromEntries(new FormData(form).entries());}
+async function saveZyraEditorialForm(formId,table,fields,messageId,transform){const form=el(formId),msg=el(messageId);if(!form||!msg)return;form.addEventListener("submit",async ev=>{ev.preventDefault();const button=form.querySelector('button[type="submit"]');button.disabled=true;msg.textContent="Saving...";try{let payload=transform(zyraFormObject(form));const {error}=await sb.from(table).insert(payload);if(error)throw error;form.reset();if(form.elements.product_ids)form.elements.product_ids.value="[]";msg.textContent="Saved successfully.";await loadZyraAdminEditorial();}catch(e){msg.textContent="Could not save: "+(e.message||String(e));}finally{button.disabled=false;}});}
+async function loadZyraAdminEditorial(){const root=el("zyraEditorialAdminList");if(!root||!sb)return;root.innerHTML="<p class='muted'>Loading editorial records...</p>";try{const [drops,sets,stories]=await Promise.all([sb.from("zyra_drops").select("id,title,status,launch_at,created_at").order("created_at",{ascending:false}),sb.from("zyra_sets").select("id,title,status,price,created_at").order("created_at",{ascending:false}),sb.from("zyra_product_stories").select("id,product_name,title,status,created_at").order("created_at",{ascending:false})]);for(const r of [drops,sets,stories])if(r.error)throw r.error;const block=(label,table,rows)=>`<div class="subpanel"><h3>${label}</h3><div class="tablewrap"><table><thead><tr><th>Name</th><th>Status</th><th>Action</th></tr></thead><tbody>${(rows||[]).map(x=>`<tr><td>${zyraAdminEscape(x.title||x.product_name)}</td><td>${zyraAdminEscape(x.status)}</td><td><button class="btn light" type="button" onclick="toggleZyraEditorialStatus('${table}','${x.id}','${x.status}')">${(x.status==="published"||x.status==="active")?"UNPUBLISH / DRAFT":"PUBLISH / ACTIVATE"}</button></td></tr>`).join("")||'<tr><td colspan="3">No records yet.</td></tr>'}</tbody></table></div></div>`;root.innerHTML=block("Drops","zyra_drops",drops.data)+block("Sets","zyra_sets",sets.data)+block("Product Stories","zyra_product_stories",stories.data);}catch(e){root.textContent="Could not load editorial records: "+(e.message||String(e));}}
+async function toggleZyraEditorialStatus(table,id,current){const next=current==="published"||current==="active"?"draft":(table==="zyra_sets"?"active":"published");try{const {error}=await sb.from(table).update({status:next}).eq("id",id);if(error)throw error;await loadZyraAdminEditorial();}catch(e){alert("Could not update status: "+(e.message||String(e)));}}
+async function loadZyraAdminPassports(){const root=el("zyraPassportAdminList");if(!root||!sb)return;root.innerHTML="<p class='muted'>Loading Passport records...</p>";try{const {data,error}=await sb.from("zyra_item_passports").select("id,passport_code,product_name,collection_name,edition_number,edition_total,order_number,status,issued_at").order("issued_at",{ascending:false}).limit(200);if(error)throw error;root.innerHTML=`<div class="tablewrap"><table><thead><tr><th>Passport code</th><th>Product / collection</th><th>Edition</th><th>Order</th><th>Status</th><th>Action</th></tr></thead><tbody>${(data||[]).map(x=>`<tr><td>${zyraAdminEscape(x.passport_code)}</td><td>${zyraAdminEscape(x.product_name)}<br><small>${zyraAdminEscape(x.collection_name)}</small></td><td>${x.edition_number} / ${x.edition_total}</td><td>${zyraAdminEscape(x.order_number||"—")}</td><td>${zyraAdminEscape(x.status)}</td><td><button class="btn light" type="button" onclick="setZyraPassportStatus('${x.id}','${x.status}')">${x.status==="active"?"REVOKE":"REACTIVATE"}</button></td></tr>`).join("")||'<tr><td colspan="6">No certificates issued yet.</td></tr>'}</tbody></table></div>`;}catch(e){root.textContent="Could not load Passport records: "+(e.message||String(e));}}
+async function setZyraPassportStatus(id,current){const next=current==="active"?"revoked":"active";try{const {error}=await sb.from("zyra_item_passports").update({status:next}).eq("id",id);if(error)throw error;await loadZyraAdminPassports();}catch(e){alert("Could not update Passport: "+(e.message||String(e)));}}
+function initZyraAdminFeatures(){
+ if(window.__zyraAdminFeaturesBound)return;window.__zyraAdminFeaturesBound=true;
+ saveZyraEditorialForm("zyraDropForm","zyra_drops",[],"zyraDropMessage",x=>({title:x.title.trim(),description:x.description.trim()||null,image_url:x.image_url.trim()||null,launch_at:x.launch_at?new Date(x.launch_at).toISOString():null,status:x.status}));
+ saveZyraEditorialForm("zyraSetForm","zyra_sets",[],"zyraSetMessage",x=>{let ids;try{ids=JSON.parse(x.product_ids||"[]");}catch{throw new Error("Product IDs must be valid JSON array format.");}if(!Array.isArray(ids))throw new Error("Product IDs must be a JSON array.");return {title:x.title.trim(),description:x.description.trim()||null,image_url:x.image_url.trim()||null,product_ids:ids,price:x.price===""?null:Number(x.price),status:x.status};});
+ saveZyraEditorialForm("zyraStoryForm","zyra_product_stories",[],"zyraStoryMessage",x=>({product_name:x.product_name.trim(),title:x.title.trim(),story:x.story.trim(),image_url:x.image_url.trim()||null,status:x.status}));
+ const pf=el("zyraPassportForm");if(pf)pf.addEventListener("submit",async ev=>{ev.preventDefault();const msg=el("zyraPassportAdminMessage"),button=pf.querySelector('button[type="submit"]');button.disabled=true;msg.textContent="Issuing Passport...";try{const x=zyraFormObject(pf),edition=Number(x.edition_number),total=Number(x.edition_total);if(!Number.isInteger(edition)||!Number.isInteger(total)||edition<1||total<1||edition>total)throw new Error("Edition number must be between 1 and the total edition count.");const {data,error}=await sb.from("zyra_item_passports").insert({product_name:x.product_name.trim(),collection_name:x.collection_name.trim(),edition_number:edition,edition_total:total,image_url:x.image_url.trim()||null,order_number:x.order_number.trim()||null,description:x.description.trim()||null,status:x.status}).select("passport_code").single();if(error)throw error;pf.reset();msg.textContent="Passport issued: "+(data?.passport_code||"Created");await loadZyraAdminPassports();}catch(e){msg.textContent="Could not issue Passport: "+(e.message||String(e));}finally{button.disabled=false;}});
+ loadZyraAdminEditorial();loadZyraAdminPassports();loadZyraCustomerPassports();loadZyraGiftCardsAdmin();loadZyraDigitalRewardsAdmin();
 }
 
-function resetZyraPassportAdminForm() {
-  const form = el("zyraPassportAdminForm");
-  if (!form) return;
 
-  form.reset();
-  form.elements.namedItem("id").value = "";
-  form.elements.namedItem("status").value = "active";
-
-  const button = el("saveZyraPassportBtn");
-  if (button) button.textContent = "ISSUE PASSPORT";
-
-  const message = el("zyraPassportAdminMessage");
-  if (message) message.textContent = "";
+async function loadZyraCustomerPassports(){
+ const root=el("zyraCustomerPassportAdminList");if(!root||!sb)return;root.innerHTML="<p class='muted'>Loading customer passports...</p>";
+ try{const {data,error}=await sb.from("zyra_customer_passports").select("id,passport_code,customer_name,first_order_number,status,created_at").order("created_at",{ascending:false}).limit(250);if(error)throw error;
+ root.innerHTML=`<div class="tablewrap"><table><thead><tr><th>Passport code</th><th>Customer</th><th>First order</th><th>Created</th><th>Status</th><th>Action</th></tr></thead><tbody>${(data||[]).map(x=>`<tr><td>${zyraAdminEscape(x.passport_code)}</td><td>${zyraAdminEscape(x.customer_name)}</td><td>${zyraAdminEscape(x.first_order_number||"—")}</td><td>${x.created_at?new Date(x.created_at).toLocaleDateString("en-LK"):"—"}</td><td>${zyraAdminEscape(x.status)}</td><td><button class="btn light" type="button" onclick="setZyraCustomerPassportStatus('${x.id}','${x.status}')">${x.status==="active"?"REVOKE":"REACTIVATE"}</button></td></tr>`).join("")||'<tr><td colspan="6">No customer passports yet.</td></tr>'}</tbody></table></div>`;
+ }catch(e){root.textContent="Could not load customer passports: "+(e.message||String(e));}
 }
-
-async function loadZyraPassportsAdmin() {
-  const body = el("zyraPassportsBody");
-  if (!body) return;
-
-  if (!sb) {
-    body.innerHTML =
-      '<tr><td colspan="7">Supabase is not available.</td></tr>';
-    return;
-  }
-
-  body.innerHTML =
-    '<tr><td colspan="7">Loading Passport records...</td></tr>';
-
-  try {
-    const { data, error } = await sb
-      .from("zyra_item_passports")
-      .select(
-        "id,passport_code,product_name,collection_name,edition_number,edition_total,image_url,order_number,description,status,issued_at"
-      )
-      .order("issued_at", { ascending: false });
-
-    if (error) throw error;
-
-    zyraPassportAdminCache = data || [];
-
-    if (!zyraPassportAdminCache.length) {
-      body.innerHTML =
-        '<tr><td colspan="7">No Passports have been issued yet.</td></tr>';
-      return;
-    }
-
-    body.innerHTML = zyraPassportAdminCache.map(passport => {
-      const id = zyraPassportAdminEscape(passport.id);
-      const code = zyraPassportAdminEscape(passport.passport_code);
-      const product = zyraPassportAdminEscape(passport.product_name);
-      const collection = zyraPassportAdminEscape(passport.collection_name);
-      const edition =
-        zyraPassportAdminEscape(passport.edition_number) +
-        " / " +
-        zyraPassportAdminEscape(passport.edition_total);
-
-      const status = zyraPassportAdminEscape(passport.status);
-      const issued = passport.issued_at
-        ? new Date(passport.issued_at).toLocaleDateString()
-        : "—";
-
-      return `
-        <tr>
-          <td><strong>${code}</strong></td>
-          <td>${product}</td>
-          <td>${collection}</td>
-          <td>${edition}</td>
-          <td>${status}</td>
-          <td>${zyraPassportAdminEscape(issued)}</td>
-          <td>
-            <button type="button" class="btn light"
-              data-zyra-passport-edit="${id}">
-              EDIT
-            </button>
-            <button type="button" class="btn light"
-              data-zyra-passport-revoke="${id}"
-              ${passport.status === "revoked" ? "disabled" : ""}>
-              REVOKE
-            </button>
-          </td>
-        </tr>
-      `;
-    }).join("");
-
-  } catch (error) {
-    console.error("Could not load Zyra Passports:", error);
-    body.innerHTML =
-      '<tr><td colspan="7">Could not load Passports: ' +
-      zyraPassportAdminEscape(error.message || String(error)) +
-      '</td></tr>';
-  }
-}
-
-function editZyraPassportAdmin(id) {
-  const passport = zyraPassportAdminCache.find(item => item.id === id);
-  const form = el("zyraPassportAdminForm");
-
-  if (!passport || !form) return;
-
-  form.elements.namedItem("id").value = passport.id;
-  form.elements.namedItem("product_name").value = passport.product_name || "";
-  form.elements.namedItem("collection_name").value = passport.collection_name || "";
-  form.elements.namedItem("edition_number").value = passport.edition_number || "";
-  form.elements.namedItem("edition_total").value = passport.edition_total || "";
-  form.elements.namedItem("order_number").value = passport.order_number || "";
-  form.elements.namedItem("image_url").value = passport.image_url || "";
-  form.elements.namedItem("status").value = passport.status || "active";
-  form.elements.namedItem("description").value = passport.description || "";
-
-  const button = el("saveZyraPassportBtn");
-  if (button) button.textContent = "UPDATE PASSPORT";
-
-  const message = el("zyraPassportAdminMessage");
-  if (message) message.textContent =
-    "Editing " + passport.passport_code;
-
-  form.scrollIntoView({ behavior: "smooth", block: "start" });
-}
-
-async function revokeZyraPassportAdmin(id) {
-  const passport = zyraPassportAdminCache.find(item => item.id === id);
-  if (!passport) return;
-
-  if (!confirm(
-    "Revoke Passport " + passport.passport_code +
-    "? Customers will no longer see it as active."
-  )) return;
-
-  try {
-    const { error } = await sb
-      .from("zyra_item_passports")
-      .update({ status: "revoked" })
-      .eq("id", id);
-
-    if (error) throw error;
-
-    const message = el("zyraPassportAdminMessage");
-    if (message) message.textContent = "Passport revoked.";
-
-    await loadZyraPassportsAdmin();
-
-  } catch (error) {
-    console.error("Passport revocation failed:", error);
-    const message = el("zyraPassportAdminMessage");
-    if (message) {
-      message.textContent =
-        "Could not revoke Passport: " +
-        (error.message || String(error));
-    }
-  }
-}
-
-/* Issue or update a Passport */
-el("zyraPassportAdminForm")?.addEventListener("submit", async event => {
-  event.preventDefault();
-
-  const form = event.currentTarget;
-  const message = el("zyraPassportAdminMessage");
-  const button = el("saveZyraPassportBtn");
-
-  if (!sb) {
-    message.textContent = "Supabase is not available.";
-    return;
-  }
-
-  const formData = new FormData(form);
-  const id = String(formData.get("id") || "").trim();
-
-  const editionNumber = Number(formData.get("edition_number"));
-  const editionTotal = Number(formData.get("edition_total"));
-
-  if (
-    !Number.isInteger(editionNumber) ||
-    !Number.isInteger(editionTotal) ||
-    editionNumber < 1 ||
-    editionTotal < 1 ||
-    editionNumber > editionTotal
-  ) {
-    message.textContent =
-      "Enter valid editions. The edition number must be between 1 and the total editions.";
-    return;
-  }
-
-  const productName = String(formData.get("product_name") || "").trim();
-  const collectionName = String(formData.get("collection_name") || "").trim();
-
-  if (!productName || !collectionName) {
-    message.textContent = "Product name and collection name are required.";
-    return;
-  }
-
-  const payload = {
-    product_name: productName,
-    collection_name: collectionName,
-    edition_number: editionNumber,
-    edition_total: editionTotal,
-    order_number: String(formData.get("order_number") || "").trim() || null,
-    image_url: String(formData.get("image_url") || "").trim() || null,
-    description: String(formData.get("description") || "").trim() || null,
-    status: String(formData.get("status") || "active")
-  };
-
-  button.disabled = true;
-  button.textContent = id ? "UPDATING..." : "ISSUING...";
-  message.textContent = "Saving Passport...";
-
-  try {
-    let result;
-
-    if (id) {
-      result = await sb
-        .from("zyra_item_passports")
-        .update(payload)
-        .eq("id", id);
-    } else {
-      result = await sb
-        .from("zyra_item_passports")
-        .insert(payload);
-    }
-
-    if (result.error) throw result.error;
-
-    message.textContent = id
-      ? "Passport updated successfully."
-      : "Passport issued successfully. Its unique code was generated by the database.";
-
-    resetZyraPassportAdminForm();
-    message.textContent = id
-      ? "Passport updated successfully."
-      : "Passport issued successfully. Its unique code was generated by the database.";
-
-    await loadZyraPassportsAdmin();
-
-  } catch (error) {
-    console.error("Passport save failed:", error);
-    message.textContent =
-      "Could not save Passport: " +
-      (error.message || String(error));
-  } finally {
-    button.disabled = false;
-    button.textContent = form.elements.namedItem("id").value
-      ? "UPDATE PASSPORT"
-      : "ISSUE PASSPORT";
-  }
-});
-
-/* Clear the Passport form */
-el("clearZyraPassportBtn")?.addEventListener("click", () => {
-  resetZyraPassportAdminForm();
-});
-
-/* Passport table actions */
-el("zyraPassportsBody")?.addEventListener("click", event => {
-  const editButton = event.target.closest("[data-zyra-passport-edit]");
-  const revokeButton = event.target.closest("[data-zyra-passport-revoke]");
-
-  if (editButton) {
-    editZyraPassportAdmin(editButton.dataset.zyraPassportEdit);
-  }
-
-  if (revokeButton) {
-    revokeZyraPassportAdmin(revokeButton.dataset.zyraPassportRevoke);
-  }
-});
-
-/* Load records when the admin opens the Passport tab */
-document.querySelector('nav button[data-page="passports"]')
-  ?.addEventListener("click", () => {
-    loadZyraPassportsAdmin();
-  });
-
+async function setZyraCustomerPassportStatus(id,current){const next=current==="active"?"revoked":"active";try{const {error}=await sb.from("zyra_customer_passports").update({status:next}).eq("id",id);if(error)throw error;await loadZyraCustomerPassports();}catch(e){alert("Could not update customer passport: "+(e.message||String(e)));}}
 </script></body></html>
