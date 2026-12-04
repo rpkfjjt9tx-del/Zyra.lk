@@ -370,17 +370,18 @@ const CUSTOMER_PHOTO_BUCKET="customer-photos";
 const PAYMENT_SLIP_BUCKET="payment-slips";
 const PHOTO_MAX_BYTES=5*1024*1024;
 function normalisePhoneCaseName(name){return String(name||"").toLowerCase().replace(/\bcustomised\b/g,"customized").replace(/[^a-z0-9]+/g," ").trim();}
-function isPhoneCaseName(name){return /\b(phone case|mobile case|iphone case)\b/i.test(String(name||""));}
-function isSupportedCustomPhoneCase(name){const n=normalisePhoneCaseName(name);return ["name customized phone case","photo customized phone case","customized phone case"].includes(n);}
-function normaliseCustomType(p){const t=String(p?.customization_type||"").toLowerCase().trim();if(["text","photo","text_photo"].includes(t))return t;if(p?.is_customisable===true)return "text";return "none";}
-function productPhotoCount(p){const name=typeof p==="object"?p?.name:p; if(isPhoneCaseName(name)&&!isSupportedCustomPhoneCase(name))return 0;const raw=Number(p?.customization_photo_count||0);if(raw>0)return Math.min(20,Math.floor(raw));if(normalisePhoneCaseName(name)==="photo customized phone case")return 1;const n=String(name||"").toLowerCase();if(n.includes("photo roll"))return 10;return legacyPhotoProduct(n)?1:0;}
+function isPhoneCaseName(name){return /\b(phone|mobile|iphone)\s+cases?\b/i.test(String(name||""));}
+function isPhoneCaseProduct(product){const p=product&&typeof product==="object"?product:{};return isPhoneCaseName(p.name||product)||isPhoneCaseName(p.category)||isPhoneCaseName(p.product_type);}
+function hasAdminPhoneCaseCustomisation(p){if(!isPhoneCaseProduct(p))return true;const opts=p?.customization_options||{};return opts.admin_customisation_enabled===true||productTextFields(p).length>0||productPhotoCount(p)>0;}
+function normaliseCustomType(p){if(isPhoneCaseProduct(p)&&!hasAdminPhoneCaseCustomisation(p))return "none";const t=String(p?.customization_type||"").toLowerCase().trim();if(["text","photo","text_photo"].includes(t))return t;if(p?.is_customisable===true)return "text";return "none";}
+function productPhotoCount(p){const name=typeof p==="object"?p?.name:p;const raw=Number(p?.customization_photo_count||0);if(raw>0)return Math.min(20,Math.floor(raw));const n=String(name||"").toLowerCase();if(n.includes("photo roll"))return 10;return legacyPhotoProduct(n)?1:0;}
 function legacyPhotoProduct(name){const n=String(name||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();return n.includes("photo roll")||n.includes("photo projection")||n.includes("engraved eye")||n.includes("eye engraved")||n.includes("i engraved")||n.includes("iron grade");}
 function isPhotoProduct(product){const p=typeof product==="object"?product:products.find(x=>String(x.name||"")===String(product||""));return p?productPhotoCount(p)>0:legacyPhotoProduct(product);}
 function photoCountFor(product){const p=typeof product==="object"?product:products.find(x=>String(x.name||"")===String(product||""));if(p)return productPhotoCount(p);const n=String(product||"").toLowerCase();return n.includes("photo roll")?10:(legacyPhotoProduct(n)?1:0);}
 function productTextFields(p){const raw=p?.customization_fields;let fields=[];if(Array.isArray(raw))fields=raw;else if(raw&&Array.isArray(raw.text_fields))fields=raw.text_fields;else if(raw&&Array.isArray(raw.fields))fields=raw.fields;return fields.map((f,i)=>typeof f==="string"?{key:"custom_field_"+(i+1),label:f,type:"text",required:true,max_length:120}:({...f,key:f.key||("custom_field_"+(i+1)),label:f.label||f.name||("Custom detail "+(i+1)),type:f.type||"text",required:f.required!==false,max_length:Number(f.max_length||120)}));}
-function productHasCustomisation(p){if(!p)return false;if(isPhoneCaseName(p.name))return isSupportedCustomPhoneCase(p.name);return normaliseCustomType(p)!=="none"||p.customization_required===true||productPhotoCount(p)>0||productTextFields(p).length>0||legacyPhotoProduct(p.name)||isLegacyNameCustomisable(p.name);}
+function productHasCustomisation(p){if(!p)return false;if(isPhoneCaseProduct(p)){if(!hasAdminPhoneCaseCustomisation(p))return false;return normaliseCustomType(p)!=="none"||p.customization_required===true||productPhotoCount(p)>0||productTextFields(p).length>0;}return normaliseCustomType(p)!=="none"||p.customization_required===true||productPhotoCount(p)>0||productTextFields(p).length>0||legacyPhotoProduct(p.name)||isLegacyNameCustomisable(p.name);}
 function isLegacyNameCustomisable(name){const n=String(name||"").toLowerCase();return /name necklace|name bracelet|couple name|infinity|customised ring|initial couple ring|engraved bracelet|engraving bracelet|engraved bangle/.test(n);}
-function isCustomisableProduct(product,flag=false){const p=typeof product==="object"?product:products.find(x=>String(x.name||"")===String(product||""));if(p)return productHasCustomisation(p);if(isPhoneCaseName(product))return isSupportedCustomPhoneCase(product);return !!flag||legacyPhotoProduct(product)||isLegacyNameCustomisable(product);}
+function isCustomisableProduct(product,flag=false){const p=typeof product==="object"?product:products.find(x=>String(x.name||"")===String(product||""));if(p)return productHasCustomisation(p);if(isPhoneCaseName(product))return !!flag;return !!flag||legacyPhotoProduct(product)||isLegacyNameCustomisable(product);}
 function updatePaymentOptions(){
   const select=$("paymentMethod");
   if(!select)return;
@@ -587,19 +588,35 @@ function appendGenericProductFields(fields,item,unit){
   const p=item.product||{},customFields=productTextFields(p),opts=p.customization_options||{};
   customFields.forEach((field,index)=>{
     const wrap=document.createElement("div");if(field.wide||field.type==="textarea")wrap.className="wide";
-    const label=document.createElement("label");label.textContent=field.label+(field.required?" *":"");label.style.cssText="display:block;font-size:12px;margin-bottom:5px;color:#6f5d55";
+    const label=document.createElement("label");label.textContent=field.label+(field.max_length?" (max "+Math.min(1000,Number(field.max_length||120))+" characters)":"")+(field.required?" *":"");label.style.cssText="display:block;font-size:12px;margin-bottom:5px;color:#6f5d55";
     let input;
     if(field.type==="select"||Array.isArray(field.options)){input=document.createElement("select");input.innerHTML='<option value="">Select '+escapeHtml(field.label)+'</option>'+(field.options||[]).map(o=>{const value=typeof o==="object"?o.value:o;const text=typeof o==="object"?(o.label||o.value):o;return '<option value="'+escapeHtml(value)+'">'+escapeHtml(text)+'</option>';}).join("");}
-    else if(field.type==="textarea"){input=document.createElement("textarea");input.rows=2;}
+    else if(field.type==="textarea"){input=document.createElement("textarea");input.rows=2;input.maxLength=Math.min(1000,Number(field.max_length||120));}
     else{input=document.createElement("input");input.type=field.type==="number"?"text":"text";input.maxLength=Math.min(1000,Number(field.max_length||120));}
     input.placeholder=field.placeholder||field.label;input.value=unit.details[field.key]||"";input.required=field.required!==false;input.oninput=input.onchange=()=>{unit.details[field.key]=input.value;refreshZyraPreview(item,unit,previewHostFor(unit));};wrap.append(label,input);fields.append(wrap);
   });
-  if((opts.phone_enabled===true||isSupportedCustomPhoneCase(p.name||item.name))){const phoneModels=(Array.isArray(opts.phone_models)&&opts.phone_models.length)?opts.phone_models:ZYRA_IPHONE_MODELS;const wrap=document.createElement("div");wrap.className="wide";const label=document.createElement("label");label.textContent="Phone model *";label.style.cssText="display:block;font-size:12px;margin-bottom:5px;color:#6f5d55";const select=document.createElement("select");select.innerHTML='<option value="">Select phone model</option>'+phoneModels.map(m=>'<option value="'+escapeHtml(m)+'">'+escapeHtml(m)+'</option>').join("");select.value=unit.details.phone_model||"";select.required=true;select.onchange=()=>{unit.details.phone_model=select.value;refreshZyraPreview(item,unit,previewHostFor(unit));};wrap.append(label,select);fields.append(wrap);}
+}
+function appendPhoneModelField(fields,item,unit){
+  const p=item.product||{},opts=p.customization_options||{};
+  if(!(opts.phone_enabled===true||isPhoneCaseProduct(p)||isPhoneCaseName(item.name)))return;
+  const phoneModels=(Array.isArray(opts.phone_models)&&opts.phone_models.length)?opts.phone_models:ZYRA_IPHONE_MODELS;
+  const wrap=document.createElement("div");wrap.className="wide";
+  const label=document.createElement("label");label.textContent="Phone model *";label.style.cssText="display:block;font-size:12px;margin-bottom:5px;color:#6f5d55";
+  const select=document.createElement("select");select.innerHTML='<option value="">Select phone model</option>'+phoneModels.map(m=>'<option value="'+escapeHtml(m)+'">'+escapeHtml(m)+'</option>').join("");
+  select.value=unit.details.phone_model||"";select.required=true;select.onchange=()=>{unit.details.phone_model=select.value;refreshZyraPreview(item,unit,previewHostFor(unit));};
+  wrap.append(label,select);fields.append(wrap);
 }
 function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function appendUnitCustomisationFields(fields,item,unit,unitNumber){
   const p=item.product||{},n=item.name.toLowerCase(),metadataFields=productTextFields(p),hasMetadata=metadataFields.length>0;unit._item=item;
-  if(hasMetadata||p.customization_options?.phone_enabled||isSupportedCustomPhoneCase(p.name||item.name)){appendGenericProductFields(fields,item,unit);if(!hasMetadata&&normalisePhoneCaseName(p.name||item.name)==="name customized phone case"){fields.append(customField(unit,"name","Name for phone case","Enter the name to print",20,true));}else if(!hasMetadata&&normalisePhoneCaseName(p.name||item.name)==="customized phone case"){fields.append(customField(unit,"instructions","Customisation details","Enter the design or details",200,true));}}
+  if(hasMetadata||p.customization_options?.phone_enabled||isPhoneCaseProduct(p)||isPhoneCaseName(item.name)){
+    appendPhoneModelField(fields,item,unit);
+    if(hasMetadata)appendGenericProductFields(fields,item,unit);
+    else if(isPhoneCaseProduct(p)||isPhoneCaseName(item.name)){
+      const type=normaliseCustomType(p);
+      if(type==="text"||type==="text_photo"){const generalField=customField(unit,"instructions","Customisation details","Enter details — max 200 characters",200,true);const input=generalField.querySelector("input");if(input)input.required=p.customization_required===true;fields.append(generalField);}
+    }
+  }
   else if(n.includes("initial couple ring")){fields.append(customField(unit,"first_box_initial","First box initial","First box — 1 character",1),customField(unit,"second_box_initial","Second box initial","Second box — 1 character",1));}
   else if(n.includes("customised ring")){fields.append(customField(unit,"name","Ring name","Enter name — max 6 characters",6,true));}
   else if(n.includes("double layered name necklace")){fields.append(customField(unit,"first_layer_name","First layer name","First layer — max 8 characters",8),customField(unit,"second_layer_name","Second layer name","Second layer — max 8 characters",8));}
@@ -626,7 +643,7 @@ function renderCart(){
       const b=document.createElement("button");b.textContent=textValue;b.onclick=fn;controls.append(b);
     });
     row.append(label,controls);box.append(row);
-    if(isCustomisableProduct(item.product||item,item.is_customisable)){
+    if(isCustomisableProduct(item.product||item,item.is_customisable)||isPhoneCaseProduct(item.product||item)){
       item.units.forEach((unit,index)=>{
         const piece=document.createElement("div");piece.className="custom-unit";
         piece.style.cssText="border:1px solid #eadfe0;border-radius:10px;padding:12px;margin-top:12px;";
@@ -634,7 +651,7 @@ function renderCart(){
         const fields=document.createElement("div");fields.className="custom-fields";
         appendUnitCustomisationFields(fields,item,unit,index+1);
         piece.append(heading,fields);
-        if(isCustomisableProduct(item.product||item,item.is_customisable)){piece.append(createZyraPreview(item,unit));}box.append(piece);
+        if(isCustomisableProduct(item.product||item,item.is_customisable)||isPhoneCaseProduct(item.product||item)){piece.append(createZyraPreview(item,unit));}box.append(piece);
       });
     }
     root.append(box);
@@ -672,11 +689,11 @@ function validateCustomisationUnit(item,unit,unitNumber){
     else if((n.includes("name necklace with bst")||n.includes("name necklace with birthstone")||n.includes("name necklace with birth stone"))&&(!d.name||!d.birthstone_month))throw new Error("Complete the name and birthstone month for Piece "+unitNumber+".");
     else if((n.includes("engraved bracelet")||n.includes("engraving bracelet")||n.includes("engraved bangle"))&&!d.engraving_text)throw new Error("Enter the engraving text for Piece "+unitNumber+".");
     else if(!fields.length&&(n.includes("name necklace")||n.includes("name bracelet"))&&!d.name)throw new Error("Enter the name for Piece "+unitNumber+".");
-    else if(!fields.length&&!isSupportedCustomPhoneCase(p.name||item.name)&&!n.includes("photo")&&!legacyPhotoProduct(n)&&!String(d.instructions||"").trim()&&!n.includes("name necklace")&&!n.includes("name bracelet")&&!n.includes("couple name")&&!n.includes("infinity")&&!n.includes("customised ring")&&!n.includes("initial couple ring")&&!n.includes("engraved bracelet")&&!n.includes("engraving bracelet")&&!n.includes("engraved bangle"))throw new Error("Please enter the customisation details for "+item.name+" — Piece "+unitNumber+".");
-    if((opts.phone_enabled===true||isSupportedCustomPhoneCase(p.name||item.name))&&!String(d.phone_model||"").trim())throw new Error("Select a phone model for Piece "+unitNumber+".");
-    if(normalisePhoneCaseName(p.name||item.name)==="name customized phone case"&&!String(d.name||"").trim())throw new Error("Enter the name for phone case — Piece "+unitNumber+".");
-    if(normalisePhoneCaseName(p.name||item.name)==="customized phone case"&&!String(d.instructions||"").trim())throw new Error("Enter the phone case design details — Piece "+unitNumber+".");
+    else if(!fields.length&&!isPhoneCaseProduct(p)&&!isPhoneCaseName(item.name)&&!n.includes("photo")&&!legacyPhotoProduct(n)&&!String(d.instructions||"").trim()&&!n.includes("name necklace")&&!n.includes("name bracelet")&&!n.includes("couple name")&&!n.includes("infinity")&&!n.includes("customised ring")&&!n.includes("initial couple ring")&&!n.includes("engraved bracelet")&&!n.includes("engraving bracelet")&&!n.includes("engraved bangle"))throw new Error("Please enter the customisation details for "+item.name+" — Piece "+unitNumber+".");
+    if(isPhoneCaseProduct(p)&&!fields.length&&p.customization_required===true&&(normaliseCustomType(p)==="text"||normaliseCustomType(p)==="text_photo")&&!String(d.instructions||"").trim())throw new Error("Enter the customisation details for "+item.name+" — Piece "+unitNumber+".");
   }
+  const phoneOpts=p.customization_options||{};
+  if(isPhoneCaseProduct(p)||isPhoneCaseName(item.name)||phoneOpts.phone_enabled===true){if(!String(d.phone_model||"").trim())throw new Error("Select a phone model for Piece "+unitNumber+".");}
   const photoCount=photoCountFor(p.name?p:{...p,name:item.name});if(photoCount){const required=p.customization_photo_required!==false;const count=(unit.photoFiles||[]).length;if(required&&count!==photoCount)throw new Error(item.name+" — Piece "+unitNumber+": please upload exactly "+photoCount+" photo(s) before checkout.");if(count&&count!==photoCount)throw new Error(item.name+" — Piece "+unitNumber+": please upload exactly "+photoCount+" photo(s).");}
 }
 async function applyZyraGiftCard(){const code=$("checkoutGiftCardCode")?.value.trim().toUpperCase(),box=$("checkoutGiftCardMessage"),button=$("applyCheckoutGiftCardBtn");if(!code){if(box){box.hidden=false;box.textContent="Enter your gift card code.";}return;}button.disabled=true;button.textContent="CHECKING...";try{const {data,error}=await db.rpc("get_zyra_gift_card_balance",{p_code:code});if(error)throw error;const row=Array.isArray(data)?data[0]:data;if(!row?.valid)throw new Error("This gift card is invalid, expired or has no remaining balance.");activeZyraGiftCardCode=code;activeZyraGiftCardBalance=Number(row.balance||0);const amountWrap=$("checkoutGiftCardAmountWrap"),amountInput=$("checkoutGiftCardAmount");if(amountWrap)amountWrap.hidden=false;if(amountInput){amountInput.max=String(Math.min(activeZyraGiftCardBalance,total()));amountInput.value="";}if(box){box.hidden=false;box.textContent="Gift card verified. Available balance: LKR "+money(activeZyraGiftCardBalance)+". Enter the amount you want to use; it will be deducted from product value only.";}updateDeliveryDisplay();}catch(e){activeZyraGiftCardCode="";activeZyraGiftCardBalance=0;if($("checkoutGiftCardAmount"))$("checkoutGiftCardAmount").value="";if($("checkoutGiftCardAmountWrap"))$("checkoutGiftCardAmountWrap").hidden=true;if(box){box.hidden=false;box.textContent=e.message||"Could not verify this gift card.";}updateDeliveryDisplay();}finally{button.disabled=false;button.textContent="APPLY GIFT CARD";}}
@@ -728,8 +745,8 @@ $("checkoutForm").addEventListener("submit",async function(e){
       orderItems.push({
         product_id:item.id,
         quantity:item.quantity,
-        is_customised:isCustomisableProduct(item.product||item,item.is_customisable),
-        customisation_details:isCustomisableProduct(item.product||item,item.is_customisable)?customisationDetails:null
+        is_customised:isCustomisableProduct(item.product||item,item.is_customisable)||isPhoneCaseProduct(item.product||item),
+        customisation_details:(isCustomisableProduct(item.product||item,item.is_customisable)||isPhoneCaseProduct(item.product||item))?customisationDetails:null
       });
     }
     let giftAmountEstimate=0;
