@@ -60,7 +60,7 @@ td{line-height:1.55}
 <section class="panel dashboard-page" data-page="sales"><div class="topline"><div><h2 class="section-title">Sales &amp; Profit Report</h2><p class="muted">Non-pending and non-cancelled orders. Delivery fees are excluded. Profit = selling price − cost price. For older order items without a saved cost snapshot, the latest product cost is used as an estimate.</p></div><button id="refreshReportBtn" class="btn light" type="button" onclick="refreshReport()">REFRESH REPORT</button></div><div class="row"><div class="field"><label>From date</label><input id="reportDateFrom" type="date"></div><div class="field"><label>To date</label><input id="reportDateTo" type="date"></div><button class="btn light" type="button" onclick="applyReportDateFilter()">APPLY DATE FILTER</button><button class="btn light" type="button" onclick="clearReportDateFilter()">CLEAR FILTER</button></div><p class="muted">The date range applies to order sales, product costs, courier costs and business expenses. Orders and business expenses are loaded in pages so the report includes all records returned by the database. Net profit is marked PARTIAL when any sold item has no saved cost price. Enter missing costs before treating the figure as final.</p><p id="reportMessage" class="message" aria-live="polite"></p><div id="profitSummary" class="subpanel"></div><div class="tablewrap"><table><thead><tr><th>Product</th><th>Units sold</th><th>Sales</th><th>Cost</th><th>Gross profit</th></tr></thead><tbody id="profitReportBody"><tr><td colspan="5">Sign in to load the report.</td></tr></tbody></table></div></section>
 <section class="panel dashboard-page" data-page="banks"><h2 class="section-title">Customer Payment Bank Accounts</h2><p class="muted">Bank-transfer details shown to customers at checkout.</p><div id="adminBankAccounts"></div></section>
 <section class="panel dashboard-page" data-page="payments"><div class="topline"><div><h2 class="section-title">Customer Payments &amp; Slips</h2><p class="muted">Review uploaded bank-transfer slips and accept or reject payments.</p></div><button class="btn light" type="button" onclick="loadOrders()">REFRESH PAYMENTS</button></div><p id="paymentsMessage" class="message"></p><div id="paymentsList"></div></section>
-<section class="panel dashboard-page" data-page="orders"><div class="topline"><div><h2 class="section-title">Store Orders &amp; Courier Updates</h2><p class="muted">Update order status, pre-order preparation dates, courier handover and tracking, then print invoices. Preparation estimates exclude weekends and, when available, configured public holidays.</p></div><button class="btn light" type="button" onclick="loadOrders()">REFRESH ORDERS</button></div><p id="ordersMessage" class="message"></p><div id="ordersList"></div><h3>Older courier records (historical)</h3><p class="muted">These records are displayed separately because they are not linked to a store_orders record. They are preserved and are not changed by website-order updates.</p><div id="legacyCourierList"></div></section>
+<section class="panel dashboard-page" data-page="orders"><div class="topline"><div><h2 class="section-title">Store Orders &amp; Customer Tracking</h2><p class="muted">Update the same customer journey shown on the storefront: Order Placed, Payment Verification, Order Confirmed, Personalization &amp; Preparation, Quality Check, Ready for Dispatch, Shipped and Order Delivered. Personalization &amp; Preparation is one combined stage. Courier details and delivery estimates remain separate.</p></div><button class="btn light" type="button" onclick="loadOrders()">REFRESH ORDERS</button></div><p id="ordersMessage" class="message"></p><div id="ordersList"></div><h3>Older courier records (historical)</h3><p class="muted">These records are displayed separately because they are not linked to a store_orders record. They are preserved and are not changed by website-order updates.</p><div id="legacyCourierList"></div></section>
 <section class="panel dashboard-page" data-page="products"><h2 class="section-title">Store Products</h2><p class="muted">Manage products in store_products. Deactivate products instead of deleting them to preserve order history.</p>
 <form id="productForm"><input type="hidden" name="id"><div class="row"><div class="field"><label>Product name *</label><input name="name" required maxlength="200"></div><div class="field"><label>Cost price (LKR) *</label><input name="cost_price" type="number" min="0" step="0.01" required></div><div class="field"><label>Selling price (LKR) *</label><input name="price" type="number" min="0" step="0.01" required></div></div>
 <div class="subpanel"><h3>Product discount &amp; display</h3><div class="manual-grid">
@@ -902,7 +902,68 @@ async function loadZyraHolidays(){zyraHolidayLoadError="";const {data,error}=awa
 function preorderEstimate(confirmedAt){if(!confirmedAt)return null;const start=zyraDateString(confirmedAt);return {from:zyraAddBusinessDays(start,15),to:zyraAddBusinessDays(start,21)};}
 function courierEstimate(method,handover){if(!handover)return null;const start=String(handover).slice(0,10);if(method==="Straightway Couriers")return {from:zyraAddCalendarDays(start,1),to:zyraAddCalendarDays(start,1),label:"1 calendar day"};if(method==="Royal Express")return {from:zyraAddCalendarDays(start,2),to:zyraAddCalendarDays(start,2),label:"2 calendar days"};if(method==="Speed Post"){return {from:zyraAddBusinessDays(start,4),to:zyraAddBusinessDays(start,5),label:zyraHolidayLoadError?"4–5 weekdays (holiday calendar unavailable)":"4–5 working days"};}return null;}
 function displayDate(value){if(!value)return "Not set";const d=zyraParseDate(value);return d?d.toLocaleDateString("en-LK",{year:"numeric",month:"short",day:"numeric"}):String(value);}
+const ZYRA_CUSTOMER_TRACKING_STAGES=[
+ {value:"order_placed",label:"Order Placed"},
+ {value:"payment_verification",label:"Payment Verification"},
+ {value:"order_confirmed",label:"Order Confirmed"},
+ {value:"personalization_preparation",label:"Personalization & Preparation"},
+ {value:"quality_check",label:"Quality Check"},
+ {value:"ready_for_dispatch",label:"Ready for Dispatch"},
+ {value:"shipped",label:"Shipped"},
+ {value:"order_delivered",label:"Order Delivered"}
+];
+function normalizeTrackingStage(value){return String(value||"").toLowerCase().trim().replace(/[ &-]+/g,"_").replace(/[^a-z0-9_]/g,"");}
+function trackingStageIndex(value){
+ const key=normalizeTrackingStage(value);
+ const aliases=[
+  ["order_placed","pending"],
+  ["payment_verification","payment_pending","payment_verified","paid","verified","not_required","submitted"],
+  ["order_confirmed","confirmed"],
+  ["personalization_preparation","personalisation_preparation","personalization_and_preparation","personalisation_and_preparation","processing","preparing","personalization","personalisation"],
+  ["quality_check","quality_checked"],
+  ["ready_for_dispatch","ready"],
+  ["shipped","dispatched","handed_over_to_courier","in_transit","out_for_delivery","picked_up"],
+  ["order_delivered","delivered"]
+ ];
+ return aliases.findIndex(group=>group.includes(key));
+}
+function currentCustomerTrackingStage(order,track){
+ const history=track?.tracking_id?(trackingEventsCache.get(track.tracking_id)||[]):[];
+ const latest=history.find(ev=>trackingStageIndex(ev.status)>=0);
+ if(latest)return ZYRA_CUSTOMER_TRACKING_STAGES[trackingStageIndex(latest.status)].value;
+ const orderStatus=String(order.order_status||"").toLowerCase();
+ if(orderStatus==="cancelled")return "order_placed";
+ if(["delivered"].includes(orderStatus))return "order_delivered";
+ if(["shipped","dispatched","in_transit","out_for_delivery"].includes(orderStatus))return "shipped";
+ if(order.preorder_status==="ready_for_dispatch")return "ready_for_dispatch";
+ if(order.preorder_status==="processing")return "personalization_preparation";
+ if(order.preorder_status==="confirmed"||orderStatus==="confirmed")return "order_confirmed";
+ if(["paid","verified","not_required"].includes(String(order.payment_status||"").toLowerCase()))return "payment_verification";
+ if(String(order.payment_status||"").toLowerCase()==="pending")return "payment_verification";
+ return "order_placed";
+}
 function createField(label,node){const wrap=document.createElement("div"),l=document.createElement("label");wrap.className="field";l.textContent=label;wrap.append(l,node);return wrap;}
+async function saveCustomerTrackingStage(storeOrderId,stage,location,note,button){
+ button.disabled=true;const old=button.textContent;button.textContent="UPDATING CUSTOMER TRACKING...";
+ try{
+  const stageDef=ZYRA_CUSTOMER_TRACKING_STAGES.find(x=>x.value===stage);if(!stageDef)throw new Error("Choose a valid customer tracking stage.");
+  const order=orderCache.find(x=>x.id===storeOrderId);if(!order)throw new Error("The order could not be found. Refresh the order list and try again.");
+  let {data:tracking,error:lookupError}=await sb.from("zyra_orders").select("id,tracking_id,store_order_id").eq("store_order_id",storeOrderId).maybeSingle();
+  if(lookupError)throw new Error("Could not find the order tracking record: "+lookupError.message);
+  const trackingId=tracking?.tracking_id||("ZYRA-"+String(storeOrderId).replace(/-/g,"").slice(0,8).toUpperCase());
+  if(!tracking){
+   const created=await sb.from("zyra_orders").insert({store_order_id:storeOrderId,tracking_id:trackingId,customer_name:order.customer_name||"Customer",courier:"Not assigned",status:"Not dispatched",location:null,note:null,updated_at:new Date().toISOString()}).select("id,tracking_id,store_order_id").single();
+   if(created.error)throw new Error("Could not create the tracking record: "+created.error.message);
+   tracking=created.data;
+  }
+  if(!tracking?.id)throw new Error("Supabase did not return the tracking record ID.");
+  const event=await sb.from("zyra_tracking_events").insert({order_id:tracking.id,tracking_id:tracking.tracking_id||trackingId,status:stage,location:String(location||"").trim()||null,note:String(note||"").trim()||("Customer tracking updated to: "+stageDef.label)}).select("id");
+  if(event.error)throw new Error("The stage could not be published to customer tracking: "+event.error.message);
+  await loadOrders();
+  alert(stageDef.label+" saved. The customer will see this stage when they track their order.");
+ }catch(error){alert("Customer tracking update failed: "+(error?.message||String(error)));}
+ finally{button.disabled=false;button.textContent=old;}
+}
 function renderOrders(orders){
  const root=el("ordersList");root.replaceChildren();if(!orders.length){root.textContent="No store orders have been placed yet.";return;}
  orders.forEach(order=>{
@@ -911,7 +972,16 @@ function renderOrders(orders){
   const address=document.createElement("p");address.textContent="Delivery address: "+[order.delivery_address,order.city,order.district,order.postal_code].filter(Boolean).join(", ");card.append(address);if(order.customer_notes){const note=document.createElement("p");note.textContent="Order notes: "+order.customer_notes;card.append(note);}
   const items=order.store_order_items||[],itemBox=document.createElement("div");itemBox.style.margin="12px 0";if(!items.length)itemBox.textContent="No product items linked to this order.";else items.forEach(it=>{const line=document.createElement("div");line.className="itemline";const qty=Number(it.quantity||0),unitPrice=Number(it.unit_price||0),savedRaw=it.unit_cost_price;const savedCost=savedRaw!==null&&savedRaw!==undefined&&Number.isFinite(Number(savedRaw))&&Number(savedRaw)>=0?Number(savedRaw):null;const fallbackRaw=it.product_id&&productCostMap.has(it.product_id)?productCostMap.get(it.product_id):null;const fallbackCost=fallbackRaw!==null&&Number.isFinite(Number(fallbackRaw))&&Number(fallbackRaw)>=0?Number(fallbackRaw):null;const unitCost=savedCost!==null?savedCost:fallbackCost;const estimated=savedCost===null&&fallbackCost!==null;line.textContent=`${it.product_name||"Product"} × ${qty} — Selling: ${money(unitPrice*qty)} · Cost: ${unitCost===null?"Not recorded":money(unitCost*qty)+(estimated?" (current estimate)":"")} · Profit: ${unitCost===null?"Pending cost history":money((unitPrice-unitCost)*qty)+(estimated?" (estimated)":"")}`;if(it.is_customised&&it.customisation_details)appendCustomisationDetails(line,it.customisation_details);itemBox.append(line);});card.append(itemBox);
   const paymentBox=document.createElement("div");paymentBox.className="subpanel";const payTitle=document.createElement("strong");payTitle.textContent="Customer payment slip";paymentBox.append(payTitle);if(order.payment_slip_path){const p=document.createElement("p");p.className="muted";p.textContent=order.payment_slip_file_name||"Payment slip uploaded";paymentBox.append(p);const a=document.createElement("div");a.className="actions";const v=document.createElement("button");v.className="btn light";v.textContent="VIEW PAYMENT SLIP";v.onclick=()=>viewPaymentSlip(order.payment_slip_path,v);const d=document.createElement("button");d.className="btn secondary";d.textContent="DOWNLOAD PAYMENT SLIP";d.onclick=()=>downloadPaymentSlip(order.payment_slip_path,d,order.payment_slip_file_name);a.append(v,d);paymentBox.append(a);}else{const p=document.createElement("p");p.className="muted";p.textContent="No customer payment slip attached.";paymentBox.append(p);}card.append(paymentBox);
-  const track=trackingCache.get(order.id)||{};const box=document.createElement("div");box.className="subpanel";const heading=document.createElement("h3");heading.textContent="Pre-order preparation & courier management";box.append(heading);
+  const track=trackingCache.get(order.id)||{};
+  const journeyBox=document.createElement("div");journeyBox.className="subpanel";const journeyHeading=document.createElement("h3");journeyHeading.textContent="Customer tracking progress";journeyBox.append(journeyHeading);
+  const journeyGrid=document.createElement("div");journeyGrid.className="manual-grid";
+  const journeyStage=makeSelect("Customer-facing tracking stage",ZYRA_CUSTOMER_TRACKING_STAGES.map(x=>x.value),currentCustomerTrackingStage(order,track));
+  Array.from(journeyStage.input.options).forEach((option,index)=>{option.textContent=ZYRA_CUSTOMER_TRACKING_STAGES[index].label;});
+  const journeyLocation=makeInput("Customer-visible location (optional)","");
+  const journeyNote=makeInput("Customer-visible update note (optional)","");
+  journeyGrid.append(journeyStage.wrap,journeyLocation.wrap,journeyNote.wrap);journeyBox.append(journeyGrid);
+  const journeySave=document.createElement("button");journeySave.type="button";journeySave.className="btn";journeySave.textContent="UPDATE CUSTOMER TRACKING";journeySave.onclick=()=>saveCustomerTrackingStage(order.id,journeyStage.input.value,journeyLocation.input.value,journeyNote.input.value,journeySave);journeyBox.append(journeySave);
+  const box=document.createElement("div");box.className="subpanel";const heading=document.createElement("h3");heading.textContent="Pre-order preparation & courier management";box.append(heading);
   const preGrid=document.createElement("div");preGrid.className="manual-grid";
   const preStatus=makeSelect("Pre-order status",["pending","confirmed","processing","ready_for_dispatch","cancelled"],order.preorder_status||"pending");
   const confirmDate=makeInput("Confirmation date (starts preparation estimate)",order.preorder_confirmed_at?String(order.preorder_confirmed_at).slice(0,10):"");confirmDate.input.type="date";
@@ -936,6 +1006,7 @@ function renderOrders(orders){
   const estimateBtn=document.createElement("button");estimateBtn.type="button";estimateBtn.className="btn light";estimateBtn.textContent="CALCULATE DEFAULT ESTIMATES";estimateBtn.onclick=()=>{if(preStatus.input.value==="confirmed"&&!confirmDate.input.value)confirmDate.input.value=zyraDateString(new Date());if(confirmDate.input.value){const e=preorderEstimate(confirmDate.input.value);if(e){readyFrom.input.value=e.from;readyTo.input.value=e.to;}else alert("Enter a valid confirmation date to calculate preparation dates.");}if(handover.input.value){const e=courierEstimate(method.input.value,handover.input.value);if(e){courierEstimateDate.input.value=e.to;estimatedText.input.value=e.label+(e.from!==e.to?": "+e.from+" to "+e.to:" — "+e.to);}else if(method.input.value==="Customer Pickup")estimatedText.input.value="Customer pickup — no courier estimate";else alert("Select a supported courier and enter a valid handover date.");}};
   const save=document.createElement("button");save.type="button";save.className="btn";save.textContent="SAVE PRE-ORDER & COURIER DETAILS";save.onclick=()=>saveZyraOrderDetails(order.id,{preorder_status:preStatus.input.value,preorder_confirmed_at:confirmDate.input.value||null,preorder_estimated_ready_from:readyFrom.input.value||null,preorder_estimated_ready_to:readyTo.input.value||null,actual_ready_for_dispatch_date:actualReady.input.value||null,courier:method.input.value==="Not selected"?"Not assigned":method.input.value,delivery_area:area.input.value==="Not selected"?null:area.input.value,courier_reference:reference.input.value.trim()||null,tracking_id:tracking.input.value.trim(),status:courierStatus.input.value,courier_cost:Number(courierCost.input.value||0),customer_delivery_fee:Number(customerFee.input.value||0),handover_date:handover.input.value||null,courier_estimated_delivery_date:courierEstimateDate.input.value||null,estimated_delivery:estimatedText.input.value.trim()||null,location:location.input.value.trim()||null,note:note.input.value.trim()||null},save);
   box.append(rate,estimateBtn,save);const msg=document.createElement("p");msg.className="message";box.append(msg);card.append(box);const historyEvents=trackingEventsCache.get(track.tracking_id)||[];if(historyEvents.length){const history=document.createElement("div");history.className="subpanel";const historyTitle=document.createElement("strong");historyTitle.textContent="Tracking event history";history.append(historyTitle);historyEvents.forEach(ev=>{const p=document.createElement("p");p.className="muted";p.textContent=[ev.created_at?new Date(ev.created_at).toLocaleString():"",ev.status||"",ev.location||"",ev.note||""].filter(Boolean).join(" · ");history.append(p);});card.append(history);}
+  card.append(journeyBox);
   const actions=document.createElement("div");actions.className="actions";const orderStatus=makeSelect("Order status",["pending","confirmed","processing","shipped","dispatched","in_transit","out_for_delivery","delivered","cancelled"],order.order_status||"pending");const update=document.createElement("button");update.className="btn";update.textContent="UPDATE ORDER STATUS";update.onclick=()=>updateOrderStatus(order.id,orderStatus.input.value,update);const invoice=document.createElement("button");invoice.className="btn secondary";invoice.textContent="PRINT INVOICE";invoice.onclick=()=>printInvoice(order,track);const pdf=document.createElement("button");pdf.className="btn secondary";pdf.textContent="DOWNLOAD PDF INVOICE";pdf.onclick=()=>downloadInvoicePDF(order,track);const del=document.createElement("button");del.className="btn danger";del.textContent="DELETE ORDER";del.onclick=()=>deleteOrder(order.id,order.order_number||order.id,del);actions.append(orderStatus.wrap,update,invoice,pdf,del);card.append(actions);root.append(card);
  });
 }
