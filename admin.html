@@ -1107,8 +1107,89 @@ async function loadZyraEditorialProductChoices(){
  storySelect.innerHTML='<option value="">Choose a product</option>'+products.map(p=>`<option value="${zyraAdminEscape(p.id)}">${zyraAdminEscape(p.name)} · LKR ${money(p.price)}</option>`).join("");
  }catch(e){setRoot.textContent="Could not load products: "+e.message;storySelect.innerHTML='<option value="">Products unavailable</option>';}
 }
-async function saveZyraEditorialForm(formId,table,messageId,transform){const form=el(formId),msg=el(messageId);if(!form||!msg||form.dataset.bound)return;form.dataset.bound="1";form.addEventListener("submit",async ev=>{ev.preventDefault();const button=form.querySelector('button[type="submit"]');button.disabled=true;msg.textContent="Saving…";let uploadedUrl=null;try{const file=form.elements.editorial_image?.files?.[0]||null;uploadedUrl=await uploadZyraEditorialImage(file);const payload=await transform(zyraFormObject(form),uploadedUrl);const {error}=await sb.from(table).insert(payload);if(error)throw error;form.reset();msg.textContent="Saved successfully.";if(formId==="zyraStoryForm")updateZyraStoryTypeFields();await loadZyraEditorialProductChoices();await loadZyraAdminEditorial();}catch(e){msg.textContent="Could not save: "+(e.message||String(e));}finally{button.disabled=false;}});}
-async function loadZyraAdminEditorial(){const root=el("zyraEditorialAdminList");if(!root||!sb)return;root.innerHTML="<p class='muted'>Loading editorial records...</p>";try{const [drops,sets,stories]=await Promise.all([sb.from("zyra_drops").select("id,title,status,launch_at,created_at").order("created_at",{ascending:false}),sb.from("zyra_sets").select("id,title,status,price,created_at").order("created_at",{ascending:false}),sb.from("zyra_product_stories").select("id,product_name,title,status,story_type,created_at").order("created_at",{ascending:false})]);for(const r of [drops,sets,stories])if(r.error)throw r.error;const block=(label,table,rows)=>`<div class="subpanel"><h3>${label}</h3><div class="tablewrap"><table><thead><tr><th>Name</th><th>Status</th><th>Action</th></tr></thead><tbody>${(rows||[]).map(x=>`<tr><td>${zyraAdminEscape(x.title||x.product_name)}${x.story_type?`<br><small>${zyraAdminEscape(x.story_type.replaceAll("_"," "))}</small>`:""}</td><td>${zyraAdminEscape(x.status)}</td><td><button class="btn light" type="button" onclick="toggleZyraEditorialStatus('${table}','${x.id}','${x.status}')">${(x.status==="published"||x.status==="active")?"UNPUBLISH / DRAFT":"PUBLISH / ACTIVATE"}</button></td></tr>`).join("")||'<tr><td colspan="3">No records yet.</td></tr>'}</tbody></table></div></div>`;root.innerHTML=block("Drops","zyra_drops",drops.data)+block("Curated Sets","zyra_sets",sets.data)+block("Product Stories","zyra_product_stories",stories.data);}catch(e){root.textContent="Could not load editorial records: "+(e.message||String(e));}}
+async function saveZyraEditorialForm(formId,table,messageId,transform){
+ const form=el(formId),msg=el(messageId);if(!form||!msg||form.dataset.bound)return;form.dataset.bound="1";
+ const button=form.querySelector('button[type="submit"]');
+ if(button&&!form.dataset.createLabel)form.dataset.createLabel=button.textContent.trim();
+ ensureZyraEditorialCancelButton(formId);
+ form.addEventListener("submit",async ev=>{
+  ev.preventDefault();if(!sb) return;button.disabled=true;msg.textContent="Saving…";
+  try{
+   const file=form.elements.editorial_image?.files?.[0]||null;
+   const uploadedUrl=file?await uploadZyraEditorialImage(file):(form.dataset.currentImageUrl||null);
+   const payload=await transform(zyraFormObject(form),uploadedUrl);
+   const editId=form.dataset.editId||"";
+   let result;
+   if(editId){result=await sb.from(table).update(payload).eq("id",editId).select("id");}
+   else{result=await sb.from(table).insert(payload).select("id");}
+   if(result.error)throw result.error;
+   if(editId&&!result.data?.length)throw new Error("No record was updated. Refresh the list and try again.");
+   form.reset();delete form.dataset.editId;delete form.dataset.currentImageUrl;
+   button.textContent=form.dataset.createLabel||"SAVE";
+   const cancel=form.querySelector("[data-zyra-editorial-cancel]");if(cancel)cancel.hidden=true;
+   msg.textContent=editId?"Changes updated successfully.":"Saved successfully.";
+   if(formId==="zyraStoryForm")updateZyraStoryTypeFields();
+   await loadZyraEditorialProductChoices();await loadZyraAdminEditorial();
+  }catch(e){msg.textContent="Could not save: "+(e.message||String(e));}
+  finally{button.disabled=false;}
+ });
+}
+function ensureZyraEditorialCancelButton(formId){
+ const form=el(formId);if(!form||form.querySelector("[data-zyra-editorial-cancel]"))return;
+ const button=document.createElement("button");button.type="button";button.className="btn light";button.textContent="CANCEL EDIT";button.hidden=true;button.setAttribute("data-zyra-editorial-cancel","1");
+ button.addEventListener("click",()=>{form.reset();delete form.dataset.editId;delete form.dataset.currentImageUrl;const submit=form.querySelector('button[type="submit"]');if(submit)submit.textContent=form.dataset.createLabel||"SAVE";button.hidden=true;const msg=el(formId==="zyraDropForm"?"zyraDropMessage":formId==="zyraSetForm"?"zyraSetMessage":"zyraStoryMessage");if(msg)msg.textContent="Editing cancelled.";if(formId==="zyraStoryForm")updateZyraStoryTypeFields();});
+ const submit=form.querySelector('button[type="submit"]');submit?.insertAdjacentElement("afterend",button);
+}
+function setZyraEditorialCurrentImage(form,url){
+ const input=form.elements.editorial_image;if(!input)return;
+ let note=form.querySelector("[data-zyra-current-image]");
+ if(!note){note=document.createElement("small");note.className="muted";note.setAttribute("data-zyra-current-image","1");input.insertAdjacentElement("afterend",note);}
+ note.textContent=url?"Current image is saved. Choose a new file only if you want to replace it.":"No image currently saved.";
+}
+async function editZyraEditorialRecord(table,id){
+ const config={
+  zyra_drops:{formId:"zyraDropForm",messageId:"zyraDropMessage",label:"UPDATE DROP"},
+  zyra_sets:{formId:"zyraSetForm",messageId:"zyraSetMessage",label:"UPDATE CURATED SET"},
+  zyra_product_stories:{formId:"zyraStoryForm",messageId:"zyraStoryMessage",label:"UPDATE PRODUCT STORY"}
+ };
+ const c=config[table];if(!c)return;
+ try{
+  await loadZyraEditorialProductChoices();
+  const {data,error}=await sb.from(table).select("*").eq("id",id).single();if(error)throw error;
+  const form=el(c.formId),msg=el(c.messageId);if(!form||!data)throw new Error("Editorial record not found.");
+  if(table==="zyra_drops"){
+   form.elements.title.value=data.title||"";form.elements.description.value=data.description||"";form.elements.launch_at.value=data.launch_at?new Date(data.launch_at).toISOString().slice(0,16):"";form.elements.status.value=data.status||"draft";
+  }else if(table==="zyra_sets"){
+   form.elements.title.value=data.title||"";form.elements.description.value=data.description||"";form.elements.price.value=data.price??"";form.elements.status.value=data.status||"draft";
+   const ids=Array.isArray(data.product_ids)?data.product_ids:(typeof data.product_ids==="string"?(()=>{try{return JSON.parse(data.product_ids)}catch(_){return []}})():[]);
+   form.querySelectorAll('input[name="product_ids"]').forEach(box=>box.checked=ids.includes(box.value));
+  }else{
+   form.elements.story_type.value=data.story_type||"editorial";updateZyraStoryTypeFields();
+   if(form.elements.product_id)form.elements.product_id.value=data.product_id||"";
+   if(form.elements.product_name)form.elements.product_name.value=data.product_name||"";
+   form.elements.title.value=data.title||"";form.elements.story.value=data.story||"";form.elements.status.value=data.status||"draft";
+  }
+  form.dataset.editId=id;form.dataset.currentImageUrl=data.image_url||"";
+  const submit=form.querySelector('button[type="submit"]');if(submit)submit.textContent=c.label;
+  const cancel=form.querySelector("[data-zyra-editorial-cancel]");if(cancel)cancel.hidden=false;
+  setZyraEditorialCurrentImage(form,data.image_url||null);
+  msg.textContent="Editing selected record. Update the fields and save your changes.";
+  form.scrollIntoView({behavior:"smooth",block:"center"});
+ }catch(e){alert("Could not open editorial record: "+(e.message||String(e)));}
+}
+async function loadZyraAdminEditorial(){
+ const root=el("zyraEditorialAdminList");if(!root||!sb)return;root.innerHTML="<p class='muted'>Loading editorial records...</p>";
+ try{
+  const [drops,sets,stories]=await Promise.all([
+   sb.from("zyra_drops").select("id,title,status,launch_at,created_at").order("created_at",{ascending:false}),
+   sb.from("zyra_sets").select("id,title,status,price,created_at").order("created_at",{ascending:false}),
+   sb.from("zyra_product_stories").select("id,product_name,title,status,story_type,created_at").order("created_at",{ascending:false})
+  ]);
+  for(const r of [drops,sets,stories])if(r.error)throw r.error;
+  const block=(label,table,rows)=>`<div class="subpanel"><h3>${label}</h3><div class="tablewrap"><table><thead><tr><th>Name</th><th>Status</th><th>Action</th></tr></thead><tbody>${(rows||[]).map(x=>`<tr><td>${zyraAdminEscape(x.title||x.product_name)}${x.story_type?`<br><small>${zyraAdminEscape(x.story_type.replaceAll("_"," "))}</small>`:""}</td><td>${zyraAdminEscape(x.status)}</td><td><div class="actions"><button class="btn light" type="button" onclick="editZyraEditorialRecord('${table}','${x.id}')">EDIT</button><button class="btn light" type="button" onclick="toggleZyraEditorialStatus('${table}','${x.id}','${x.status}')">${(x.status==="published"||x.status==="active")?"UNPUBLISH / DRAFT":"PUBLISH / ACTIVATE"}</button></div></td></tr>`).join("")||'<tr><td colspan="3">No records yet.</td></tr>'}</tbody></table></div></div>`;
+  root.innerHTML=block("Drops","zyra_drops",drops.data)+block("Curated Sets","zyra_sets",sets.data)+block("Product Stories","zyra_product_stories",stories.data);
+ }catch(e){root.textContent="Could not load editorial records: "+(e.message||String(e));}
+}
 async function toggleZyraEditorialStatus(table,id,current){const next=current==="published"||current==="active"?"draft":(table==="zyra_sets"?"active":"published");try{const {error}=await sb.from(table).update({status:next}).eq("id",id);if(error)throw error;await loadZyraAdminEditorial();}catch(e){alert("Could not update status: "+(e.message||String(e)));}}
 // Preserve the existing manual limited-edition passport/certificate manager.
 async function loadZyraAdminPassports(){const root=el("zyraPassportAdminList");if(!root||!sb)return;root.innerHTML="<p class='muted'>Loading Passport records...</p>";try{const {data,error}=await sb.from("zyra_item_passports").select("id,passport_code,product_name,collection_name,edition_number,edition_total,order_number,status,issued_at").order("issued_at",{ascending:false}).limit(200);if(error)throw error;root.innerHTML=`<div class="tablewrap"><table><thead><tr><th>Passport code</th><th>Product / collection</th><th>Edition</th><th>Order</th><th>Status</th><th>Action</th></tr></thead><tbody>${(data||[]).map(x=>`<tr><td>${zyraAdminEscape(x.passport_code)}</td><td>${zyraAdminEscape(x.product_name)}<br><small>${zyraAdminEscape(x.collection_name)}</small></td><td>${x.edition_number} / ${x.edition_total}</td><td>${zyraAdminEscape(x.order_number||"—")}</td><td>${zyraAdminEscape(x.status)}</td><td><button class="btn light" type="button" onclick="setZyraPassportStatus('${x.id}','${x.status}')">${x.status==="active"?"REVOKE":"REACTIVATE"}</button></td></tr>`).join("")||'<tr><td colspan="6">No certificates issued yet.</td></tr>'}</tbody></table></div>`;}catch(e){root.textContent="Could not load Passport records: "+(e.message||String(e));}}
