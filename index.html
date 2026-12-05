@@ -279,6 +279,46 @@ header{padding:13px clamp(16px,4vw,64px);gap:24px;box-shadow:0 5px 24px #2925220
 @keyframes zyraGiftReveal{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.gift-card-art,.gift-card-art:after,.zyra-issued-gift-card{animation:none}}
 
+
+/* ZYRA PRODUCT DISCOUNTS */
+.price-sale-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 13px}
+.price-sale-current{color:var(--wine);font-weight:700;font-size:17px}
+.price-sale-original{color:#91857f;text-decoration:line-through;font-size:12px}
+.price-sale-badge{display:inline-block;background:#842d40;color:#fff;font-size:10px;letter-spacing:.8px;padding:5px 7px}
+.product-editorial-badge{display:inline-block;border:1px solid #d8c3a1;color:#7c5d31;padding:4px 7px;font-size:9px;letter-spacing:1px;margin:0 6px 9px 0;text-transform:uppercase}
+.passport-eligible-tag{display:inline-block;border:1px solid #d8c3a1;color:#7c5d31;padding:4px 7px;font-size:9px;letter-spacing:.8px;margin:0 6px 9px 0;text-transform:uppercase}
+
+/* WIDE LANDSCAPE ZYRA PASSPORT — OPEN DOUBLE-PAGE SPREADS */
+.zyra-passport-stage{max-width:1200px;width:min(100%,1200px);margin:24px auto;perspective:1800px;min-height:360px}
+.zyra-passport-cover{aspect-ratio:1.9/1;min-height:340px;max-height:500px;border:1px solid #b89452;background:linear-gradient(135deg,#842d40 0%,#5b1d2c 58%,#3d1420 100%);position:relative;overflow:hidden}
+.zyra-passport-cover:after{content:"";position:absolute;inset:16px;border:1px solid #d7b56d66;pointer-events:none}
+.zyra-passport-pages{width:100%;max-width:1200px;margin:0 auto;background:#eee5dc;border:1px solid #c9b7a8;padding:clamp(10px,2vw,22px);box-shadow:0 24px 55px #2b121b20;transform-origin:left center}
+.zyra-passport-spread{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#f8f3eb;border:1px solid #d8c9b9;min-height:590px;box-shadow:inset 0 0 0 1px #fff9}
+.zyra-passport-spread:before{content:"";position:absolute;z-index:2;top:0;bottom:0;left:50%;width:24px;transform:translateX(-50%);background:linear-gradient(90deg,#d2c4b5aa,#fff9 45%,#d6c6b6aa);pointer-events:none}
+.zyra-passport-leaf{min-width:0;padding:clamp(20px,3vw,42px);background:linear-gradient(90deg,#fffdf8,#f9f3e9);overflow-wrap:anywhere}
+.zyra-passport-leaf.left{border-right:1px solid #e3d6c9}
+.zyra-passport-leaf.right{background:linear-gradient(90deg,#f7f0e6,#fffdf8)}
+.zyra-passport-leaf h3{font:24px Georgia,serif;color:#842d40;margin:0 0 16px;letter-spacing:.3px}
+.zyra-passport-leaf h4{font:18px Georgia,serif;color:#842d40;margin:22px 0 10px}
+.zyra-passport-overline{font:10px Arial,sans-serif;letter-spacing:2px;color:#8c765b;text-transform:uppercase;margin-bottom:10px}
+.zyra-passport-profile-code{font:clamp(18px,2.4vw,27px) Georgia,serif;letter-spacing:1px;color:#842d40;overflow-wrap:anywhere;border-top:1px solid #d8c7b8;border-bottom:1px solid #d8c7b8;padding:14px 0;margin:18px 0}
+.zyra-passport-collection-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.zyra-passport-collection-card{background:#fff;border:1px solid #e3d7ca;padding:10px;min-width:0}
+.zyra-passport-collection-card img{width:100%;height:160px;object-fit:contain;background:#faf7f2;display:block}
+.zyra-passport-collection-card strong{display:block;color:#842d40;font:16px Georgia,serif;margin:9px 0 5px}
+.zyra-passport-page-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 4px 2px}
+.zyra-passport-page-nav button{border:1px solid #842d40;background:#fff;color:#842d40;padding:10px 17px;font-size:11px;letter-spacing:.8px}
+.zyra-passport-page-nav button:disabled{opacity:.35;cursor:not-allowed}
+.zyra-passport-page-count{font:11px Arial,sans-serif;color:#806e60;letter-spacing:1.5px}
+.zyra-passport-spread.turn-next{animation:zyraPassportTurnNext .45s ease both}
+.zyra-passport-spread.turn-prev{animation:zyraPassportTurnPrev .45s ease both}
+@keyframes zyraPassportTurnNext{from{opacity:.5;transform:rotateY(-5deg) translateX(14px)}to{opacity:1;transform:rotateY(0) translateX(0)}}
+@keyframes zyraPassportTurnPrev{from{opacity:.5;transform:rotateY(5deg) translateX(-14px)}to{opacity:1;transform:rotateY(0) translateX(0)}}
+.zyra-passport-spread[hidden]{display:none!important}
+@media(max-width:720px){.zyra-passport-cover{aspect-ratio:1.25/1;min-height:260px}.zyra-passport-spread{grid-template-columns:1fr;min-height:0}.zyra-passport-spread:before{display:none}.zyra-passport-leaf{padding:22px 18px}.zyra-passport-leaf.left{border-right:0;border-bottom:1px solid #e3d6c9}.zyra-passport-collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.zyra-passport-collection-card img{height:120px}}
+@media(max-width:420px){.zyra-passport-collection-grid{grid-template-columns:1fr}.zyra-passport-page-nav button{padding:9px 11px;font-size:10px}}
+@media print{.zyra-passport-page-nav,.zyra-passport-cover,.zyra-passport-close{display:none!important}.zyra-passport-spread[hidden]{display:grid!important;break-after:page}.zyra-passport-spread{min-height:0;break-inside:avoid}.zyra-passport-pages{display:block!important;box-shadow:none;border:0}.zyra-passport-leaf{padding:20px}}
+
 </style></head>
 <body>
 <header><a class="brand" href="#home" style="text-decoration:none"><img src="ZYRA-LOGO.PNG" alt="Zyra.lk" onerror="this.style.display='none';const fallback=document.createElement('span');fallback.className='brand-fallback';fallback.textContent='ZYRA.LK';this.parentElement.appendChild(fallback)"></a><nav class="nav"><a href="#home">HOME</a><a href="#products">SHOP</a><a href="#custom">CUSTOMISE</a><a href="#jewellery-care">CARE GUIDE</a><a href="#delivery">DELIVERY</a><a href="#tracking">TRACK ORDER</a><a href="#customer-reviews">REVIEWS</a><a href="#zyra-exclusives">EXCLUSIVES</a><a href="#zyra-passport">MY ZYRA</a><button class="cart-button" onclick="openCart()">BAG (<span id="cartCount">0</span>)</button></nav></header>
@@ -516,6 +556,17 @@ function showProductLoadError(message){
   panel.append(text,retry);
   root.append(panel);
 }
+
+function zyraProductPricing(product, now=Date.now()){
+ const original=Math.max(0,Number(product?.price||0));
+ const percent=Math.max(0,Math.min(100,Number(product?.discount_percent||0)));
+ const start=product?.discount_starts_at?new Date(product.discount_starts_at).getTime():null;
+ const end=product?.discount_ends_at?new Date(product.discount_ends_at).getTime():null;
+ const live=product?.discount_enabled===true&&percent>0&&(!Number.isFinite(start)||start===null||now>=start)&&(!Number.isFinite(end)||end===null||now<=end);
+ const current=live?Math.round(original*(1-percent/100)*100)/100:original;
+ return {originalPrice:original,price:current,discountPercent:live?percent:0,discountActive:live};
+}
+
 function renderProducts(items){
  const root=$("productList");if(!root)return;root.replaceChildren();
  if(!items.length){const empty=document.createElement("div");empty.className="empty";empty.textContent=wishlistOnly?"Your wishlist is empty. Tap the heart on a product to save it.":"No products found.";root.append(empty);return;}
@@ -531,7 +582,16 @@ function renderProducts(items){
   const h=document.createElement("h3");h.textContent=p.name||"Product";h.style.cursor="pointer";h.title="View product photo";h.addEventListener("click",()=>{addRecentlyViewed(p.id);if(src)openZyraReviewLightbox(src,p.name||"Zyra product");});
   const d=document.createElement("p");d.textContent=p.description||"";
   const rating=ratingForProduct(p);if(rating){const ratingEl=document.createElement("div");ratingEl.className="product-rating";ratingEl.textContent="★".repeat(Math.round(rating.average))+"☆".repeat(5-Math.round(rating.average))+" "+rating.average.toFixed(1)+"/5 ";const small=document.createElement("small");small.textContent="("+rating.count+" approved review"+(rating.count===1?"":"s")+")";ratingEl.append(small);info.append(ratingEl);}
-  const price=document.createElement("div");price.className="price";price.textContent="LKR "+money(p.price);
+  const pricing=zyraProductPricing(p),price=document.createElement("div");price.className="price";
+  if(pricing.discountActive){
+   const row=document.createElement("div");row.className="price-sale-row";
+   const current=document.createElement("strong");current.className="price-sale-current";current.textContent="LKR "+money(pricing.price);
+   const original=document.createElement("span");original.className="price-sale-original";original.textContent="LKR "+money(pricing.originalPrice);
+   const sale=document.createElement("span");sale.className="price-sale-badge";sale.textContent=pricing.discountPercent+"% OFF";
+   row.append(current,original,sale);price.append(row);
+  }else{price.textContent="LKR "+money(pricing.price);}
+  if(p.product_badge&&p.product_badge!=="none"){const badge=document.createElement("span");badge.className="product-editorial-badge";badge.textContent=String(p.product_badge).replaceAll("_"," ");price.append(badge);}
+  if(p.passport_eligible){const badge=document.createElement("span");badge.className="passport-eligible-tag";badge.textContent="Zyra Passport Collection";price.append(badge);}
   const b=document.createElement("button");b.className="add-button";b.textContent="ADD TO BAG";b.onclick=()=>addToCart(p.id);
   info.append(h,d,price);if(isCustomisableProduct(p)){const c=document.createElement("p");c.textContent=productPhotoCount(p)>0?(p.customization_photo_required===false?"Photo upload optional":"Photo upload required"):"Customisable";c.style.color="var(--wine)";info.append(c);}info.append(b);card.append(info);root.append(card);
  });
@@ -566,9 +626,10 @@ function ensureCustomisationUnits(item){
 }
 function addToCart(id){
   const p=products.find(x=>x.id===id);if(!p)return;
+  const pricing=zyraProductPricing(p);
   const found=cart.find(x=>x.id===id);
-  if(found){ensureCustomisationUnits(found);found.quantity++;found.units.push(createCustomisationUnit());}
-  else cart.push({id:p.id,name:p.name,price:Number(p.price),quantity:1,product:p,is_customisable:isCustomisableProduct(p),units:[createCustomisationUnit()]});
+  if(found){ensureCustomisationUnits(found);found.quantity++;found.units.push(createCustomisationUnit());found.price=pricing.price;found.originalPrice=pricing.originalPrice;found.discountPercent=pricing.discountPercent;found.product=p;}
+  else cart.push({id:p.id,name:p.name,price:pricing.price,originalPrice:pricing.originalPrice,discountPercent:pricing.discountPercent,quantity:1,product:p,is_customisable:isCustomisableProduct(p),units:[createCustomisationUnit()]});
   renderCart();openCart();
 }
 function removeItem(id){cart=cart.filter(x=>x.id!==id);renderCart();}
@@ -643,6 +704,18 @@ function appendUnitCustomisationFields(fields,item,unit,unitNumber){
   const photoControl=photoUploadControl(unit,p.name?p:{...p,name:item.name},unitNumber);if(photoControl)fields.append(photoControl);
 }
 function renderCart(){
+  // Refresh prices from the latest catalogue before showing the bag. The SQL
+  // order RPC independently recalculates these prices at checkout.
+  cart.forEach(item=>{
+    const currentProduct=products.find(p=>String(p.id)===String(item.id));
+    if(currentProduct){
+      const pricing=zyraProductPricing(currentProduct);
+      item.product=currentProduct;
+      item.price=pricing.price;
+      item.originalPrice=pricing.originalPrice;
+      item.discountPercent=pricing.discountPercent;
+    }
+  });
   $("cartCount").textContent=cart.reduce((s,x)=>s+x.quantity,0);
   const root=$("cartItems");root.replaceChildren();
   if(!cart.length)root.textContent="Your shopping bag is empty.";
@@ -651,11 +724,16 @@ function renderCart(){
     const box=document.createElement("div");box.className="cart-item";
     const row=document.createElement("div");row.className="cart-row";
     const label=document.createElement("strong");label.textContent=`${item.name} × ${item.quantity} — LKR ${money(item.price*item.quantity)}`;
+    const lineText=document.createElement("div");lineText.append(label);
+    if(Number(item.discountPercent||0)>0&&Number(item.originalPrice||0)>Number(item.price||0)){
+      const note=document.createElement("small");note.className="price-sale-original";note.style.display="block";note.textContent=`Was LKR ${money(item.originalPrice*item.quantity)} · ${item.discountPercent}% discount applied`;
+      lineText.append(note);
+    }
     const controls=document.createElement("span");
     [["−",()=>changeQty(item.id,-1)],["+",()=>changeQty(item.id,1)],["Remove",()=>removeItem(item.id)]].forEach(([textValue,fn])=>{
       const b=document.createElement("button");b.textContent=textValue;b.onclick=fn;controls.append(b);
     });
-    row.append(label,controls);box.append(row);
+    row.append(lineText,controls);box.append(row);
     if(isCustomisableProduct(item.product||item,item.is_customisable)||isPhoneCaseProduct(item.product||item)){
       item.units.forEach((unit,index)=>{
         const piece=document.createElement("div");piece.className="custom-unit";
@@ -1076,15 +1154,52 @@ async function verifyZyraCustomerPassport(event){
   try{const benefitResult=await db.rpc("get_zyra_passport_campaign_benefits",{p_order_number:order,p_phone:phone});const benefitData=Array.isArray(benefitResult.data)?benefitResult.data[0]:benefitResult.data;if(!benefitResult.error&&benefitData?.verified)campaignBenefits=Array.isArray(benefitData.benefits)?benefitData.benefits:[];}catch(benefitError){console.warn("Could not load passport campaign benefits:",benefitError);}
   const money=value=>"LKR "+Number(value||0).toLocaleString("en-LK",{minimumFractionDigits:2,maximumFractionDigits:2});
   const orderHtml=orders.map(o=>`<article class="zyra-passport-order"><div class="zyra-passport-meta"><strong>${zyraPassportEscape(o.order_number||"Order")}</strong><br>${o.order_date?new Date(o.order_date).toLocaleDateString("en-LK"):""}<br>${money(o.eligible_value)} eligible value<br>${zyraPassportEscape(o.order_status||"Confirmed")}</div><div><strong>Products in this order</strong><div class="zyra-passport-order-items">${(Array.isArray(o.items)?o.items:[]).map(i=>`<div class="zyra-passport-product">${i.image_url?`<img src="${zyraPassportEscape(i.image_url)}" alt="${zyraPassportEscape(i.product_name)}" loading="lazy">`:''}<strong>${zyraPassportEscape(i.product_name||"Zyra product")}</strong><div class="zyra-passport-meta">Quantity: ${Number(i.quantity||1)}<br>Unit price: ${money(i.unit_price)}</div></div>`).join("")||'<p class="review-note">Product details are not available for this order.</p>'}</div></div></article>`).join("");
-  const inner=`<div class="zyra-passport-stage" id="zyraAnimatedPassport"><button class="zyra-passport-cover" type="button" onclick="openZyraAnimatedPassport()"><span class="cover-brand">ZYRA.LK</span><span class="seal">Z</span><span class="cover-title">DIGITAL<br>COLLECTOR PASSPORT</span><span class="cover-hint">Tap to open · Your Zyra story</span></button><div class="zyra-passport-pages"><button class="zyra-passport-close" type="button" onclick="closeZyraAnimatedPassport()">CLOSE PASSPORT</button><div class="eyebrow">ZYRA.LK · DIGITAL COLLECTOR PASSPORT</div><h3 style="font:28px Georgia,serif;color:#842d40;margin:10px 0">${zyraPassportEscape(row.passport_code)}</h3><p>Welcome to your Zyra collection, <strong>${zyraPassportEscape(row.customer_name||"Zyra customer")}</strong>.</p><p><strong>${Number(row.stamp_count||orders.length)}</strong> eligible order stamp(s) · Passport status: <strong>${zyraPassportEscape(row.status||"active")}</strong></p><p class="review-note">Only verified, non-cancelled orders with at least LKR 5,000 eligible product value appear here. Delivery and gift-card-funded amounts are excluded.</p><div class="zyra-passport-badges">${badges.length?badges.map(x=>`<span class="zyra-passport-badge">${zyraPassportEscape(x)}</span>`).join(""):'<span class="zyra-passport-badge">YOUR ZYRA COLLECTION</span>'}</div><h4>Your Eligible Orders & Product Collection</h4>${orderHtml||'<p class="review-note">No eligible product details were found.</p>'}<h4>Your Order Stamps</h4><div class="zyra-passport-stamp-grid">${stamps.length?stamps.map((x,i)=>`<article class="zyra-passport-stamp"><span>ZYRA · ${String(i+1).padStart(2,"0")}</span><strong>${zyraPassportEscape(x.stamp_label||"Verified order")}</strong><small>${zyraPassportEscape(x.order_number||"")}</small><small>${x.created_at?new Date(x.created_at).toLocaleDateString("en-LK"):""}</small></article>`).join(""):'<p class="review-note">Your eligible order stamps will appear here.</p>'}</div><h4>Special Edition Stamps</h4><div class="zyra-passport-stamp-grid">${stampAwards.length?stampAwards.map(x=>`<article class="zyra-passport-stamp">${x.image_url?`<img src="${zyraPassportEscape(x.image_url)}" alt="${zyraPassportEscape(x.title)}" loading="lazy" style="width:100%;height:76px;object-fit:contain">`:''}<strong>${zyraPassportEscape(x.title||"Special Edition")}</strong><small>${zyraPassportEscape(x.note||"")}</small><small>${x.awarded_at?new Date(x.awarded_at).toLocaleDateString("en-LK"):""}</small></article>`).join(""):'<p class="review-note">Special edition stamps will appear here when awarded.</p>'}</div><h4>Your Campaign Privileges & Birthday Benefits</h4><div class="zyra-digital-grid">${campaignBenefits.length?campaignBenefits.map(x=>`<article class="zyra-digital-tile"><strong>${zyraPassportEscape(x.title||"Zyra Privilege")}</strong><p class="review-note">${zyraPassportEscape(x.description||"")}</p><small class="zyra-passport-meta">${zyraPassportEscape(String(x.campaign_type||"").replaceAll("_"," "))}${x.ends_at?" · Valid until "+new Date(x.ends_at).toLocaleDateString("en-LK"):""}</small></article>`).join(""):'<p class="review-note">Campaign and birthday privileges issued by Zyra will appear here.</p>'}</div><h4>Your Achievements</h4><div class="zyra-digital-grid">${achievements.length?achievements.map(x=>`<article class="zyra-digital-tile"><strong>${zyraPassportEscape(x.title||x.achievement_key||"Zyra achievement")}</strong><p class="review-note">${zyraPassportEscape(x.description||"")}</p></article>`).join(""):'<p class="review-note">Achievements will appear here when issued.</p>'}</div><h4>Your Digital Certificates</h4><div class="zyra-digital-grid">${certs.length?certs.map(c=>`<article class="zyra-digital-tile"><strong>${zyraPassportEscape(c.title||"Zyra Order Certificate")}</strong><div class="zyra-digital-code">${zyraPassportEscape(c.certificate_code)}</div><p class="review-note">Order ${zyraPassportEscape(c.order_number||"")} · ${c.issued_at?new Date(c.issued_at).toLocaleDateString("en-LK"):""}</p><div class="zyra-digital-actions"><button type="button" onclick="downloadZyraCertificate('${zyraPassportEscape(c.certificate_code)}','${zyraPassportEscape(c.order_number||"")}')">DOWNLOAD CERTIFICATE</button></div></article>`).join(""):'<p class="review-note">Certificates will appear here when issued by Zyra.</p>'}</div><h4>Collector Cards</h4><div class="zyra-digital-grid">${cards.length?cards.map(c=>`<article class="zyra-digital-tile"><strong>${zyraPassportEscape(c.title)}</strong><p class="review-note">${zyraPassportEscape(c.description||"")}</p><div class="zyra-digital-code">${zyraPassportEscape(c.card_code)}</div><div class="zyra-digital-actions"><button type="button" onclick="downloadZyraCollectorCard('${zyraPassportEscape(c.card_code)}','${zyraPassportEscape(c.title)}','${zyraPassportEscape(c.description||"")}')">SAVE COLLECTOR CARD</button></div></article>`).join(""):'<p class="review-note">Collector cards will appear here when approved and issued by Zyra.</p>'}</div><p class="review-note">Your passport code is ${zyraPassportEscape(row.passport_code)}. Keep it private. To open the passport again, use an eligible order number and the checkout mobile number.</p><button class="btn" type="button" onclick="downloadZyraPassportBooklet()">PRINT / SAVE DIGITAL PASSPORT</button></div></div>`;
+  const collectionItems=orders.flatMap(o=>(Array.isArray(o.items)?o.items:[]).map(i=>({...i,order_number:o.order_number,order_date:o.order_date})));
+  const collectionHtml=collectionItems.length?`<div class="zyra-passport-collection-grid">${collectionItems.map(i=>{
+   const edition=i.edition_number&&i.edition_total?`Edition ${Number(i.edition_number)} / ${Number(i.edition_total)}`:(i.edition_total?`Limited edition · ${Number(i.edition_total)} pieces`:"Zyra collection piece");
+   return `<article class="zyra-passport-collection-card">${i.image_url?`<img src="${zyraPassportEscape(i.image_url)}" alt="${zyraPassportEscape(i.product_name)}" loading="lazy">`:''}<strong>${zyraPassportEscape(i.product_name||"Zyra product")}</strong><div class="zyra-passport-meta">${zyraPassportEscape(i.collection_name||"Zyra Collection")}<br>${zyraPassportEscape(edition)}<br>Order ${zyraPassportEscape(i.order_number||"")}<br>${money(i.unit_price)}</div></article>`;
+  }).join("")}</div>`:'<p class="review-note">No purchased products are currently marked Passport Eligible. Your qualifying order still keeps your passport active. Zyra may add eligible products to your collection later.</p>';
+  const orderTrailHtml=orders.length?orders.map(o=>`<article class="zyra-passport-stamp"><span>${zyraPassportEscape(o.order_number||"Order")}</span><strong>${money(o.eligible_value)} eligible value</strong><small>${o.order_date?new Date(o.order_date).toLocaleDateString("en-LK"):""}</small><small>${zyraPassportEscape(o.order_status||"Confirmed")}</small><small>${(Array.isArray(o.items)?o.items.length:0)} passport collection piece(s)</small></article>`).join(""):'<p class="review-note">No qualifying orders found.</p>';
+  const stampHtml=stamps.length?stamps.map((x,i)=>`<article class="zyra-passport-stamp"><span>ZYRA · ${String(i+1).padStart(2,"0")}</span><strong>${zyraPassportEscape(x.stamp_label||"Verified order")}</strong><small>${zyraPassportEscape(x.order_number||"")}</small><small>${x.created_at?new Date(x.created_at).toLocaleDateString("en-LK"):""}</small></article>`).join(""):'<p class="review-note">Your verified order stamps will appear here.</p>';
+  const awardHtml=stampAwards.length?stampAwards.map(x=>`<article class="zyra-passport-stamp">${x.image_url?`<img src="${zyraPassportEscape(x.image_url)}" alt="${zyraPassportEscape(x.title)}" loading="lazy" style="width:100%;height:90px;object-fit:contain">`:''}<strong>${zyraPassportEscape(x.title||"Special Edition")}</strong><small>${zyraPassportEscape(x.note||"")}</small><small>${x.awarded_at?new Date(x.awarded_at).toLocaleDateString("en-LK"):""}</small></article>`).join(""):'<p class="review-note">Special edition stamps will appear here when Admin issues them.</p>';
+  const benefitHtml=campaignBenefits.length?campaignBenefits.map(x=>`<article class="zyra-digital-tile"><strong>${zyraPassportEscape(x.title||"Zyra Privilege")}</strong><p class="review-note">${zyraPassportEscape(x.description||"")}</p><small class="zyra-passport-meta">${zyraPassportEscape(String(x.campaign_type||"").replaceAll("_"," "))}${x.ends_at?" · Valid until "+new Date(x.ends_at).toLocaleDateString("en-LK"):""}</small></article>`).join(""):'<p class="review-note">Birthday privileges and campaigns will appear here after Admin assigns them.</p>';
+  const certificateHtml=certs.length?certs.map(c=>`<article class="zyra-digital-tile"><strong>${zyraPassportEscape(c.title||"Zyra Order Certificate")}</strong><div class="zyra-digital-code">${zyraPassportEscape(c.certificate_code)}</div><p class="review-note">Order ${zyraPassportEscape(c.order_number||"")} · ${c.issued_at?new Date(c.issued_at).toLocaleDateString("en-LK"):""}</p><div class="zyra-digital-actions"><button type="button" onclick="downloadZyraCertificate('${zyraPassportEscape(c.certificate_code)}','${zyraPassportEscape(c.order_number||"")}')">DOWNLOAD CERTIFICATE</button></div></article>`).join(""):'<p class="review-note">Digital certificates will appear here when issued by Zyra.</p>';
+  const collectorHtml=cards.length?cards.map(c=>`<article class="zyra-digital-tile"><strong>${zyraPassportEscape(c.title)}</strong><p class="review-note">${zyraPassportEscape(c.description||"")}</p><div class="zyra-digital-code">${zyraPassportEscape(c.card_code)}</div><div class="zyra-digital-actions"><button type="button" onclick="downloadZyraCollectorCard('${zyraPassportEscape(c.card_code)}','${zyraPassportEscape(c.title)}','${zyraPassportEscape(c.description||"")}')">SAVE COLLECTOR CARD</button></div></article>`).join(""):'<p class="review-note">Collector cards will appear here when approved and issued by Zyra.</p>';
+  const achievementHtml=achievements.length?achievements.map(x=>`<article class="zyra-digital-tile"><strong>${zyraPassportEscape(x.title||x.achievement_key||"Zyra achievement")}</strong><p class="review-note">${zyraPassportEscape(x.description||"")}</p></article>`).join(""):'<p class="review-note">Achievements will appear here when issued.</p>';
+  const inner=`<div class="zyra-passport-stage" id="zyraAnimatedPassport" data-spread-index="0">
+   <button class="zyra-passport-cover" type="button" onclick="openZyraAnimatedPassport()"><span class="cover-brand">ZYRA.LK</span><span class="seal">Z</span><span class="cover-title">DIGITAL<br>COLLECTOR PASSPORT</span><span class="cover-hint">Tap to open · Your Zyra story</span></button>
+   <div class="zyra-passport-pages">
+    <div class="topline" style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin:2px 4px 14px"><div class="zyra-passport-overline">ZYRA.LK · DIGITAL COLLECTOR PASSPORT</div><button class="zyra-passport-close" type="button" onclick="closeZyraAnimatedPassport()">CLOSE PASSPORT</button></div>
+    <section class="zyra-passport-spread" data-passport-spread="0">
+     <article class="zyra-passport-leaf left"><div class="zyra-passport-overline">Page 01 · Member identity</div><h3>Your Zyra Passport</h3><p>Welcome, <strong>${zyraPassportEscape(row.customer_name||"Zyra customer")}</strong>.</p><div class="zyra-passport-profile-code">${zyraPassportEscape(row.passport_code)}</div><p><strong>${Number(row.stamp_count||orders.length)}</strong> eligible order stamp(s)</p><p>Passport status: <strong>${zyraPassportEscape(row.status||"active")}</strong></p><div class="zyra-passport-badges">${badges.length?badges.map(x=>`<span class="zyra-passport-badge">${zyraPassportEscape(x)}</span>`).join(""):'<span class="zyra-passport-badge">YOUR ZYRA COLLECTION</span>'}</div><p class="review-note">A qualifying verified order has opened your passport. Each product appears in the collection only when Zyra has marked that product Passport Eligible.</p></article>
+     <article class="zyra-passport-leaf right"><div class="zyra-passport-overline">Page 02 · Product collection</div><h3>Your Collected Pieces</h3>${collectionHtml}</article>
+    </section>
+    <section class="zyra-passport-spread" data-passport-spread="1" hidden>
+     <article class="zyra-passport-leaf left"><div class="zyra-passport-overline">Page 03 · Purchase record</div><h3>Your Eligible Orders</h3><p class="review-note">Each entry is a verified, non-cancelled order with at least LKR 5,000 eligible product value. Delivery and gift-card-funded amounts are excluded.</p><div class="zyra-passport-stamp-grid">${orderTrailHtml}</div></article>
+     <article class="zyra-passport-leaf right"><div class="zyra-passport-overline">Page 04 · Official stamps</div><h3>Your Order Stamps</h3><div class="zyra-passport-stamp-grid">${stampHtml}</div></article>
+    </section>
+    <section class="zyra-passport-spread" data-passport-spread="2" hidden>
+     <article class="zyra-passport-leaf left"><div class="zyra-passport-overline">Page 05 · Recognition</div><h3>Special Edition Stamps</h3><div class="zyra-passport-stamp-grid">${awardHtml}</div></article>
+     <article class="zyra-passport-leaf right"><div class="zyra-passport-overline">Page 06 · Member privileges</div><h3>Campaigns & Birthday Benefits</h3><div class="zyra-digital-grid">${benefitHtml}</div></article>
+    </section>
+    <section class="zyra-passport-spread" data-passport-spread="3" hidden>
+     <article class="zyra-passport-leaf left"><div class="zyra-passport-overline">Page 07 · Certificates</div><h3>Your Digital Certificates</h3><div class="zyra-digital-grid">${certificateHtml}</div></article>
+     <article class="zyra-passport-leaf right"><div class="zyra-passport-overline">Page 08 · Collector archive</div><h3>Collector Cards</h3><div class="zyra-digital-grid">${collectorHtml}</div><h4>Your Achievements</h4><div class="zyra-digital-grid">${achievementHtml}</div></article>
+    </section>
+    <div class="zyra-passport-page-nav"><button type="button" id="zyraPassportPrevious" onclick="changeZyraPassportSpread(-1)" disabled>← PREVIOUS</button><span class="zyra-passport-page-count" id="zyraPassportPageCount">SPREAD 1 OF 4</span><button type="button" id="zyraPassportNext" onclick="changeZyraPassportSpread(1)">NEXT →</button></div>
+    <div style="display:flex;justify-content:center;margin-top:10px"><button class="btn" type="button" onclick="downloadZyraPassportBooklet()">PRINT / SAVE DIGITAL PASSPORT</button></div>
+   </div>
+  </div>`;
   box.innerHTML=inner;
  }catch(error){console.error("Zyra passport lookup failed:",error);box.textContent="Passport could not be opened: "+(error?.message||String(error));}
  finally{button.disabled=false;button.textContent="OPEN MY PASSPORT";}
 }
-function openZyraAnimatedPassport(){document.getElementById("zyraAnimatedPassport")?.classList.add("is-open");}
+function updateZyraPassportSpread(){const stage=document.getElementById("zyraAnimatedPassport");if(!stage)return;const spreads=[...stage.querySelectorAll("[data-passport-spread]")],index=Math.max(0,Math.min(spreads.length-1,Number(stage.dataset.spreadIndex||0)));spreads.forEach((spread,i)=>spread.hidden=i!==index);const previous=stage.querySelector("#zyraPassportPrevious"),next=stage.querySelector("#zyraPassportNext"),count=stage.querySelector("#zyraPassportPageCount");if(previous)previous.disabled=index===0;if(next)next.disabled=index===spreads.length-1;if(count)count.textContent=`SPREAD ${index+1} OF ${spreads.length}`;}
+function changeZyraPassportSpread(direction){const stage=document.getElementById("zyraAnimatedPassport");if(!stage)return;const spreads=[...stage.querySelectorAll("[data-passport-spread]")],current=Number(stage.dataset.spreadIndex||0),next=Math.max(0,Math.min(spreads.length-1,current+Number(direction||0)));if(next===current)return;stage.dataset.spreadIndex=String(next);updateZyraPassportSpread();const active=spreads[next];active.classList.remove("turn-next","turn-prev");void active.offsetWidth;active.classList.add(direction>0?"turn-next":"turn-prev");}
+function openZyraAnimatedPassport(){const stage=document.getElementById("zyraAnimatedPassport");if(!stage)return;stage.dataset.spreadIndex="0";updateZyraPassportSpread();stage.classList.add("is-open");}
 function closeZyraAnimatedPassport(){document.getElementById("zyraAnimatedPassport")?.classList.remove("is-open");}
 
-function downloadZyraPassportBooklet(){const box=document.querySelector("#zyraCustomerPassportResult .zyra-passport-pages");if(!box){alert("Open your passport before saving it.");return;}const w=window.open("","_blank");if(!w){alert("Please allow pop-ups to save your digital passport.");return;}w.document.open();w.document.write(`<!doctype html><html><head><title>Zyra Digital Passport</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:Georgia,serif;background:#faf7f2;color:#292522;padding:28px}.zyra-passport-booklet{max-width:800px;margin:auto;background:#fff;border:1px solid #842d40;padding:35px}.eyebrow{letter-spacing:3px;color:#842d40;font:11px Arial}.zyra-passport-badges,.zyra-passport-stamp-grid,.zyra-digital-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.zyra-passport-stamp,.zyra-digital-tile{border:1px solid #d8c7c0;padding:14px;margin:5px 0}.zyra-passport-stamp span,.zyra-passport-stamp small{display:block;font:10px Arial;letter-spacing:1px;color:#82766f}.zyra-passport-stamp strong{display:block;margin:10px 0;color:#842d40}.zyra-passport-badge{display:inline-block;border:1px solid #842d40;padding:7px;margin:4px;color:#842d40}.zyra-digital-actions,button{display:none!important}h4{color:#842d40;margin-top:25px}@media print{body{padding:0}.zyra-passport-booklet{border:0}}</style></head><body>${box.outerHTML}<script>window.onload=()=>window.print()<\\/script></body></html>`);w.document.close();}
+function downloadZyraPassportBooklet(){const box=document.querySelector("#zyraCustomerPassportResult .zyra-passport-pages");if(!box){alert("Open your passport before saving it.");return;}const w=window.open("","_blank");if(!w){alert("Please allow pop-ups to save your digital passport.");return;}w.document.open();w.document.write(`<!doctype html><html><head><title>Zyra Digital Passport</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:Georgia,serif;background:#faf7f2;color:#292522;padding:28px}.zyra-passport-booklet{max-width:800px;margin:auto;background:#fff;border:1px solid #842d40;padding:35px}.eyebrow{letter-spacing:3px;color:#842d40;font:11px Arial}.zyra-passport-badges,.zyra-passport-stamp-grid,.zyra-digital-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.zyra-passport-stamp,.zyra-digital-tile{border:1px solid #d8c7c0;padding:14px;margin:5px 0}.zyra-passport-stamp span,.zyra-passport-stamp small{display:block;font:10px Arial;letter-spacing:1px;color:#82766f}.zyra-passport-stamp strong{display:block;margin:10px 0;color:#842d40}.zyra-passport-badge{display:inline-block;border:1px solid #842d40;padding:7px;margin:4px;color:#842d40}.zyra-digital-actions,button,.zyra-passport-page-nav{display:none!important}.zyra-passport-spread[hidden]{display:grid!important}h4{color:#842d40;margin-top:25px}@media print{body{padding:0}.zyra-passport-booklet{border:0}}</style></head><body>${box.outerHTML}<script>window.onload=()=>window.print()<\\/script></body></html>`);w.document.close();}
 zyraPassportInitForms();
 function zyraDigitalDownload(filename,html){const w=window.open("","_blank");if(!w){alert("Please allow pop-ups to open your digital Zyra card.");return;}w.document.open();w.document.write(html);w.document.close();setTimeout(()=>{try{w.print();}catch(e){}},250);}
 function downloadZyraCertificate(code,order){zyraDigitalDownload("zyra-certificate",`<!doctype html><html><head><title>Zyra Digital Certificate</title><style>body{font-family:Georgia,serif;background:#faf7f2;color:#292522;text-align:center;padding:45px}.sheet{max-width:700px;margin:30px auto;border:1px solid #842d40;padding:55px;background:#fff}.brand{font-size:25px;letter-spacing:5px;color:#842d40}.line{border-top:1px solid #842d40;margin:28px auto;width:70%}.code{font:13px monospace;color:#82766f}</style></head><body><div class="sheet"><div class="brand">ZYRA.LK</div><p style="letter-spacing:3px;font:11px Arial">DIGITAL COLLECTOR CERTIFICATE</p><h1 style="font-size:38px;color:#842d40">A Zyra Moment</h1><p>This certificate recognises a verified order from the Zyra collection.</p><div class="line"></div><p>Order reference: ${order}</p><p class="code">${code}</p><p style="margin-top:45px;font:11px Arial;letter-spacing:2px">ISSUED BY ZYRA.LK</p></div><script>window.onload=()=>window.print()<\/script></body></html>`);}
