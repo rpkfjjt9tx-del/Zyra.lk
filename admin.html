@@ -984,26 +984,25 @@ function renderAdminCustomerTrackingPreview(order,track,container){
 }
 function createField(label,node){const wrap=document.createElement("div"),l=document.createElement("label");wrap.className="field";l.textContent=label;wrap.append(l,node);return wrap;}
 async function saveCustomerTrackingStage(storeOrderId,stage,location,note,button){
- button.disabled=true;const old=button.textContent;button.textContent="UPDATING CUSTOMER TRACKING...";
+ button.disabled=true;const old=button.textContent;button.textContent="PUBLISHING TO CUSTOMER TRACKING...";
  try{
   const stageDef=ZYRA_CUSTOMER_TRACKING_STAGES.find(x=>x.value===stage);if(!stageDef)throw new Error("Choose a valid customer tracking stage.");
-  const order=orderCache.find(x=>x.id===storeOrderId);if(!order)throw new Error("The order could not be found. Refresh the order list and try again.");
-  let {data:tracking,error:lookupError}=await sb.from("zyra_orders").select("id,tracking_id,store_order_id").eq("store_order_id",storeOrderId).maybeSingle();
-  if(lookupError)throw new Error("Could not find the order tracking record: "+lookupError.message);
-  const trackingId=tracking?.tracking_id||("ZYRA-"+String(storeOrderId).replace(/-/g,"").slice(0,8).toUpperCase());
-  if(!tracking){
-   const created=await sb.from("zyra_orders").insert({store_order_id:storeOrderId,tracking_id:trackingId,customer_name:order.customer_name||"Customer",courier:"Not assigned",status:"Not dispatched",location:null,note:null,updated_at:new Date().toISOString()}).select("id,tracking_id,store_order_id").single();
-   if(created.error)throw new Error("Could not create the tracking record: "+created.error.message);
-   tracking=created.data;
-  }
-  if(!tracking?.id)throw new Error("Supabase did not return the tracking record ID.");
-  const event=await sb.from("zyra_tracking_events").insert({order_id:tracking.id,tracking_id:tracking.tracking_id||trackingId,status:stage,location:String(location||"").trim()||null,note:String(note||"").trim()||("Customer tracking updated to: "+stageDef.label)}).select("id");
-  if(event.error)throw new Error("The stage could not be published to customer tracking: "+event.error.message);
+  if(!orderCache.some(x=>x.id===storeOrderId))throw new Error("The order could not be found. Refresh the order list and try again.");
+  const {data,error}=await sb.rpc("admin_publish_zyra_tracking_update",{
+   p_store_order_id:storeOrderId,
+   p_stage:stage,
+   p_location:String(location||"").trim()||null,
+   p_note:String(note||"").trim()||null
+  });
+  if(error)throw new Error(error.message||"Supabase could not publish the tracking event.");
+  const result=Array.isArray(data)?data[0]:data;
+  if(!result?.success||!result?.tracking_id)throw new Error("Supabase did not confirm the tracking update.");
   await loadOrders();
-  alert(stageDef.label+" saved. The customer will see this stage when they track their order.");
+  alert(stageDef.label+" published successfully. Customer tracking now accepts Order Number or Tracking ID: "+result.tracking_id);
  }catch(error){alert("Customer tracking update failed: "+(error?.message||String(error)));}
  finally{button.disabled=false;button.textContent=old;}
 }
+
 function renderOrders(orders){
  const root=el("ordersList");root.replaceChildren();if(!orders.length){root.textContent="No store orders have been placed yet.";return;}
  orders.forEach(order=>{
