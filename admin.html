@@ -550,25 +550,20 @@ function renderOrdersLegacy(orders){const root=el("ordersList");root.replaceChil
 function makeInput(label,value){const wrap=document.createElement("div");wrap.className="field";const l=document.createElement("label");l.textContent=label;const input=document.createElement("input");input.value=value||"";input.placeholder=label;wrap.append(l,input);return {wrap,input};}
 function makeSelect(label,values,value){const wrap=document.createElement("div");wrap.className="field";const l=document.createElement("label");l.textContent=label;const input=document.createElement("select");values.forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;input.append(o);});input.value=value||values[0];wrap.append(l,input);return {wrap,input};}
 async function deleteOrder(id,displayName,button){
- if(!confirm("Delete order "+displayName+" permanently? This will delete its order items and courier record too. This action cannot be undone."))return;
+ if(!confirm("Permanently delete order "+displayName+"? Supabase will automatically remove order items, passport stamps, collection entries and other records configured with ON DELETE CASCADE. Records configured with ON DELETE SET NULL, such as gift-card transactions and expenses, will be retained without the order link. This cannot be undone."))return;
  button.disabled=true;const old=button.textContent;button.textContent="DELETING...";
  try{
-  // Keep the existing courier relationship and use the confirmed order_id
-  // foreign key for store_order_items.
-  const {error:courierError}=await sb.from("zyra_orders").delete().eq("store_order_id",id);
-  if(courierError)throw new Error("Could not remove courier record: "+courierError.message);
-
-  const {error:itemError}=await sb.from("store_order_items").delete().eq("order_id",id);
-  if(itemError)throw new Error("Could not remove order items: "+itemError.message);
-
-  const {data,error}=await sb.from("store_orders").delete().eq("id",id).select("id");
+  // Delete the parent order only. The confirmed foreign keys on the database
+  // handle dependent rows. Avoid separate child deletes that can fail under RLS
+  // and leave a partially deleted order.
+  const {data,error}=await sb.from("store_orders").delete().eq("id",id).select("id,order_number");
   if(error)throw error;
-  if(!data||!data.length)throw new Error("No order was deleted. Check the admin DELETE policy on store_orders, store_order_items and zyra_orders.");
+  if(!data||!data.length)throw new Error("No order was deleted. The admin session may not pass is_zyra_admin(), or the order may no longer exist.");
 
   alert("Order deleted successfully.");
   await loadOrders();
  }catch(e){
-  alert("Order deletion failed: "+e.message+"\nCheck the Supabase DELETE permissions for the related tables.");
+  alert("Order deletion failed: "+(e?.message||String(e))+"\nNo separate child records were manually deleted. Please share this complete error message to identify the database rule that blocked deletion.");
   await loadOrders().catch(()=>{});
  }finally{
   button.disabled=false;
