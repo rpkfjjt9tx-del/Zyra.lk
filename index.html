@@ -437,7 +437,7 @@ function isPhoneCaseName(name){return /\b(phone|mobile|iphone)\s+cases?\b/i.test
 function isPhoneCaseProduct(product){const p=product&&typeof product==="object"?product:{};return isPhoneCaseName(p.name||product)||isPhoneCaseName(p.category)||isPhoneCaseName(p.product_type);}
 // Customer-facing customisation is controlled only by the saved admin settings.
 function phoneModelSelectionEnabled(p){return p?.customization_options?.phone_enabled===true;}
-function textPhotoCustomisationEnabled(p){const opts=p?.customization_options||{};if(Object.prototype.hasOwnProperty.call(opts,"admin_customisation_enabled"))return opts.admin_customisation_enabled===true;return p?.is_customisable===true;}
+function textPhotoCustomisationEnabled(p){const opts=p?.customization_options||{};return p?.is_customisable===true&&opts.admin_customisation_enabled!==false;}
 function normaliseCustomType(p){if(!textPhotoCustomisationEnabled(p))return "none";const t=String(p?.customization_type||"").toLowerCase().trim();if(["text","photo","text_photo"].includes(t))return t;return "none";}
 function productPhotoCount(p){const raw=Number(p?.customization_photo_count||0);return Number.isFinite(raw)&&raw>0?Math.min(20,Math.floor(raw)):0;}
 function isPhotoProduct(product){const p=typeof product==="object"?product:products.find(x=>String(x.name||"")===String(product||""));return !!p&&textPhotoCustomisationEnabled(p)&&productPhotoCount(p)>0;}
