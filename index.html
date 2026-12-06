@@ -319,19 +319,9 @@ header{padding:13px clamp(16px,4vw,64px);gap:24px;box-shadow:0 5px 24px #2925220
 @media(max-width:420px){.zyra-passport-collection-grid{grid-template-columns:1fr}.zyra-passport-page-nav button{padding:9px 11px;font-size:10px}}
 @media print{.zyra-passport-page-nav,.zyra-passport-cover,.zyra-passport-close{display:none!important}.zyra-passport-spread[hidden]{display:grid!important;break-after:page}.zyra-passport-spread{min-height:0;break-inside:avoid}.zyra-passport-pages{display:block!important;box-shadow:none;border:0}.zyra-passport-leaf{padding:20px}}
 
-
-/* ZYRA CUSTOMER FORM VISIBILITY FIX */
-.zyra-passport-application-form{display:block!important;visibility:visible!important}
-.zyra-passport-submit,.zyra-passport-card .checkout-button,
-#communityReviewForm .checkout-button{display:block!important;visibility:visible!important;opacity:1!important;min-height:44px}
-#communityReviewForm{display:block!important;visibility:visible!important}
-#communityReviewForm .review-field{display:block}
-#communityReviewForm textarea{min-height:120px}
-#approvedReviews{display:block;min-height:36px}
-
 </style></head>
 <body>
-<header><a class="brand" href="#home" style="text-decoration:none"><img src="ZYRA-LOGO.PNG" alt="Zyra.lk" onerror="this.style.display='none';const fallback=document.createElement('span');fallback.className='brand-fallback';fallback.textContent='ZYRA.LK';this.parentElement.appendChild(fallback)"></a><nav class="nav"><a href="#home">HOME</a><a href="#products">SHOP</a><a href="#custom">CUSTOMISE</a><a href="#jewellery-care">CARE GUIDE</a><a href="#delivery">DELIVERY</a><a href="#tracking">TRACK ORDER</a><a href="#customer-reviews">REVIEWS</a><a href="#zyra-exclusives">CURATED STORE</a><a href="#zyra-passport">ZYRA PASSPORT</a><a href="#zyra-passport">MEMBERSHIP</a><a href="#zyra-gift-cards">GIFT CARDS</a><button class="cart-button" onclick="openCart()">BAG (<span id="cartCount">0</span>)</button></nav></header>
+<header><a class="brand" href="#home" style="text-decoration:none"><img src="ZYRA-LOGO.PNG" alt="Zyra.lk" onerror="this.style.display='none';const fallback=document.createElement('span');fallback.className='brand-fallback';fallback.textContent='ZYRA.LK';this.parentElement.appendChild(fallback)"></a><nav class="nav"><a href="#home">HOME</a><a href="#products">SHOP</a><a href="#custom">CUSTOMISE</a><a href="#jewellery-care">CARE GUIDE</a><a href="#delivery">DELIVERY</a><a href="#tracking">TRACK ORDER</a><a href="#customer-reviews">REVIEWS</a><a href="#zyra-exclusives">EXCLUSIVES</a><a href="#zyra-passport">MY ZYRA</a><button class="cart-button" onclick="openCart()">BAG (<span id="cartCount">0</span>)</button></nav></header>
 <section class="hero" id="home"><div class="hero-copy"><div class="eyebrow">ZYRA.LK · THE COLLECTION</div><h1>Jewellery,<br>made personal.</h1><p>Discover thoughtfully selected jewellery and personalised pieces, designed to make everyday moments feel special.</p><a class="btn" href="#products" style="text-decoration:none">EXPLORE COLLECTION</a></div></section>
 <section class="section" id="products"><h2 class="section-title">Our Collection</h2><p class="section-subtitle">Thoughtfully selected pieces, exclusively for you.</p><div class="toolbar"><input type="search" id="searchInput" placeholder="Search products..." oninput="filterProducts()"><select id="categoryFilter" onchange="filterProducts()"><option value="">All Collections</option></select><div class="product-toolbar-actions"><button type="button" class="wishlist-filter" id="wishlistFilterBtn" aria-pressed="false" onclick="toggleWishlistFilter()">♡ MY WISHLIST (<span id="wishlistCount">0</span>)</button></div></div><div class="products" id="productList" aria-live="polite" aria-busy="true"><div class="empty">Loading collection...</div></div></section>
 <section class="recently-viewed" id="recentlyViewedSection"><h3>Recently Viewed</h3><p>Your recently explored pieces, all in one place.</p><div class="recent-items" id="recentlyViewedItems"><div class="recent-empty">Products you view will appear here.</div></div></section>
@@ -340,13 +330,13 @@ header{padding:13px clamp(16px,4vw,64px);gap:24px;box-shadow:0 5px 24px #2925220
 <section class="delivery-section" id="delivery"><h2 class="section-title">Delivery, Made Simple</h2><p class="section-subtitle">Islandwide delivery across Sri Lanka. Your delivery fee is calculated at checkout.</p><div class="delivery-grid"><div class="delivery-card"><h3>Colombo 1–15</h3><p>LKR 350 delivery fee</p></div><div class="delivery-card"><h3>Colombo Suburbs</h3><p>LKR 400 delivery fee</p></div><div class="delivery-card"><h3>Other Districts</h3><p>LKR 450 delivery fee</p></div></div><p class="fine" style="margin-top:18px">Please enter your correct town, district and postal code. For towns not recognised by the quick-fill list, you can enter the details manually.</p></section>
 <section class="section" id="tracking"><h2 class="section-title">Track Your Delivery</h2><p class="section-subtitle">Enter the Order Number from your confirmation or the Tracking ID provided by Zyra to view your order journey and latest updates.</p><div class="tracking"><input id="trackingId" placeholder="Enter Order Number or Tracking ID" aria-label="Order Number or Tracking ID"><button class="btn" id="trackButton" type="button" style="width:100%" onclick="trackDelivery()">TRACK ORDER</button><div id="trackingResult" class="tracking-result" aria-live="polite" hidden></div></div></section>
 
-<section class="section" id="customer-reviews"><h2 class="section-title">The Zyra Experience</h2><p class="section-subtitle">Share your experience with the Zyra community.</p><div class="review-shell"><div id="reviewSummary" class="review-summary">Customer experiences will appear here.</div><div id="approvedReviews" aria-live="polite"><p class="review-note">Approved customer reviews will appear here. You can submit your own review below.</p></div><div class="review-panel"><h3 style="font:24px Georgia,serif;color:#842d40;margin-top:0">Share your experience</h3><p class="review-note">Every review is checked by Zyra before it appears publicly. You do not need to verify an order.</p><form id="communityReviewForm"><div class="review-grid"><div class="review-field"><label for="communityReviewName">Your name *</label><input id="communityReviewName" required maxlength="60" placeholder="Name to display"></div><div class="review-field"><label for="communityReviewRating">Your rating *</label><select id="communityReviewRating" required><option value="5">★★★★★ — Loved it</option><option value="4">★★★★☆ — Very good</option><option value="3">★★★☆☆ — Good</option><option value="2">★★☆☆☆ — Could be better</option><option value="1">★☆☆☆☆ — Not satisfied</option></select></div></div><div class="review-field"><label for="communityReviewProduct">Product or experience (optional)</label><input id="communityReviewProduct" maxlength="160" placeholder="Product name or general Zyra experience"></div><div class="review-field"><label for="communityReviewText">Your feedback *</label><textarea id="communityReviewText" required minlength="10" maxlength="1200" placeholder="Tell us about your experience..."></textarea></div><div class="review-field"><label for="communityReviewPhotos">Add a photo (optional, up to 3 images)</label><input id="communityReviewPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple><small class="review-note">JPG, PNG or WEBP only. Maximum 3 MB per image.</small></div><button class="checkout-button" id="submitCommunityReviewBtn" type="submit">SUBMIT REVIEW</button><p id="communityReviewSubmitMessage" class="review-note" role="status" aria-live="polite"></p></form></div></div></section>
+<section class="section" id="customer-reviews"><h2 class="section-title">The Zyra Experience</h2><p class="section-subtitle">Share your experience with the Zyra community.</p><div class="review-shell"><div id="reviewSummary" class="review-summary">Customer experiences will appear here.</div><div id="approvedReviews" aria-live="polite"><p class="review-note">Loading customer experiences...</p></div><div class="review-panel"><h3 style="font:24px Georgia,serif;color:#842d40;margin-top:0">Share your experience</h3><p class="review-note">Every review is checked by Zyra before it appears publicly. You do not need to verify an order.</p><form id="communityReviewForm"><div class="review-grid"><div class="review-field"><label for="communityReviewName">Your name *</label><input id="communityReviewName" required maxlength="60" placeholder="Name to display"></div><div class="review-field"><label for="communityReviewRating">Your rating *</label><select id="communityReviewRating" required><option value="5">★★★★★ — Loved it</option><option value="4">★★★★☆ — Very good</option><option value="3">★★★☆☆ — Good</option><option value="2">★★☆☆☆ — Could be better</option><option value="1">★☆☆☆☆ — Not satisfied</option></select></div></div><div class="review-field"><label for="communityReviewProduct">Product or experience (optional)</label><input id="communityReviewProduct" maxlength="160" placeholder="Product name or general Zyra experience"></div><div class="review-field"><label for="communityReviewText">Your feedback *</label><textarea id="communityReviewText" required minlength="10" maxlength="1200" placeholder="Tell us about your experience..."></textarea></div><div class="review-field"><label for="communityReviewPhotos">Add a photo (optional, up to 3 images)</label><input id="communityReviewPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple><small class="review-note">JPG, PNG or WEBP only. Maximum 3 MB per image.</small></div><button class="checkout-button" id="submitCommunityReviewBtn" type="submit">SUBMIT REVIEW</button><p id="communityReviewSubmitMessage" class="review-note" role="status" aria-live="polite"></p></form></div></div></section>
 
 
 
 <section class="section" id="zyra-exclusives"><div class="eyebrow">THE ZYRA EDIT</div><h2 class="section-title">Exclusive Drops</h2><p class="section-subtitle">New releases, curated sets and stories from the collection.</p><div class="zyra-feature-grid" id="zyraDropsGrid"><p class="review-note">Loading upcoming drops...</p></div><h2 class="section-title" style="margin-top:42px">Curated Sets</h2><div class="zyra-feature-grid" id="zyraSetsGrid"><p class="review-note">Loading curated sets...</p></div><h2 class="section-title" style="margin-top:42px">Product Stories</h2><div class="zyra-feature-grid" id="zyraStoriesGrid"><p class="review-note">Loading product stories...</p></div></section>
 
-<section class="gift-card-section" id="zyra-gift-cards"><div class="gift-card-wrap"><div><div class="eyebrow">A LITTLE SOMETHING FROM ZYRA</div><h2 class="section-title" style="text-align:left">Digital Gift Cards</h2><p class="section-subtitle" style="text-align:left;margin-left:0">Send a little choice. Purchase a digital Zyra Gift Card, and after payment verification we will issue a unique code that can be redeemed at checkout.</p><div class="gift-card-art"><div class="wordmark">ZYRA.LK</div><div><div style="font-size:10px;letter-spacing:2px">A DIGITAL GIFT FOR YOU</div><div class="gift-value">A moment, made personal.</div><span class="gift-seal">Z</span></div><div style="font-size:10px;letter-spacing:2px;color:#f1dfb8">THE ZYRA GIFT CARD</div></div><div class="gift-card-balance"><strong>Already have a gift card?</strong><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><input id="giftCardBalanceCode" placeholder="Enter gift card code" maxlength="40" style="flex:1;min-width:170px;padding:10px;border:1px solid var(--line)"><button type="button" class="btn" onclick="checkZyraGiftCardBalance()">CHECK BALANCE</button></div><div id="giftCardBalanceResult" aria-live="polite"></div></div><div class="gift-card-balance"><strong>Track a gift-card request</strong><div style="display:grid;gap:8px;margin-top:8px"><input id="giftCardRequestNumber" placeholder="Gift-card request reference" maxlength="40" style="padding:10px;border:1px solid var(--line)"><input id="giftCardRequestPhone" placeholder="Purchaser mobile number (07XXXXXXXX)" maxlength="10" inputmode="numeric" style="padding:10px;border:1px solid var(--line)"><button type="button" class="btn" onclick="checkZyraGiftCardRequest()">CHECK REQUEST STATUS</button></div><div id="giftCardRequestResult" aria-live="polite"></div></div></div><div class="gift-card-form" id="zyraGiftCardIssueNotice"><h3 style="font:24px Georgia,serif;color:var(--wine);margin:0 0 15px">A Gift, Issued by Zyra</h3><p>Digital Gift Cards are issued directly by Zyra. If you have received a gift-card request reference from our team, use the request tracker to check its status. Once issued, enter your gift-card code above to check the available balance.</p><p class="fine">Gift-card creation, activation and issuance are managed by the Zyra admin team. Customer purchase requests are not accepted through this website.</p></div></div></section>
+<section class="gift-card-section" id="zyra-gift-cards"><div class="gift-card-wrap"><div><div class="eyebrow">A LITTLE SOMETHING FROM ZYRA</div><h2 class="section-title" style="text-align:left">Digital Gift Cards</h2><p class="section-subtitle" style="text-align:left;margin-left:0">Send a little choice. Purchase a digital Zyra Gift Card, and after payment verification we will issue a unique code that can be redeemed at checkout.</p><div class="gift-card-art"><div class="wordmark">ZYRA.LK</div><div><div style="font-size:10px;letter-spacing:2px">A DIGITAL GIFT FOR YOU</div><div class="gift-value">A moment, made personal.</div><span class="gift-seal">Z</span></div><div style="font-size:10px;letter-spacing:2px;color:#f1dfb8">THE ZYRA GIFT CARD</div></div><div class="gift-card-balance"><strong>Already have a gift card?</strong><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><input id="giftCardBalanceCode" placeholder="Enter gift card code" maxlength="40" style="flex:1;min-width:170px;padding:10px;border:1px solid var(--line)"><button type="button" class="btn" onclick="checkZyraGiftCardBalance()">CHECK BALANCE</button></div><div id="giftCardBalanceResult" aria-live="polite"></div></div><div class="gift-card-balance"><strong>Track a gift-card request</strong><div style="display:grid;gap:8px;margin-top:8px"><input id="giftCardRequestNumber" placeholder="Gift-card request reference" maxlength="40" style="padding:10px;border:1px solid var(--line)"><input id="giftCardRequestPhone" placeholder="Purchaser mobile number (07XXXXXXXX)" maxlength="10" inputmode="numeric" style="padding:10px;border:1px solid var(--line)"><button type="button" class="btn" onclick="checkZyraGiftCardRequest()">CHECK REQUEST STATUS</button></div><div id="giftCardRequestResult" aria-live="polite"></div></div></div><form class="gift-card-form" id="zyraGiftCardPurchaseForm"><h3 style="font:24px Georgia,serif;color:var(--wine);margin:0 0 15px">Purchase a Gift Card</h3><div class="field"><label>Gift card value *</label><input name="amount" type="number" min="1" max="1000000" step="1" required placeholder="Enter any amount in LKR"></div><div class="field"><label>Your name *</label><input name="purchaser_name" required maxlength="150"></div><div class="field"><label>Your mobile number *</label><input name="purchaser_phone" required maxlength="10" pattern="07[0-9]{8}" placeholder="07XXXXXXXX"></div><div class="field"><label>Recipient name *</label><input name="recipient_name" required maxlength="150"></div><div class="field"><label>Recipient email (optional)</label><input name="recipient_email" type="email" maxlength="254"></div><div class="field"><label>Gift message (optional)</label><textarea name="gift_message" maxlength="500"></textarea></div><div class="field"><label>Bank *</label><select name="selected_bank" id="giftCardBank" required><option value="">Select bank</option><option>Commercial Bank</option><option>Nations Trust Bank</option><option>Amana Bank PLC</option><option>HNB</option></select><div id="giftCardBankDetails" class="bank-box"></div></div><div class="field"><label>Transaction reference</label><input name="bank_reference" maxlength="120"></div><div class="field"><label>Payment slip *</label><input id="giftCardPaymentSlip" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required><small class="fine">JPG, PNG, WEBP or PDF · Maximum 5MB</small></div><button class="checkout-button" id="submitGiftCardPurchaseBtn" type="submit">SUBMIT GIFT CARD PURCHASE</button><p id="giftCardPurchaseMessage" class="message" role="status" aria-live="polite"></p><small class="fine">Your gift card is issued only after Zyra verifies the bank transfer. After admin approval, use your request reference and purchaser mobile number in the status checker to retrieve the gift-card number and remaining balance.</small></form></div></section>
 <section class="zyra-passport-section" id="zyra-passport">
  <div class="zyra-passport-wrap">
   <div class="zyra-passport-intro">
@@ -357,17 +347,17 @@ header{padding:13px clamp(16px,4vw,64px);gap:24px;box-shadow:0 5px 24px #2925220
    <p class="review-note">Birthday details are optional and collected separately so Zyra can review and provide birthday privileges. Only your birthday day and month are requested; your full date of birth is not needed.</p>
   </div>
   <div class="zyra-passport-card" style="margin-top:24px">
-   <div class="eyebrow">01 · APPLY FOR PASSPORT PRIVILEGES</div>
-   <p class="fine">Enter the order and checkout mobile number for your eligible purchase, then add your birthday details if you would like Zyra to review you for birthday privileges. Your details remain private.</p>
-   <form id="zyraPassportApplicationForm" class="zyra-passport-application-form">
+   <div class="eyebrow">01 · ADD BIRTHDAY DETAILS</div>
+   <p class="fine">Your passport is generated automatically from an eligible order. Submit your birthday details below to be considered for birthday privileges. Zyra will review the information before applying birthday benefits.</p>
+   <form id="zyraPassportBirthdayForm">
     <div class="form-group"><label for="zyraBirthdayOrder">Eligible order number *</label><input id="zyraBirthdayOrder" name="order_number" required maxlength="100" autocomplete="off" placeholder="Enter your eligible order number"></div>
     <div class="form-group"><label for="zyraBirthdayPhone">Checkout mobile number *</label><input id="zyraBirthdayPhone" name="phone" type="tel" required maxlength="10" minlength="10" pattern="07[0-9]{8}" inputmode="numeric" placeholder="07XXXXXXXX"></div>
     <div class="form-group"><label for="zyraBirthdayMonth">Birthday month *</label><select id="zyraBirthdayMonth" name="birth_month" required><option value="">Choose month</option><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select></div>
     <div class="form-group"><label for="zyraBirthdayDay">Birthday day *</label><input id="zyraBirthdayDay" name="birth_day" type="number" min="1" max="31" step="1" required placeholder="Day, e.g. 14"></div>
     <label class="fine" style="display:flex;gap:9px;align-items:flex-start"><input id="zyraPassportBirthdayConsent" type="checkbox" required style="width:auto;margin-top:3px"><span>I agree that Zyra may securely use my birthday month and day to review and provide birthday privileges and related customer benefits. My birthday will not be displayed publicly.</span></label>
-    <button class="checkout-button zyra-passport-submit" id="zyraPassportApplyBtn" type="submit">SUBMIT PASSPORT APPLICATION</button>
+    <button class="checkout-button" id="zyraPassportBirthdayBtn" type="submit">SUBMIT BIRTHDAY DETAILS</button>
    </form>
-   <div id="zyraPassportApplicationMessage" class="zyra-passport-result" hidden aria-live="polite"></div>
+   <div id="zyraPassportBirthdayMessage" class="zyra-passport-result" hidden aria-live="polite"></div>
    <div style="border-top:1px solid #eadfe0;margin:22px 0 16px"></div>
    <div class="eyebrow">02 · ACCESS YOUR DIGITAL PASSPORT</div>
    <form id="zyraPassportLookupForm">
@@ -435,16 +425,16 @@ const PHOTO_MAX_BYTES=5*1024*1024;
 function normalisePhoneCaseName(name){return String(name||"").toLowerCase().replace(/\bcustomised\b/g,"customized").replace(/[^a-z0-9]+/g," ").trim();}
 function isPhoneCaseName(name){return /\b(phone|mobile|iphone)\s+cases?\b/i.test(String(name||""));}
 function isPhoneCaseProduct(product){const p=product&&typeof product==="object"?product:{};return isPhoneCaseName(p.name||product)||isPhoneCaseName(p.category)||isPhoneCaseName(p.product_type);}
-// Customer-facing customisation is controlled only by the saved admin settings.
-function phoneModelSelectionEnabled(p){return p?.customization_options?.phone_enabled===true;}
-function textPhotoCustomisationEnabled(p){const opts=p?.customization_options||{};return p?.is_customisable===true&&opts.admin_customisation_enabled!==false;}
-function normaliseCustomType(p){if(!textPhotoCustomisationEnabled(p))return "none";const t=String(p?.customization_type||"").toLowerCase().trim();if(["text","photo","text_photo"].includes(t))return t;return "none";}
-function productPhotoCount(p){const raw=Number(p?.customization_photo_count||0);return Number.isFinite(raw)&&raw>0?Math.min(20,Math.floor(raw)):0;}
-function isPhotoProduct(product){const p=typeof product==="object"?product:products.find(x=>String(x.name||"")===String(product||""));return !!p&&textPhotoCustomisationEnabled(p)&&productPhotoCount(p)>0;}
-function photoCountFor(product){const p=typeof product==="object"?product:products.find(x=>String(x.name||"")===String(product||""));return p&&textPhotoCustomisationEnabled(p)?productPhotoCount(p):0;}
-function productTextFields(p){const raw=p?.customization_fields;let fields=[];if(Array.isArray(raw))fields=raw;else if(raw&&Array.isArray(raw.text_fields))fields=raw.text_fields;else if(raw&&Array.isArray(raw.fields))fields=raw.fields;return fields.map((f,i)=>typeof f==="string"?{key:"custom_field_"+(i+1),label:f,type:"text",required:true,max_length:120} :({...f,key:f.key||("custom_field_"+(i+1)),label:f.label||f.name||("Custom detail "+(i+1)),type:f.type||"text",required:f.required!==false,max_length:Number(f.max_length||120)}));}
-function productHasCustomisation(p){if(!p)return false;const phone=phoneModelSelectionEnabled(p);const textPhoto=textPhotoCustomisationEnabled(p)&&(normaliseCustomType(p)!=="none"||p.customization_required===true||productPhotoCount(p)>0||productTextFields(p).length>0);return phone||textPhoto;}
-function isCustomisableProduct(product,flag=false){const p=typeof product==="object"?product:products.find(x=>String(x.name||"")===String(product||""));return p?productHasCustomisation(p):!!flag;}
+function hasAdminPhoneCaseCustomisation(p){if(!isPhoneCaseProduct(p))return true;const opts=p?.customization_options||{};return opts.admin_customisation_enabled===true||productTextFields(p).length>0||productPhotoCount(p)>0;}
+function normaliseCustomType(p){if(isPhoneCaseProduct(p)&&!hasAdminPhoneCaseCustomisation(p))return "none";const t=String(p?.customization_type||"").toLowerCase().trim();if(["text","photo","text_photo"].includes(t))return t;if(p?.is_customisable===true)return "text";return "none";}
+function productPhotoCount(p){const name=typeof p==="object"?p?.name:p;const raw=Number(p?.customization_photo_count||0);if(raw>0)return Math.min(20,Math.floor(raw));const n=String(name||"").toLowerCase();if(n.includes("photo roll"))return 10;return legacyPhotoProduct(n)?1:0;}
+function legacyPhotoProduct(name){const n=String(name||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();return n.includes("photo roll")||n.includes("photo projection")||n.includes("engraved eye")||n.includes("eye engraved")||n.includes("i engraved")||n.includes("iron grade");}
+function isPhotoProduct(product){const p=typeof product==="object"?product:products.find(x=>String(x.name||"")===String(product||""));return p?productPhotoCount(p)>0:legacyPhotoProduct(product);}
+function photoCountFor(product){const p=typeof product==="object"?product:products.find(x=>String(x.name||"")===String(product||""));if(p)return productPhotoCount(p);const n=String(product||"").toLowerCase();return n.includes("photo roll")?10:(legacyPhotoProduct(n)?1:0);}
+function productTextFields(p){const raw=p?.customization_fields;let fields=[];if(Array.isArray(raw))fields=raw;else if(raw&&Array.isArray(raw.text_fields))fields=raw.text_fields;else if(raw&&Array.isArray(raw.fields))fields=raw.fields;return fields.map((f,i)=>typeof f==="string"?{key:"custom_field_"+(i+1),label:f,type:"text",required:true,max_length:120}:({...f,key:f.key||("custom_field_"+(i+1)),label:f.label||f.name||("Custom detail "+(i+1)),type:f.type||"text",required:f.required!==false,max_length:Number(f.max_length||120)}));}
+function productHasCustomisation(p){if(!p)return false;if(isPhoneCaseProduct(p)){if(!hasAdminPhoneCaseCustomisation(p))return false;return normaliseCustomType(p)!=="none"||p.customization_required===true||productPhotoCount(p)>0||productTextFields(p).length>0;}return normaliseCustomType(p)!=="none"||p.customization_required===true||productPhotoCount(p)>0||productTextFields(p).length>0||legacyPhotoProduct(p.name)||isLegacyNameCustomisable(p.name);}
+function isLegacyNameCustomisable(name){const n=String(name||"").toLowerCase();return /name necklace|name bracelet|couple name|infinity|customised ring|initial couple ring|engraved bracelet|engraving bracelet|engraved bangle/.test(n);}
+function isCustomisableProduct(product,flag=false){const p=typeof product==="object"?product:products.find(x=>String(x.name||"")===String(product||""));if(p)return productHasCustomisation(p);if(isPhoneCaseName(product))return !!flag;return !!flag||legacyPhotoProduct(product)||isLegacyNameCustomisable(product);}
 function updatePaymentOptions(){
   const select=$("paymentMethod");
   if(!select)return;
@@ -603,7 +593,7 @@ function renderProducts(items){
   if(p.product_badge&&p.product_badge!=="none"){const badge=document.createElement("span");badge.className="product-editorial-badge";badge.textContent=String(p.product_badge).replaceAll("_"," ");price.append(badge);}
   if(p.passport_eligible){const badge=document.createElement("span");badge.className="passport-eligible-tag";badge.textContent="Zyra Passport Collection";price.append(badge);}
   const b=document.createElement("button");b.className="add-button";b.textContent="ADD TO BAG";b.onclick=()=>addToCart(p.id);
-  info.append(h,d,price);if(isCustomisableProduct(p)){const c=document.createElement("p"),photoCount=textPhotoCustomisationEnabled(p)?productPhotoCount(p):0;c.textContent=photoCount>0?(p.customization_photo_required===false?"Photo upload optional":"Photo upload required"):(phoneModelSelectionEnabled(p)&&!textPhotoCustomisationEnabled(p)?"Select phone model":"Customisable");c.style.color="var(--wine)";info.append(c);}info.append(b);card.append(info);root.append(card);
+  info.append(h,d,price);if(isCustomisableProduct(p)){const c=document.createElement("p");c.textContent=productPhotoCount(p)>0?(p.customization_photo_required===false?"Photo upload optional":"Photo upload required"):"Customisable";c.style.color="var(--wine)";info.append(c);}info.append(b);card.append(info);root.append(card);
  });
  updateWishlistCount();renderRecentlyViewed();
 }
@@ -665,6 +655,7 @@ function photoUploadControl(unit,product,unitNumber){
   const input=document.createElement("input");input.type="file";input.accept="image/jpeg,image/png,image/webp";input.multiple=count>1;input.required=required;
   input.onchange=()=>{const files=Array.from(input.files||[]);if(files.length&&files.length!==count){alert("Please select exactly "+count+" photo(s) for piece "+unitNumber+".");input.value="";unit.photoFiles=[];return;}unit.photoFiles=files;refreshZyraPreview(unit._item||{},unit,previewHostFor(unit));};
   const help=document.createElement("div");help.className="photo-help";help.textContent="JPG, PNG or WEBP. Maximum 5MB per photo.";wrap.append(label,input,help);
+  if(String(product.name||"").toLowerCase().includes("photo roll")){const msg=document.createElement("input");msg.type="text";msg.maxLength=200;msg.placeholder="Birthday message (optional)";msg.value=unit.details.birthday_message||"";msg.style.cssText="width:100%;margin-top:10px;padding:10px;border:1px solid #ddd;border-radius:12px";msg.oninput=()=>unit.details.birthday_message=msg.value;wrap.append(msg);}
   return wrap;
 }
 function appendGenericProductFields(fields,item,unit){
@@ -681,8 +672,8 @@ function appendGenericProductFields(fields,item,unit){
 }
 function appendPhoneModelField(fields,item,unit){
   const p=item.product||{},opts=p.customization_options||{};
-  if(!phoneModelSelectionEnabled(p))return;
-  const phoneModels=Array.isArray(opts.phone_models)?opts.phone_models:[];
+  if(!(opts.phone_enabled===true||isPhoneCaseProduct(p)||isPhoneCaseName(item.name)))return;
+  const phoneModels=(Array.isArray(opts.phone_models)&&opts.phone_models.length)?opts.phone_models:ZYRA_IPHONE_MODELS;
   const wrap=document.createElement("div");wrap.className="wide";
   const label=document.createElement("label");label.textContent="Phone model *";label.style.cssText="display:block;font-size:12px;margin-bottom:5px;color:#6f5d55";
   const select=document.createElement("select");select.innerHTML='<option value="">Select phone model</option>'+phoneModels.map(m=>'<option value="'+escapeHtml(m)+'">'+escapeHtml(m)+'</option>').join("");
@@ -691,17 +682,26 @@ function appendPhoneModelField(fields,item,unit){
 }
 function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function appendUnitCustomisationFields(fields,item,unit,unitNumber){
-  const p=item.product||{},metadataFields=productTextFields(p),type=normaliseCustomType(p);unit._item=item;
-  if(phoneModelSelectionEnabled(p))appendPhoneModelField(fields,item,unit);
-  if(textPhotoCustomisationEnabled(p)){
-    if(metadataFields.length)appendGenericProductFields(fields,item,unit);
-    else if(type==="text"||type==="text_photo"){
-      const wrap=document.createElement("div");wrap.className="wide";
-      const label=document.createElement("label");label.textContent="Customisation details"+(p.customization_required===true?" *":"");
-      const input=document.createElement("textarea");input.placeholder="Enter the details requested for this product";input.maxLength=1000;input.value=unit.details.instructions||"";input.required=p.customization_required===true;input.oninput=()=>{unit.details.instructions=input.value;refreshZyraPreview(item,unit,previewHostFor(unit));};wrap.append(label,input);fields.append(wrap);
+  const p=item.product||{},n=item.name.toLowerCase(),metadataFields=productTextFields(p),hasMetadata=metadataFields.length>0;unit._item=item;
+  if(hasMetadata||p.customization_options?.phone_enabled||isPhoneCaseProduct(p)||isPhoneCaseName(item.name)){
+    appendPhoneModelField(fields,item,unit);
+    if(hasMetadata)appendGenericProductFields(fields,item,unit);
+    else if(isPhoneCaseProduct(p)||isPhoneCaseName(item.name)){
+      const type=normaliseCustomType(p);
+      if(type==="text"||type==="text_photo"){const generalField=customField(unit,"instructions","Customisation details","Enter details — max 200 characters",200,true);const input=generalField.querySelector("input");if(input)input.required=p.customization_required===true;fields.append(generalField);}
     }
-    const photoControl=photoUploadControl(unit,p,unitNumber);if(photoControl)fields.append(photoControl);
   }
+  else if(n.includes("initial couple ring")){fields.append(customField(unit,"first_box_initial","First box initial","First box — 1 character",1),customField(unit,"second_box_initial","Second box initial","Second box — 1 character",1));}
+  else if(n.includes("customised ring")){fields.append(customField(unit,"name","Ring name","Enter name — max 6 characters",6,true));}
+  else if(n.includes("double layered name necklace")){fields.append(customField(unit,"first_layer_name","First layer name","First layer — max 8 characters",8),customField(unit,"second_layer_name","Second layer name","Second layer — max 8 characters",8));}
+  else if(n.includes("name necklace with bst")||n.includes("name necklace with birthstone")||n.includes("name necklace with birth stone")){fields.append(customField(unit,"name","Name","Name — max 12 characters",12,true));const wrap=document.createElement("div");wrap.className="wide";const sel=document.createElement("select");sel.setAttribute("aria-label","Birthstone month");sel.innerHTML='<option value="">Select birthstone month</option>'+["January","February","March","April","May","June","July","August","September","October","November","December"].map(m=>`<option value="${m}">${m}</option>`).join("");sel.value=unit.details.birthstone_month||"";sel.onchange=()=>unit.details.birthstone_month=sel.value;wrap.append(sel);fields.append(wrap);}
+  else if(n.includes("name necklace with design")||n.includes("infinity")){fields.append(customField(unit,"name_one","First name","First name — max 6 characters",6),customField(unit,"name_two","Second name","Second name — max 6 characters",6),customField(unit,"special_date","Special date","DDMMYY — 6 digits",6,true));}
+  else if(n.includes("couple name necklace")){fields.append(customField(unit,"first_name","First name","First name — max 6 characters",6),customField(unit,"second_name","Second name","Second name — max 6 characters",6));}
+  else if(n.includes("name bracelet & necklace combo")||n.includes("name bracelet and necklace combo")){fields.append(customField(unit,"bracelet_name","Bracelet name","Bracelet name — max 8 characters",8),customField(unit,"necklace_name","Necklace name","Necklace name — max 8 characters",8));}
+  else if(n.includes("engraved bracelet")||n.includes("engraving bracelet")||n.includes("engraved bangle")){fields.append(customField(unit,"engraving_text","Engraving text","Enter the exact text to engrave",100,true));}
+  else if(n.includes("name necklace")||n.includes("name bracelet")){fields.append(customField(unit,"name","Name to customise","Enter name — max 8 characters",8,true));}
+  else if(!productTextFields(p).length&&normaliseCustomType(p)!=="photo"){const text=document.createElement("textarea");text.className="wide";text.placeholder="Enter customisation details";text.value=unit.details.instructions||"";text.maxLength=1000;text.oninput=()=>unit.details.instructions=text.value;fields.append(text);}
+  const photoControl=photoUploadControl(unit,p.name?p:{...p,name:item.name},unitNumber);if(photoControl)fields.append(photoControl);
 }
 function renderCart(){
   // Refresh prices from the latest catalogue before showing the bag. The SQL
@@ -734,7 +734,7 @@ function renderCart(){
       const b=document.createElement("button");b.textContent=textValue;b.onclick=fn;controls.append(b);
     });
     row.append(lineText,controls);box.append(row);
-    if(isCustomisableProduct(item.product||item,item.is_customisable)){
+    if(isCustomisableProduct(item.product||item,item.is_customisable)||isPhoneCaseProduct(item.product||item)){
       item.units.forEach((unit,index)=>{
         const piece=document.createElement("div");piece.className="custom-unit";
         piece.style.cssText="border:1px solid #eadfe0;border-radius:10px;padding:12px;margin-top:12px;";
@@ -742,7 +742,7 @@ function renderCart(){
         const fields=document.createElement("div");fields.className="custom-fields";
         appendUnitCustomisationFields(fields,item,unit,index+1);
         piece.append(heading,fields);
-        if(isCustomisableProduct(item.product||item,item.is_customisable)){piece.append(createZyraPreview(item,unit));}box.append(piece);
+        if(isCustomisableProduct(item.product||item,item.is_customisable)||isPhoneCaseProduct(item.product||item)){piece.append(createZyraPreview(item,unit));}box.append(piece);
       });
     }
     root.append(box);
@@ -767,15 +767,25 @@ async function uploadItemPhotos(item,unit,unitNumber){
   return {photo_path:paths[0],photo_paths:paths,photo_count:paths.length,photo_file_names:names};
 }
 function validateCustomisationUnit(item,unit,unitNumber){
-  const p=item.product||{},d=unit.details||{};
-  if(phoneModelSelectionEnabled(p)&&!String(d.phone_model||"").trim())throw new Error("Select a phone model for Piece "+unitNumber+".");
-  if(textPhotoCustomisationEnabled(p)){
-    const fields=productTextFields(p),type=normaliseCustomType(p);
-    for(const field of fields){if(field.required!==false&&!String(d[field.key]||"").trim())throw new Error("Please complete "+field.label+" for "+item.name+" — Piece "+unitNumber+".");}
-    if(!fields.length&&(type==="text"||type==="text_photo")&&p.customization_required===true&&!String(d.instructions||"").trim())throw new Error("Please enter the customisation details for "+item.name+" — Piece "+unitNumber+".");
-    const photoCount=productPhotoCount(p);
-    if(photoCount){const required=p.customization_photo_required!==false,count=(unit.photoFiles||[]).length;if(required&&count!==photoCount)throw new Error(item.name+" — Piece "+unitNumber+": please upload exactly "+photoCount+" photo(s) before checkout.");if(count&&count!==photoCount)throw new Error(item.name+" — Piece "+unitNumber+": please upload exactly "+photoCount+" photo(s).");}
+  const p=item.product||{},n=item.name.toLowerCase(),d=unit.details||{};
+  if(productHasCustomisation(p)||isCustomisableProduct(item.name,item.is_customisable)){
+    const fields=productTextFields(p),opts=p.customization_options||{};
+    if(fields.length){for(const f of fields){if(f.required!==false&&!String(d[f.key]||"").trim())throw new Error("Please complete "+f.label+" for "+item.name+" — Piece "+unitNumber+".");}}
+    else if(n.includes("initial couple ring")&&(!d.first_box_initial||!d.second_box_initial||d.first_box_initial.length!==1||d.second_box_initial.length!==1))throw new Error("Piece "+unitNumber+" of "+item.name+" requires one character in each of its two boxes.");
+    else if(n.includes("customised ring")&&(!d.name||d.name.trim().length>6))throw new Error("Piece "+unitNumber+": ring name must contain 1 to 6 characters.");
+    else if(n.includes("double layered name necklace")&&(!d.first_layer_name||!d.second_layer_name))throw new Error("Complete both layer names for Piece "+unitNumber+".");
+    else if(n.includes("name necklace with design")||n.includes("infinity")){if(!d.name_one||!d.name_two||!d.special_date)throw new Error("Complete both names and special date for Piece "+unitNumber+".");if(!/^[0-9]{6}$/.test(d.special_date))throw new Error("Enter the special date for Piece "+unitNumber+" as six digits in DDMMYY format.");}
+    else if(n.includes("couple name necklace")&&(!d.first_name||!d.second_name))throw new Error("Complete both names for Piece "+unitNumber+".");
+    else if((n.includes("name bracelet & necklace combo")||n.includes("name bracelet and necklace combo"))&&(!d.bracelet_name||!d.necklace_name))throw new Error("Complete both names for Piece "+unitNumber+".");
+    else if((n.includes("name necklace with bst")||n.includes("name necklace with birthstone")||n.includes("name necklace with birth stone"))&&(!d.name||!d.birthstone_month))throw new Error("Complete the name and birthstone month for Piece "+unitNumber+".");
+    else if((n.includes("engraved bracelet")||n.includes("engraving bracelet")||n.includes("engraved bangle"))&&!d.engraving_text)throw new Error("Enter the engraving text for Piece "+unitNumber+".");
+    else if(!fields.length&&(n.includes("name necklace")||n.includes("name bracelet"))&&!d.name)throw new Error("Enter the name for Piece "+unitNumber+".");
+    else if(!fields.length&&!isPhoneCaseProduct(p)&&!isPhoneCaseName(item.name)&&!n.includes("photo")&&!legacyPhotoProduct(n)&&!String(d.instructions||"").trim()&&!n.includes("name necklace")&&!n.includes("name bracelet")&&!n.includes("couple name")&&!n.includes("infinity")&&!n.includes("customised ring")&&!n.includes("initial couple ring")&&!n.includes("engraved bracelet")&&!n.includes("engraving bracelet")&&!n.includes("engraved bangle"))throw new Error("Please enter the customisation details for "+item.name+" — Piece "+unitNumber+".");
+    if(isPhoneCaseProduct(p)&&!fields.length&&p.customization_required===true&&(normaliseCustomType(p)==="text"||normaliseCustomType(p)==="text_photo")&&!String(d.instructions||"").trim())throw new Error("Enter the customisation details for "+item.name+" — Piece "+unitNumber+".");
   }
+  const phoneOpts=p.customization_options||{};
+  if(isPhoneCaseProduct(p)||isPhoneCaseName(item.name)||phoneOpts.phone_enabled===true){if(!String(d.phone_model||"").trim())throw new Error("Select a phone model for Piece "+unitNumber+".");}
+  const photoCount=photoCountFor(p.name?p:{...p,name:item.name});if(photoCount){const required=p.customization_photo_required!==false;const count=(unit.photoFiles||[]).length;if(required&&count!==photoCount)throw new Error(item.name+" — Piece "+unitNumber+": please upload exactly "+photoCount+" photo(s) before checkout.");if(count&&count!==photoCount)throw new Error(item.name+" — Piece "+unitNumber+": please upload exactly "+photoCount+" photo(s).");}
 }
 async function applyZyraGiftCard(){const code=$("checkoutGiftCardCode")?.value.trim().toUpperCase(),box=$("checkoutGiftCardMessage"),button=$("applyCheckoutGiftCardBtn");if(!code){if(box){box.hidden=false;box.textContent="Enter your gift card code.";}return;}button.disabled=true;button.textContent="CHECKING...";try{const {data,error}=await db.rpc("get_zyra_gift_card_balance",{p_code:code});if(error)throw error;const row=Array.isArray(data)?data[0]:data;if(!row?.valid)throw new Error("This gift card is invalid, expired or has no remaining balance.");activeZyraGiftCardCode=code;activeZyraGiftCardBalance=Number(row.balance||0);const amountWrap=$("checkoutGiftCardAmountWrap"),amountInput=$("checkoutGiftCardAmount");if(amountWrap)amountWrap.hidden=false;if(amountInput){amountInput.max=String(Math.min(activeZyraGiftCardBalance,total()));amountInput.value="";}if(box){box.hidden=false;box.textContent="Gift card verified. Available balance: LKR "+money(activeZyraGiftCardBalance)+". Enter the amount you want to use; it will be deducted from product value only.";}updateDeliveryDisplay();}catch(e){activeZyraGiftCardCode="";activeZyraGiftCardBalance=0;if($("checkoutGiftCardAmount"))$("checkoutGiftCardAmount").value="";if($("checkoutGiftCardAmountWrap"))$("checkoutGiftCardAmountWrap").hidden=true;if(box){box.hidden=false;box.textContent=e.message||"Could not verify this gift card.";}updateDeliveryDisplay();}finally{button.disabled=false;button.textContent="APPLY GIFT CARD";}}
 function removeZyraGiftCard(){activeZyraGiftCardCode="";activeZyraGiftCardBalance=0;if($("checkoutGiftCardCode"))$("checkoutGiftCardCode").value="";if($("checkoutGiftCardAmount"))$("checkoutGiftCardAmount").value="";if($("checkoutGiftCardAmountWrap"))$("checkoutGiftCardAmountWrap").hidden=true;const box=$("checkoutGiftCardMessage");if(box){box.hidden=false;box.textContent="Gift card removed.";}updateDeliveryDisplay();}
@@ -826,8 +836,8 @@ $("checkoutForm").addEventListener("submit",async function(e){
       orderItems.push({
         product_id:item.id,
         quantity:item.quantity,
-        is_customised:isCustomisableProduct(item.product||item,item.is_customisable),
-        customisation_details:isCustomisableProduct(item.product||item,item.is_customisable)?customisationDetails:null
+        is_customised:isCustomisableProduct(item.product||item,item.is_customisable)||isPhoneCaseProduct(item.product||item),
+        customisation_details:(isCustomisableProduct(item.product||item,item.is_customisable)||isPhoneCaseProduct(item.product||item))?customisationDetails:null
       });
     }
     let giftAmountEstimate=0;
@@ -1045,7 +1055,7 @@ async function loadApprovedZyraReviews(){
    }
    root.append(card);
   }
- }catch(e){console.warn("Customer reviews are not configured yet:",e);root.textContent="Customer reviews are temporarily unavailable because the review service could not be reached. The review form below is still available.";summary.textContent="Reviews are temporarily unavailable.";}
+ }catch(e){console.warn("Customer reviews are not configured yet:",e);root.textContent="Customer reviews are temporarily unavailable.";summary.textContent="Customer reviews are being prepared.";}
 }
 $("verifyReviewOrderBtn")?.addEventListener("click",async()=>{
  const button=$("verifyReviewOrderBtn"),msg=$("reviewVerifyMessage"),orderNo=$("reviewOrderNumber").value.trim(),phone=$("reviewPhone").value.trim();zyraReviewOrder=null;$("reviewProduct").disabled=true;$("reviewProduct").innerHTML='<option value="">Verify your order first</option>';
@@ -1078,16 +1088,15 @@ loadZyraEditorialFeatures();
 
 // MY ZYRA: private application and passport access.
 function zyraPassportInitForms(){
- const application=document.getElementById("zyraPassportApplicationForm");
+ const birthday=document.getElementById("zyraPassportBirthdayForm");
  const lookup=document.getElementById("zyraPassportLookupForm");
- if(application&&!application.dataset.bound){application.dataset.bound="1";application.addEventListener("submit",submitZyraPassportApplication);}
+ if(birthday&&!birthday.dataset.bound){birthday.dataset.bound="1";birthday.addEventListener("submit",saveZyraPassportBirthday);}
  if(lookup&&!lookup.dataset.bound){lookup.dataset.bound="1";lookup.addEventListener("submit",verifyZyraCustomerPassport);}
 }
 async function submitZyraPassportApplication(event){
  event.preventDefault();
  const form=event.currentTarget,button=document.getElementById("zyraPassportApplyBtn"),msg=document.getElementById("zyraPassportApplicationMessage");
  if(!form||!button||!msg)return;
- msg.hidden=false;
  const order=form.elements.order_number.value.trim(),phone=form.elements.phone.value.trim();
  const month=Number(form.elements.birth_month.value),day=Number(form.elements.birth_day.value);
  const consent=document.getElementById("zyraPassportBirthdayConsent")?.checked===true;
