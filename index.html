@@ -826,6 +826,9 @@ $("checkoutForm").addEventListener("submit",async function(e){
         customisationDetails.photo_file_names=allPhotoNames;
       }
       const textPhotoCustomised=textPhotoProductHasCustomisation(item.product||item);
+      // Phone model is a product option, not text/photo personalisation.
+      // The Edge Function validates and stores this separately while keeping
+      // is_customised false when the admin customisation switch is off.
       const phoneOnlyDetails=phoneModelSelectionEnabled(item.product||item)?{units:savedUnits.map((unit,index)=>({unit_number:index+1,phone_model:unit.phone_model||null}))}:null;
       orderItems.push({
         product_id:item.id,
