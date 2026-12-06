@@ -781,7 +781,7 @@ async function loadProducts(){
   const tr=document.createElement("tr"),cost=Number(p.cost_price||0),selling=Number(p.price||0),discountLive=isAdminProductDiscountLive(p),discountPct=Number(p.discount_percent||0),discountPrice=discountLive?Math.round(selling*(1-discountPct/100)*100)/100:selling;
   [p.name,p.cost_price==null?"Not set":money(cost),money(selling),p.cost_price==null?"—":money(selling-cost),p.category||"—",p.stock_quantity].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.append(td);});
   const stockCell=document.createElement("td"),stockBadge=document.createElement("span"),qty=Number(p.stock_quantity||0);stockBadge.className="pill";stockBadge.textContent=qty<=0?"OUT OF STOCK":qty<=3?"LOW STOCK":"IN STOCK";if(qty<=0){stockBadge.style.background="#fde8e7";stockBadge.style.color="#b42318";}else if(qty<=3){stockBadge.style.background="#fff2d8";stockBadge.style.color="#8a5700";}stockCell.append(stockBadge);tr.append(stockCell);
-  const opts=p.customization_options||{},fieldCount=(p.customization_fields||[]).length,photoCount=Number(p.customization_photo_count||0),hasCustom=(Object.prototype.hasOwnProperty.call(opts,"admin_customisation_enabled")?opts.admin_customisation_enabled===true:p.is_customisable===true),hasPhone=opts.phone_enabled===true,customSummary=hasCustom?`${p.customization_type||"text"} · ${fieldCount} field(s) · ${photoCount} photo(s)${hasPhone?" · Phone model":""}`:(hasPhone?"Phone model only · 0 customisation fields":"No customisation");
+  const opts=p.customization_options||{},fieldCount=(p.customization_fields||[]).length,photoCount=Number(p.customization_photo_count||0),hasCustom=p.is_customisable===true&&opts.admin_customisation_enabled!==false,hasPhone=opts.phone_enabled===true,customSummary=hasCustom?`${p.customization_type||"text"} · ${fieldCount} field(s) · ${photoCount} photo(s)${hasPhone?" · Phone model":""}`:(hasPhone?"Phone model only · 0 customisation fields":"No customisation");
   [customSummary,p.passport_eligible?"Eligible"+(p.passport_collection_name?" · "+p.passport_collection_name:""):"Not eligible",discountLive?`${discountPct}% OFF · ${money(discountPrice)}`:"No active discount",p.is_active?"Yes":"No"].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.append(td);});
   const action=document.createElement("td"),edit=document.createElement("button"),toggle=document.createElement("button");edit.className="btn light";edit.textContent="EDIT";edit.onclick=()=>editProduct(p.id);toggle.className=p.is_active?"btn danger":"btn success";toggle.type="button";toggle.textContent=p.is_active?"REMOVE FROM WEBSITE":"RESTORE TO WEBSITE";toggle.onclick=()=>setProductActive(p.id,!p.is_active,toggle);action.append(edit,toggle);tr.append(action);body.append(tr);
  });
@@ -843,10 +843,11 @@ el("productForm").addEventListener("submit",async e=>{
   // Phone model selection is independent from text/photo/design customisation.
   // The checkbox is the source of truth for newly saved settings.
   const phoneModelEnabled=f.elements.phone_enabled.checked;
+  const customisable=f.elements.is_customisable.checked;
   let type=f.elements.customization_type.value;
-  if((fields.length||f.elements.is_customisable.checked)&&type==="none")type="text";
-  if(photoCount>0){if(type==="none")type="photo";else if(type==="text")type="text_photo";}
-  const customisable=type!=="none"||fields.length>0||photoCount>0||f.elements.is_customisable.checked;
+  if(customisable&&fields.length&&type==="none")type="text";
+  if(customisable&&photoCount>0){if(type==="none")type="photo";else if(type==="text")type="text_photo";}
+  if(!customisable)type="none";
   if(phoneModelEnabled&&!phoneModels.length)throw new Error("Add at least one available phone model or turn off the phone model option.");
   if(["photo","text_photo"].includes(type)&&photoCount<1)throw new Error("Set the number of customer photos to at least 1 for this customisation type.");
   const selectedPhoto=el("productImageFile").files[0];
