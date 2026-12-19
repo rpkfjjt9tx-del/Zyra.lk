@@ -329,7 +329,109 @@ header{padding:13px clamp(16px,4vw,64px);gap:24px;box-shadow:0 5px 24px #2925220
 #communityReviewForm textarea{min-height:120px}
 #approvedReviews{display:block;min-height:36px}
 
-</style></head>
+</style><style id="zyra-full-glass-theme">
+/* ZYRA FULL GLASS SYSTEM — deep burgundy + warm ivory. Visual layer only. */
+:root{
+  --wine:#571629;--cream:#f7f0e5;--dark:#f7f0e5;--muted:rgba(247,240,229,.72);
+  --line:rgba(255,244,230,.22);--soft:rgba(247,240,229,.10);
+  --glass:rgba(255,246,235,.095);--glass-strong:rgba(255,246,235,.15);
+  --glass-border:rgba(255,244,230,.24);
+  --glass-shadow:0 18px 55px rgba(18,3,9,.24);
+  --ivory:#f7f0e5;--burgundy:#571629;
+}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  color:var(--ivory)!important;
+  background:
+    radial-gradient(ellipse at 12% 8%,rgba(190,112,126,.24),transparent 38%),
+    radial-gradient(ellipse at 88% 28%,rgba(247,224,205,.11),transparent 34%),
+    linear-gradient(140deg,#260914 0%,#4a1226 48%,#2d0b19 100%)!important;
+  background-attachment:fixed!important;
+}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.025),transparent 42%,rgba(255,255,255,.018));}
+body,body p,body li,body label{color:var(--ivory)}
+.announcement{background:rgba(28,5,14,.56)!important;color:var(--ivory)!important;border-bottom:1px solid var(--glass-border);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+header{
+  background:rgba(50,11,25,.48)!important;color:var(--ivory)!important;
+  border:1px solid rgba(255,244,230,.18)!important;border-left:0!important;border-right:0!important;
+  box-shadow:0 12px 35px rgba(15,2,7,.18)!important;
+  backdrop-filter:blur(28px) saturate(150%)!important;-webkit-backdrop-filter:blur(28px) saturate(150%)!important;
+}
+.brand,.brand-fallback{color:var(--ivory)!important;text-shadow:0 1px 16px rgba(255,255,255,.12)}
+.nav a{color:rgba(247,240,229,.88)!important}.nav a:hover,.nav a:focus-visible{color:#fff!important}
+.hero{
+  background:linear-gradient(125deg,rgba(255,246,235,.105),rgba(255,246,235,.035))!important;
+  color:var(--ivory)!important;border:1px solid var(--glass-border)!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.16),0 22px 55px rgba(18,3,9,.12)!important;
+  backdrop-filter:blur(20px) saturate(145%)!important;-webkit-backdrop-filter:blur(20px) saturate(145%)!important;
+}
+.hero:before{border-color:rgba(255,244,230,.12)!important}
+.hero h1,.hero h2,.section-title,.recently-viewed h3,.custom-intro h2{color:var(--ivory)!important}
+.hero p,.section-subtitle,.recently-viewed p,.fine,.muted,.review-note,.photo-help{color:rgba(247,240,229,.72)!important}
+.eyebrow{color:#e7c9c6!important}
+.section,.recently-viewed,.delivery-section,.footer-section{background:transparent!important;color:var(--ivory)!important}
+.custom-intro,.benefits,.delivery-grid,.recent-items,.review-shell,.review-panel,.review-summary,
+.delivery-card,.care-content,.custom-note,.tracking,.tracking-result,.status-result,
+.bank-box,.delivery-summary,.photo-upload,.zyra-feature-card,.zyra-passport-card,
+.zyra-passport-collection-card,.gift-card-wrap,.review-card,.recent-item{
+  background:var(--glass)!important;color:var(--ivory)!important;
+  border:1px solid var(--glass-border)!important;box-shadow:var(--glass-shadow),inset 0 1px rgba(255,255,255,.13)!important;
+  backdrop-filter:blur(22px) saturate(145%)!important;-webkit-backdrop-filter:blur(22px) saturate(145%)!important;
+  border-radius:14px!important;
+}
+.product-card,.products>.card,.care-content,.modal-content,.cart-panel,.cart-drawer,
+.zyra-passport-pages,.zyra-passport-leaf,.zyra-passport-stamp,.zyra-digital-tile{
+  background:rgba(255,246,235,.09)!important;color:var(--ivory)!important;
+  border:1px solid var(--glass-border)!important;box-shadow:var(--glass-shadow),inset 0 1px rgba(255,255,255,.14)!important;
+  backdrop-filter:blur(22px) saturate(145%)!important;-webkit-backdrop-filter:blur(22px) saturate(145%)!important;
+  border-radius:14px!important;
+}
+.product-card,.products>.card{overflow:hidden;transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}
+.product-card:hover,.products>.card:hover{transform:translateY(-4px);border-color:rgba(255,244,230,.42)!important;box-shadow:0 25px 62px rgba(12,2,6,.32)!important}
+.product-info h3,.product-info strong,.delivery-card h3,.care-content h3,.review-panel h3{color:var(--ivory)!important}
+.product-info p,.delivery-card p,.care-content p,.custom-intro p,.custom-note,.review-panel p{color:rgba(247,240,229,.76)!important}
+.price,.delivery-summary strong,.care-content h3{color:#f0d8c8!important}
+.product-image{background:rgba(255,246,235,.08)!important}
+.image-placeholder{background:rgba(255,246,235,.08)!important;color:rgba(247,240,229,.72)!important}
+.btn,.checkout-button,.invoice-button,.add-button,.zyra-passport-submit{
+  background:linear-gradient(135deg,#f7f0e5,#e8d9c9)!important;color:#4b1022!important;
+  border:1px solid rgba(255,255,255,.52)!important;border-radius:7px!important;
+  box-shadow:0 8px 22px rgba(12,2,6,.2),inset 0 1px rgba(255,255,255,.8)!important;
+}
+.btn:hover,.checkout-button:hover,.invoice-button:hover,.add-button:hover{filter:brightness(1.04);transform:translateY(-1px)}
+.cart-button,.wishlist-filter,.product-toolbar-actions button{
+  background:rgba(255,246,235,.11)!important;color:var(--ivory)!important;
+  border:1px solid rgba(255,244,230,.32)!important;border-radius:7px!important;
+  backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important;
+}
+input,select,textarea,.toolbar input,.toolbar select,.tracking input,.custom-fields input,.custom-fields textarea,.form-group input,.form-group textarea,.form-group select{
+  background:rgba(29,6,16,.34)!important;color:var(--ivory)!important;
+  border:1px solid rgba(255,244,230,.24)!important;border-radius:7px!important;
+  box-shadow:inset 0 1px 4px rgba(0,0,0,.12)!important;
+}
+input::placeholder,textarea::placeholder{color:rgba(247,240,229,.52)!important}
+input:focus,select:focus,textarea:focus{outline:none!important;border-color:rgba(247,240,229,.62)!important;box-shadow:0 0 0 3px rgba(247,240,229,.09)!important}
+select option{background:#f7f0e5;color:#38101d}
+.modal{background:rgba(20,3,10,.66)!important;backdrop-filter:blur(13px)!important;-webkit-backdrop-filter:blur(13px)!important}
+.modal-content{background:rgba(63,15,32,.88)!important}
+.modal-header,.cart-row,.cart-item{border-color:rgba(255,244,230,.18)!important}
+.close,.cart-row button{color:var(--ivory)!important}
+.status-result,.tracking-result{color:var(--ivory)!important}
+.bank-box strong,.status-result strong{color:#f0d8c8!important}
+footer,.foot{background:rgba(20,3,10,.46)!important;color:var(--ivory)!important;border-top:1px solid rgba(255,244,230,.17);backdrop-filter:blur(20px)!important;-webkit-backdrop-filter:blur(20px)!important}
+footer p{color:rgba(247,240,229,.72)!important}
+hr{border-color:rgba(255,244,230,.18)!important}
+button:focus-visible,a:focus-visible{outline:2px solid #f7f0e5!important;outline-offset:3px}
+@media(max-width:760px){
+  body{background-attachment:scroll!important}
+  header{background:rgba(50,11,25,.78)!important;backdrop-filter:blur(22px)!important;-webkit-backdrop-filter:blur(22px)!important}
+  .hero{border-left:0!important;border-right:0!important}
+  .product-card,.products>.card,.care-content,.delivery-card,.review-shell,.review-panel{border-radius:11px!important}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
+
+</head>
 <body>
 <header><a class="brand" href="#home" style="text-decoration:none"><img src="ZYRA-LOGO.PNG" alt="Zyra.lk" onerror="this.style.display='none';const fallback=document.createElement('span');fallback.className='brand-fallback';fallback.textContent='ZYRA.LK';this.parentElement.appendChild(fallback)"></a><nav class="nav"><a href="#home">HOME</a><a href="#products">SHOP</a><a href="#custom">CUSTOMISE</a><a href="#jewellery-care">CARE GUIDE</a><a href="#delivery">DELIVERY</a><a href="#tracking">TRACK ORDER</a><a href="#customer-reviews">REVIEWS</a><a href="#zyra-exclusives">CURATED STORE</a><a href="#zyra-passport">ZYRA PASSPORT</a><a href="#zyra-passport">MEMBERSHIP</a><a href="#zyra-gift-cards">GIFT CARDS</a><button class="cart-button" onclick="openCart()">BAG (<span id="cartCount">0</span>)</button></nav></header>
 <section class="hero" id="home"><div class="hero-copy"><div class="eyebrow">ZYRA.LK · THE COLLECTION</div><h1>Jewellery,<br>made personal.</h1><p>Discover thoughtfully selected jewellery and personalised pieces, designed to make everyday moments feel special.</p><a class="btn" href="#products" style="text-decoration:none">EXPLORE COLLECTION</a></div></section>
