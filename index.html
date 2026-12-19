@@ -429,8 +429,140 @@ button:focus-visible,a:focus-visible{outline:2px solid #f7f0e5!important;outline
   .product-card,.products>.card,.care-content,.delivery-card,.review-shell,.review-panel{border-radius:11px!important}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+/* ZYRA GLASS THEME — editorial and digital-gift text contrast fix */
+/* Product stories: ivory text remains readable on the deep-burgundy glass cards. */
+#zyra-exclusives .zyra-feature-card,
+#zyra-exclusives .zyra-feature-copy { color:var(--ivory)!important; }
+#zyra-exclusives .zyra-feature-copy small,
+#zyra-exclusives .zyra-feature-copy h4 { color:var(--ivory)!important; }
+#zyra-exclusives .zyra-feature-copy p { color:rgba(247,240,229,.82)!important; }
+
+/* Digital gifts and passport tiles: replace inherited dark burgundy/grey lettering. */
+.zyra-passport-pages .zyra-digital-tile,
+.zyra-passport-pages .zyra-digital-tile strong,
+.zyra-passport-pages .zyra-digital-tile h4 { color:var(--ivory)!important; }
+.zyra-passport-pages .zyra-digital-tile p,
+.zyra-passport-pages .zyra-digital-tile small,
+.zyra-passport-pages .zyra-digital-code,
+.zyra-passport-pages .zyra-passport-meta { color:rgba(247,240,229,.82)!important; }
+.zyra-passport-pages .zyra-digital-actions button {
+  background:linear-gradient(135deg,#f7f0e5,#e8d9c9)!important;
+  color:#4b1022!important;
+  border:1px solid rgba(255,255,255,.5)!important;
+}
+
+/* Digital Gift Cards: use glass instead of the old white section/form surfaces. */
+.gift-card-section {
+  background:transparent!important;
+  color:var(--ivory)!important;
+  border-top:1px solid var(--glass-border)!important;
+  border-bottom:1px solid var(--glass-border)!important;
+}
+.gift-card-section .eyebrow,
+.gift-card-section .section-title,
+.gift-card-section .section-subtitle,
+.gift-card-section .gift-card-form h3 { color:var(--ivory)!important; }
+.gift-card-section .gift-card-form {
+  background:var(--glass)!important;
+  color:var(--ivory)!important;
+  border:1px solid var(--glass-border)!important;
+  box-shadow:var(--glass-shadow),inset 0 1px rgba(255,255,255,.13)!important;
+  backdrop-filter:blur(22px) saturate(145%)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(145%)!important;
+}
+.gift-card-section .gift-card-form p,
+.gift-card-section .gift-card-form label,
+.gift-card-section .gift-card-balance,
+.gift-card-section .gift-card-balance strong { color:rgba(247,240,229,.88)!important; }
+.gift-card-section .gift-card-balance {
+  background:rgba(255,246,235,.08)!important;
+  border:1px solid var(--glass-border)!important;
+}
+.gift-card-section .gift-card-art { color:var(--ivory)!important; }
+.gift-card-section .gift-card-art .gift-value,
+.gift-card-section .gift-card-art .wordmark { color:var(--ivory)!important; }
+
 </style>
 
+<style id="zyra-passport-glass-contrast-fix">
+/* PASSPORT PAGE — consistent deep-burgundy / ivory glass treatment */
+#zyra-passport.zyra-passport-section{
+  background:transparent!important;
+  color:#f7f0e5!important;
+  border-top:1px solid rgba(255,244,230,.20)!important;
+  border-bottom:1px solid rgba(255,244,230,.20)!important;
+}
+#zyra-passport .zyra-passport-intro,
+#zyra-passport .zyra-passport-intro p,
+#zyra-passport .zyra-passport-intro .review-note{
+  color:rgba(250,244,235,.92)!important;
+}
+#zyra-passport .zyra-passport-intro h2{
+  color:#fff8ee!important;
+  text-shadow:0 2px 18px rgba(14,2,8,.20);
+}
+#zyra-passport .zyra-passport-card{
+  background:rgba(255,246,235,.105)!important;
+  color:#f7f0e5!important;
+  border:1px solid rgba(255,244,230,.30)!important;
+  box-shadow:0 20px 55px rgba(13,2,7,.30),inset 0 1px rgba(255,255,255,.18)!important;
+  backdrop-filter:blur(26px) saturate(150%)!important;
+  -webkit-backdrop-filter:blur(26px) saturate(150%)!important;
+}
+#zyra-passport .zyra-passport-card .eyebrow,
+#zyra-passport .zyra-passport-card .form-group label,
+#zyra-passport .zyra-passport-card > p,
+#zyra-passport .zyra-passport-card .fine,
+#zyra-passport .zyra-passport-card .zyra-passport-result,
+#zyra-passport .zyra-passport-card .zyra-passport-result *{
+  color:rgba(250,244,235,.94)!important;
+}
+#zyra-passport .zyra-passport-card .eyebrow{
+  color:#fff8ee!important;
+  font-weight:700;
+  letter-spacing:2px;
+}
+#zyra-passport .zyra-passport-card input:not([type="checkbox"]),
+#zyra-passport .zyra-passport-card select{
+  background:rgba(34,6,17,.52)!important;
+  color:#fff8ee!important;
+  border:1px solid rgba(255,244,230,.34)!important;
+  box-shadow:inset 0 1px 5px rgba(0,0,0,.18)!important;
+}
+#zyra-passport .zyra-passport-card input::placeholder{
+  color:rgba(250,244,235,.68)!important;
+}
+#zyra-passport .zyra-passport-card select option{
+  background:#f7f0e5!important;
+  color:#401020!important;
+}
+#zyra-passport #zyraPassportBirthdayConsent{accent-color:#f7f0e5}
+#zyra-passport .zyra-passport-card .zyra-passport-result{
+  background:rgba(255,246,235,.09)!important;
+  border:1px solid rgba(255,244,230,.24)!important;
+}
+#zyra-passport .zyra-passport-card [style*="border-top"]{
+  border-color:rgba(255,244,230,.24)!important;
+}
+#zyra-passport .zyra-passport-submit,
+#zyra-passport .zyra-passport-card .checkout-button{
+  background:linear-gradient(135deg,#fff8ee,#eadbc9)!important;
+  color:#4b1022!important;
+  border:1px solid rgba(255,255,255,.66)!important;
+  box-shadow:0 9px 24px rgba(12,2,6,.22),inset 0 1px rgba(255,255,255,.9)!important;
+}
+header{
+  background:rgba(48,8,22,.66)!important;
+  color:#f7f0e5!important;
+  border-bottom:1px solid rgba(255,244,230,.24)!important;
+  backdrop-filter:blur(28px) saturate(155%)!important;
+  -webkit-backdrop-filter:blur(28px) saturate(155%)!important;
+}
+@media(max-width:700px){
+  #zyra-passport .zyra-passport-card{padding:19px!important}
+}
+</style>
 </head>
 <body>
 <header><a class="brand" href="#home" style="text-decoration:none"><img src="ZYRA-LOGO.PNG" alt="Zyra.lk" onerror="this.style.display='none';const fallback=document.createElement('span');fallback.className='brand-fallback';fallback.textContent='ZYRA.LK';this.parentElement.appendChild(fallback)"></a><nav class="nav"><a href="#home">HOME</a><a href="#products">SHOP</a><a href="#custom">CUSTOMISE</a><a href="#jewellery-care">CARE GUIDE</a><a href="#delivery">DELIVERY</a><a href="#tracking">TRACK ORDER</a><a href="#customer-reviews">REVIEWS</a><a href="#zyra-exclusives">CURATED STORE</a><a href="#zyra-passport">ZYRA PASSPORT</a><a href="#zyra-passport">MEMBERSHIP</a><a href="#zyra-gift-cards">GIFT CARDS</a><button class="cart-button" onclick="openCart()">BAG (<span id="cartCount">0</span>)</button></nav></header>
