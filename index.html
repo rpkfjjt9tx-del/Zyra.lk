@@ -1472,7 +1472,7 @@ header{background:#35101cf5!important;box-shadow:none!important}
 .section{padding:64px 6%}.section-title{font-size:30px}
 .products{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:22px!important}
 .product-card{position:relative;border:1px solid var(--line)!important;border-radius:22px!important;background:#451826!important;padding:10px;box-shadow:none!important;backdrop-filter:none!important;display:flex;flex-direction:column}
-.product-image,.product-card .image-placeholder{width:100%!important;height:auto!important;aspect-ratio:1/1;object-fit:cover;border-radius:16px!important}
+.product-image,.product-card .image-placeholder{width:100%!important;height:auto!important;aspect-ratio:1/1!important;min-height:0!important;max-height:none!important;flex:none!important;object-fit:cover;border-radius:16px!important}
 .product-card .image-placeholder{display:grid;place-items:center}
 .product-info{padding:14px 6px 4px!important;display:flex;flex-direction:column;flex:1}.product-info h3{font:17px Georgia,serif!important}
 .product-info .add-button{margin-top:auto;background:#f7f0e5!important;color:#4b1022!important}
@@ -1483,5 +1483,54 @@ header{background:#35101cf5!important;box-shadow:none!important}
 @media(max-width:900px){.products{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:600px){.section{padding:44px 14px}.products{gap:12px!important}.product-card{padding:7px;border-radius:18px!important}.product-image,.product-card .image-placeholder{border-radius:13px!important}.zyra-track-meta{grid-template-columns:1fr!important}}
 @media(max-width:340px){.products{grid-template-columns:1fr!important}}
-</style>
+#checkoutForm #cityInput+input{margin-top:8px}</style>
+<script>const ZDATA={
+"Colombo":"Colombo 01 (Fort):00100,Colombo 02 (Slave Island):00200,Colombo 03 (Kollupitiya):00300,Colombo 04 (Bambalapitiya):00400,Colombo 05 (Havelock Town):00500,Colombo 06 (Wellawatte):00600,Colombo 07 (Cinnamon Gardens):00700,Colombo 08 (Borella):00800,Colombo 09 (Dematagoda):00900,Colombo 10 (Maradana):01000,Colombo 11 (Pettah):01100,Colombo 12 (Hulftsdorp):01200,Colombo 13 (Kotahena):01300,Colombo 14 (Grandpass):01400,Colombo 15 (Mutwal):01500,Dehiwala:10350,Mount Lavinia:10370,Ratmalana:10390,Moratuwa:10400,Nugegoda:10250,Maharagama:10280,Kottawa:10230,Homagama:10200,Piliyandala:10300,Boralesgamuwa:10290,Rajagiriya:10100,Battaramulla:10120,Malabe:10115,Kaduwela:10640,Kolonnawa:10600,Padukka:10500,Avissawella:10700",
+"Gampaha":"Gampaha:11000,Negombo:11500,Wattala:11300,Ja-Ela:11350,Kelaniya:11600,Kiribathgoda:11600,Kadawatha:11850,Ragama:11010,Minuwangoda:11550,Veyangoda:11100,Divulapitiya:11250",
+"Kalutara":"Kalutara:12000,Panadura:12500,Horana:12400,Beruwala:12070,Aluthgama:12080,Bandaragama:12530,Matugama:12100",
+"Kandy":"Kandy:20000,Peradeniya:20400,Katugastota:20800,Gampola:20500,Nawalapitiya:20650,Kadugannawa:20300",
+"Matale":"Matale:21000,Dambulla:21100",
+"Nuwara Eliya":"Nuwara Eliya:22200,Hatton:22000,Talawakele:22100",
+"Galle":"Galle:80000,Hikkaduwa:80240,Ambalangoda:80300,Elpitiya:80400,Baddegama:80200,Unawatuna:80600",
+"Matara":"Matara:81000,Weligama:81700,Dikwella:81200,Hakmana:81300,Akuressa:81400,Kamburupitiya:81100",
+"Hambantota":"Hambantota:82000,Tangalle:82200,Tissamaharama:82600,Ambalantota:82100",
+"Jaffna":"Jaffna:40000,Chavakachcheri:40100,Point Pedro:40400",
+"Kilinochchi":"Kilinochchi:44000","Mannar":"Mannar:41000","Vavuniya":"Vavuniya:43000","Mullaitivu":"Mullaitivu:42000",
+"Batticaloa":"Batticaloa:30000,Kattankudy:30100,Eravur:30300",
+"Ampara":"Ampara:32000,Kalmunai:32300,Akkaraipattu:32400",
+"Trincomalee":"Trincomalee:31000,Kantale:31200",
+"Kurunegala":"Kurunegala:60000,Kuliyapitiya:60200,Narammala:60100",
+"Puttalam":"Puttalam:61300,Chilaw:61000",
+"Anuradhapura":"Anuradhapura:50000,Kekirawa:50100",
+"Polonnaruwa":"Polonnaruwa:51000,Hingurakgoda:51400",
+"Badulla":"Badulla:90000,Bandarawela:90100,Haputale:90160,Hali-Ela:90060",
+"Monaragala":"Monaragala:91000,Wellawaya:91700",
+"Ratnapura":"Ratnapura:70000,Embilipitiya:70200,Balangoda:70100",
+"Kegalle":"Kegalle:71000,Mawanella:71500,Warakapola:71600"};
+(()=>{
+const form=document.getElementById("checkoutForm"),district=document.getElementById("districtInput"),old=document.getElementById("cityInput"),postal=document.getElementById("postalCodeInput"),hint=document.getElementById("postalHint");
+if(!form||!district||!old||!postal)return;
+const sel=document.createElement("select");sel.id="cityInput";sel.name="city";sel.required=true;
+const other=document.createElement("input");other.placeholder="Type your town";other.hidden=true;other.maxLength=120;other.setAttribute("aria-label","Your town");
+const note=old.parentElement.querySelector("small");if(note)note.textContent="Choose your district first, then your town.";
+old.replaceWith(sel);sel.after(other);
+const opt=(v,t,p)=>{const o=document.createElement("option");o.value=v;o.textContent=t;if(p)o.dataset.p=p;return o;};
+function fill(){
+ sel.replaceChildren(opt("",district.value?"Select city / town":"Select district first"));
+ String(ZDATA[district.value]||"").split(",").filter(Boolean).forEach(x=>{const k=x.lastIndexOf(":"),n=x.slice(0,k),c=n.match(/^Colombo 0?(\d+)/);sel.append(opt(c?"Colombo "+c[1]:n,n,x.slice(k+1)));});
+ if(district.value)sel.append(opt("__other","My town is not listed"));
+ other.hidden=true;other.required=false;other.value="";postal.value="";
+}
+district.addEventListener("change",()=>{fill();updateDeliveryDisplay();});
+sel.addEventListener("change",()=>{
+ const o=sel.selectedOptions[0],isOther=o&&o.value==="__other";
+ other.hidden=!isOther;other.required=isOther;postal.value=(o&&o.dataset.p)||"";
+ hint.textContent=isOther?"Type your town and postal code.":"Postal code filled automatically. Please check it matches your address.";
+ if(isOther){o.value="__other";other.focus();}
+ updateDeliveryDisplay();
+});
+other.addEventListener("input",()=>{const o=sel.selectedOptions[0];o.value=other.value.trim()||"__other";o.textContent=other.value.trim()||"My town is not listed";updateDeliveryDisplay();});
+form.addEventListener("reset",()=>setTimeout(()=>{fill();updateDeliveryDisplay();}));
+fill();
+})();</script>
 </body></html>
