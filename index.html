@@ -1124,7 +1124,7 @@ $("checkoutForm").addEventListener("submit",async function(e){
       payment_method:selectedPayment,selected_bank:String(form.get("selected_bank")||"").trim(),
       bank_reference:String(form.get("bank_transaction_reference")||"").trim(),
       items:cart.map((item,index)=>({
-        name:item.name,quantity:item.quantity,price:item.price,image:imageUrlForProduct(item.product||{}),
+        name:item.name,quantity:item.quantity,price:item.price,
         details:orderItems[index]?.customisation_details||null
       })),
       subtotal:orderSubtotal,delivery_area:delivery.area,delivery_fee:delivery.fee,gift_card_amount:Number(data.gift_card_amount||0),grand_total:Number(data.total_amount||grandTotal),amount_due:Number(data.amount_due??grandTotal)
@@ -1153,8 +1153,8 @@ $("checkoutForm").addEventListener("submit",async function(e){
 });
 
 function invoiceEscape(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function downloadInvoice(){if(!lastInvoice){alert("Invoice details are not available. Please contact Zyra with your order number.");return;}const o=lastInvoice;const rows=o.items.map(item=>{const units=Array.isArray(item.details?.units)?item.details.units:[];const details=units.length?units.map((unit,index)=>{const values=Object.entries(unit).filter(([k,v])=>k!=="unit_number"&&v&&!k.toLowerCase().includes("photo")&&typeof v!=="object");return `<div class="detail"><b>Piece ${unit.unit_number||index+1}:</b> ${values.map(([k,v])=>`${invoiceEscape(k.replaceAll("_"," "))}: ${invoiceEscape(v)}`).join(" · ")||"Customised"}</div>`;}).join(""):(item.details&&Object.keys(item.details).length?Object.entries(item.details).filter(([k,v])=>v&&!k.toLowerCase().includes("photo")&&typeof v!=="object").map(([k,v])=>`<div class="detail">${invoiceEscape(k.replaceAll("_"," "))}: ${invoiceEscape(v)}</div>`).join(""):"");return `<tr><td>${item.image?`<img src="${invoiceEscape(item.image)}" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:10px">`:""}</td><td>${invoiceEscape(item.name)}${details}</td><td>${item.quantity}</td><td>LKR ${money(item.price)}</td><td>LKR ${money(item.price*item.quantity)}</td></tr>`;}).join("");const w=window.open("","_blank");if(!w){alert("Please allow pop-ups to open your Zyra invoice.");return;}const html=`<!doctype html><html><head><meta charset="utf-8"><title>Zyra Invoice ${invoiceEscape(o.order_number)}</title><style>body{font-family:Arial,sans-serif;color:#292522;margin:35px auto;max-width:760px;padding:20px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #842d40;padding-bottom:18px}header img{max-width:150px;max-height:65px;object-fit:contain}.wine{color:#842d40}h1{font:30px Georgia,serif}.meta,.customer{line-height:1.7;font-size:13px;margin:20px 0}table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid #e9e1dc;padding:12px 7px;text-align:left;vertical-align:top}th{background:#faf7f2}.detail{font-size:11px;color:#746963;margin-top:5px}.totals{margin:20px 0 20px auto;max-width:300px}.totals div{display:flex;justify-content:space-between;padding:6px}.grand{font-weight:bold;border-top:2px solid #842d40;color:#842d40;font-size:17px}.actions{margin:25px 0}button{background:#842d40;color:white;border:0;padding:12px 22px;cursor:pointer}.foot{text-align:center;border-top:1px solid #e9e1dc;margin-top:35px;padding-top:18px;color:#82766f;font-size:12px}@media print{.actions{display:none}body{margin:0;padding:10px}}
-</style></head><body><header><div class="wine" style="font:bold 25px Georgia,serif;letter-spacing:3px">ZYRA.LK</div><div style="text-align:right"><h1 class="wine">INVOICE</h1><b>Order: ${invoiceEscape(o.order_number)}</b><br><small>${invoiceEscape(o.date)}</small></div></header><section class="customer"><b>Bill to</b><br>${invoiceEscape(o.customer_name)}<br>${invoiceEscape(o.phone)}<br>${invoiceEscape(o.email)}<br>${invoiceEscape(o.delivery_address)}, ${invoiceEscape(o.city)}, ${invoiceEscape(o.district)} ${invoiceEscape(o.postal_code)}</section><table><thead><tr><th>Photo</th><th>Item</th><th>Qty</th><th>Unit price</th><th>Amount</th></tr></thead><tbody>${rows}</tbody></table><div class="totals"><div><span>Subtotal</span><b>LKR ${money(o.subtotal)}</b></div><div><span>Delivery (${invoiceEscape(o.delivery_area)})</span><b>LKR ${money(o.delivery_fee)}</b></div>${Number(o.gift_card_amount||0)>0?`<div><span>Gift card applied</span><b>− LKR ${money(o.gift_card_amount)}</b></div>`:""}<div class="grand"><span>Order total</span><b>LKR ${money(o.grand_total)}</b></div><div><span>Remaining bank transfer</span><b>LKR ${money(o.amount_due??o.grand_total)}</b></div></div><p class="meta"><b>Payment method:</b> ${invoiceEscape(o.payment_method)}<br><b>Bank:</b> ${invoiceEscape(o.selected_bank||"—")}<br><b>Reference:</b> ${invoiceEscape(o.bank_reference||"—")}<br><b>Payment status:</b> Pending verification</p><div class="actions"><button onclick="window.print()">PRINT / SAVE AS PDF</button></div><div class="foot">Thank you for choosing Zyra.lk<br>For assistance: 074 153 9575</div></body></html>`;w.document.open();w.document.write(html);w.document.close();}
+function downloadInvoice(){if(!lastInvoice){alert("Invoice details are not available. Please contact Zyra with your order number.");return;}const o=lastInvoice;const rows=o.items.map(item=>{const units=Array.isArray(item.details?.units)?item.details.units:[];const details=units.length?units.map((unit,index)=>{const values=Object.entries(unit).filter(([k,v])=>k!=="unit_number"&&v&&!k.toLowerCase().includes("photo")&&typeof v!=="object");return `<div class="detail"><b>Piece ${unit.unit_number||index+1}:</b> ${values.map(([k,v])=>`${invoiceEscape(k.replaceAll("_"," "))}: ${invoiceEscape(v)}`).join(" · ")||"Customised"}</div>`;}).join(""):(item.details&&Object.keys(item.details).length?Object.entries(item.details).filter(([k,v])=>v&&!k.toLowerCase().includes("photo")&&typeof v!=="object").map(([k,v])=>`<div class="detail">${invoiceEscape(k.replaceAll("_"," "))}: ${invoiceEscape(v)}</div>`).join(""):"");return `<tr><td>${invoiceEscape(item.name)}${details}</td><td>${item.quantity}</td><td>LKR ${money(item.price)}</td><td>LKR ${money(item.price*item.quantity)}</td></tr>`;}).join("");const w=window.open("","_blank");if(!w){alert("Please allow pop-ups to open your Zyra invoice.");return;}const html=`<!doctype html><html><head><meta charset="utf-8"><title>Zyra Invoice ${invoiceEscape(o.order_number)}</title><style>body{font-family:Arial,sans-serif;color:#292522;margin:35px auto;max-width:760px;padding:20px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #842d40;padding-bottom:18px}header img{max-width:150px;max-height:65px;object-fit:contain}.wine{color:#842d40}h1{font:30px Georgia,serif}.meta,.customer{line-height:1.7;font-size:13px;margin:20px 0}table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid #e9e1dc;padding:12px 7px;text-align:left;vertical-align:top}th{background:#faf7f2}.detail{font-size:11px;color:#746963;margin-top:5px}.totals{margin:20px 0 20px auto;max-width:300px}.totals div{display:flex;justify-content:space-between;padding:6px}.grand{font-weight:bold;border-top:2px solid #842d40;color:#842d40;font-size:17px}.actions{margin:25px 0}button{background:#842d40;color:white;border:0;padding:12px 22px;cursor:pointer}.foot{text-align:center;border-top:1px solid #e9e1dc;margin-top:35px;padding-top:18px;color:#82766f;font-size:12px}@media print{.actions{display:none}body{margin:0;padding:10px}}
+</style></head><body><header><div class="wine" style="font:bold 25px Georgia,serif;letter-spacing:3px">ZYRA.LK</div><div style="text-align:right"><h1 class="wine">INVOICE</h1><b>Order: ${invoiceEscape(o.order_number)}</b><br><small>${invoiceEscape(o.date)}</small></div></header><section class="customer"><b>Bill to</b><br>${invoiceEscape(o.customer_name)}<br>${invoiceEscape(o.phone)}<br>${invoiceEscape(o.email)}<br>${invoiceEscape(o.delivery_address)}, ${invoiceEscape(o.city)}, ${invoiceEscape(o.district)} ${invoiceEscape(o.postal_code)}</section><table><thead><tr><th>Item</th><th>Qty</th><th>Unit price</th><th>Amount</th></tr></thead><tbody>${rows}</tbody></table><div class="totals"><div><span>Subtotal</span><b>LKR ${money(o.subtotal)}</b></div><div><span>Delivery (${invoiceEscape(o.delivery_area)})</span><b>LKR ${money(o.delivery_fee)}</b></div>${Number(o.gift_card_amount||0)>0?`<div><span>Gift card applied</span><b>− LKR ${money(o.gift_card_amount)}</b></div>`:""}<div class="grand"><span>Order total</span><b>LKR ${money(o.grand_total)}</b></div><div><span>Remaining bank transfer</span><b>LKR ${money(o.amount_due??o.grand_total)}</b></div></div><p class="meta"><b>Payment method:</b> ${invoiceEscape(o.payment_method)}<br><b>Bank:</b> ${invoiceEscape(o.selected_bank||"—")}<br><b>Reference:</b> ${invoiceEscape(o.bank_reference||"—")}<br><b>Payment status:</b> Pending verification</p><div class="actions"><button onclick="window.print()">PRINT / SAVE AS PDF</button></div><div class="foot">Thank you for choosing Zyra.lk<br>For assistance: 074 153 9575</div></body></html>`;w.document.open();w.document.write(html);w.document.close();}
 async function trackDelivery(){
   const id=$("trackingId").value.trim();
   const box=$("trackingResult");
@@ -1207,7 +1207,7 @@ async function trackDelivery(){
     const timeline=cancelled?`<div class="zyra-track-cancelled"><strong>Order Cancelled</strong><div>${escTrack(order.note||"Please contact Zyra if you need assistance.")}</div></div>`:stageDefs.map((st,i)=>{const done=i<currentIndex||(i===currentIndex&&statusKey==="delivered"),current=i===currentIndex&&statusKey!=="delivered";const ev=events.slice().reverse().find(e=>eventStage(e)===i);return `<div class="zyra-timeline-step ${done?"done":""} ${current?"current":""}"><span class="zyra-timeline-dot"></span><div class="zyra-timeline-title">${escTrack(st.title)}${current?" · CURRENT":""}</div>${timeForStage(i)?`<div class="zyra-timeline-time">${escTrack(timeForStage(i))}</div>`:""}${ev?.location?`<div class="zyra-timeline-note">${escTrack(ev.location)}</div>`:""}${ev?.note?`<div class="zyra-timeline-note">${escTrack(ev.note)}</div>`:""}</div>`;}).join("");
     const itemDetails=items.length?items.map(item=>`<div>${escTrack(item.product_name||"Product")} × ${Number(item.quantity||1)} — LKR ${money(item.line_total??(Number(item.unit_price||0)*Number(item.quantity||1)))}</div>`).join(""):"<div>Order items unavailable.</div>";
     const eventLog=events.length?`<div class="zyra-track-event-log"><strong>Latest updates</strong>${events.slice().reverse().map(ev=>{const ix=eventStage(ev);const label=ix>=0?stageDefs[ix].title:(ev.status||"Update");return `<p><b>${escTrack(label)}</b>${ev.created_at?" · "+escTrack(new Date(ev.created_at).toLocaleString("en-LK")):""}${ev.location?" · "+escTrack(ev.location):""}${ev.note?`<br>${escTrack(ev.note)}`:""}</p>`;}).join("")}</div>`:"";
-    box.innerHTML=`<div class="zyra-track-head"><div><strong>ZYRA.LK · ORDER TRACKING</strong><div class="muted">Order ${escTrack(order.order_number||order.tracking_id)}</div></div><div class="muted">Tracking ID: <b>${escTrack(order.tracking_id)}</b></div></div><div class="zyra-track-meta"><div><strong>Current status</strong>${escTrack(cancelled?"Cancelled":stageDefs[currentIndex]?.title||"Order Placed")}</div><div><strong>Estimated delivery</strong>${escTrack(order.estimated_delivery||"Not available")}</div><div><strong>Courier</strong>${escTrack(order.courier||"Pending assignment")}</div></div><details class="zyra-more"><summary>More delivery details</summary><div class="zyra-track-meta"><div><strong>Courier reference</strong>${escTrack(order.courier_reference||"Not assigned")}</div><div><strong>Current location</strong>${escTrack(order.location||"Not updated")}</div><div><strong>Payment</strong>${escTrack(order.payment_status||"Pending")}</div></div></details><h3 style="font:22px Georgia,serif;color:#842d40">Your order journey</h3><div class="zyra-timeline">${timeline}</div><div class="zyra-track-items"><strong>Order details</strong>${itemDetails}<p><b>Total:</b> LKR ${money(order.total_amount)} · <b>Delivery:</b> LKR ${money(order.delivery_fee)}</p></div>${eventLog}<p class="fine">Tracking stages update when Zyra records each order or courier update. Thank you for choosing Zyra.lk.</p>`;
+    box.innerHTML=`<div class="zyra-track-head"><div><strong>ZYRA.LK · ORDER TRACKING</strong><div class="muted">Order ${escTrack(order.order_number||order.tracking_id)}</div></div><div class="muted">Tracking ID: <b>${escTrack(order.tracking_id)}</b></div></div><div class="zyra-track-meta"><div><strong>Current status</strong>${escTrack(cancelled?"Cancelled":stageDefs[currentIndex]?.title||"Order Placed")}</div><div><strong>Estimated delivery</strong>${escTrack(order.estimated_delivery||"Not available")}</div><div><strong>Courier</strong>${escTrack(order.courier||"Pending assignment")}</div><div><strong>Courier reference</strong>${escTrack(order.courier_reference||"Not assigned")}</div><div><strong>Current location</strong>${escTrack(order.location||"Not updated")}</div><div><strong>Payment</strong>${escTrack(order.payment_status||"Pending")}</div></div><h3 style="font:22px Georgia,serif;color:#842d40">Your order journey</h3><div class="zyra-timeline">${timeline}</div><div class="zyra-track-items"><strong>Order details</strong>${itemDetails}<p><b>Total:</b> LKR ${money(order.total_amount)} · <b>Delivery:</b> LKR ${money(order.delivery_fee)}</p></div>${eventLog}<p class="fine">Tracking stages update when Zyra records each order or courier update. Thank you for choosing Zyra.lk.</p>`;
   }catch(error){
     console.error("Zyra customer tracking failed:",error);
     box.textContent=controller.signal.aborted
@@ -1460,77 +1460,69 @@ footer,.foot{background:rgba(255,255,255,.38)}
 </style>
 </head><body><div class="card"><div class="brand">ZYRA.LK</div><div><div style="font:10px Arial;letter-spacing:3px">COLLECTOR ACHIEVEMENT</div><div class="title">${title}</div><p class="desc">${description}</p></div><div class="code">${code}</div></div><script>window.onload=()=>window.print()<\/script></body></html>`);}
 function zyraPassportEscape(value){return String(value??"").replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-</script><style id="zyra-lux">:root{--line:rgba(247,240,229,.16)}
-body{background:#35101c!important;letter-spacing:.005em}
-body:before{display:none!important}
-h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400!important;letter-spacing:.01em}
-input,select,textarea{border-radius:12px!important;min-height:44px;box-shadow:none!important}
-input[type=checkbox],input[type=radio]{min-height:0}
-.btn,.checkout-button,.add-button{border-radius:999px!important;letter-spacing:.08em;font-size:12px;box-shadow:none!important}
-header{background:#35101cf5!important;box-shadow:none!important}
-.hero,.section,.benefits{background:transparent!important}
-.section{padding:64px 6%}.section-title{font-size:30px}
-.products{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:22px!important}
-.product-card{position:relative;border:1px solid var(--line)!important;border-radius:22px!important;background:#451826!important;padding:10px;box-shadow:none!important;backdrop-filter:none!important;display:flex;flex-direction:column}
-.product-image,.product-card .image-placeholder{width:100%!important;height:auto!important;aspect-ratio:1/1!important;min-height:0!important;max-height:none!important;flex:none!important;object-fit:cover;border-radius:16px!important}
-.product-card .image-placeholder{display:grid;place-items:center}
-.product-info{padding:14px 6px 4px!important;display:flex;flex-direction:column;flex:1}.product-info h3{font:17px Georgia,serif!important}
-.product-info .add-button{margin-top:auto;background:#f7f0e5!important;color:#4b1022!important}
-.modal-content{border-radius:22px!important}.product-wishlist{border-radius:50%!important}
-.zyra-track-meta{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-.zyra-track-meta>div{border-radius:14px;background:#35101c!important;border-color:var(--line)!important;color:#f7f0e5!important}.zyra-track-meta strong,#trackingResult h3,.zyra-timeline-step.current .zyra-timeline-title{color:#f0d8c8!important}.zyra-timeline-step.done .zyra-timeline-dot,.zyra-timeline-step.current .zyra-timeline-dot{border-color:#f0d8c8!important}.zyra-timeline-step.done .zyra-timeline-dot{background:#f0d8c8!important}
-.zyra-more{margin:0 0 16px}.zyra-more summary{cursor:pointer;font-size:13px;padding:8px 0;text-decoration:underline}
-@media(max-width:900px){.products{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
-@media(max-width:600px){.section{padding:44px 14px}.products{gap:12px!important}.product-card{padding:7px;border-radius:18px!important}.product-image,.product-card .image-placeholder{border-radius:13px!important}.zyra-track-meta{grid-template-columns:1fr!important}}
-@media(max-width:340px){.products{grid-template-columns:1fr!important}}
-#checkoutForm #cityInput+input{margin-top:8px}</style>
-<script>const ZDATA={
-"Colombo":"Colombo 01 (Fort):00100,Colombo 02 (Slave Island):00200,Colombo 03 (Kollupitiya):00300,Colombo 04 (Bambalapitiya):00400,Colombo 05 (Havelock Town):00500,Colombo 06 (Wellawatte):00600,Colombo 07 (Cinnamon Gardens):00700,Colombo 08 (Borella):00800,Colombo 09 (Dematagoda):00900,Colombo 10 (Maradana):01000,Colombo 11 (Pettah):01100,Colombo 12 (Hulftsdorp):01200,Colombo 13 (Kotahena):01300,Colombo 14 (Grandpass):01400,Colombo 15 (Mutwal):01500,Dehiwala:10350,Mount Lavinia:10370,Ratmalana:10390,Moratuwa:10400,Nugegoda:10250,Maharagama:10280,Kottawa:10230,Homagama:10200,Piliyandala:10300,Boralesgamuwa:10290,Rajagiriya:10100,Battaramulla:10120,Malabe:10115,Kaduwela:10640,Kolonnawa:10600,Padukka:10500,Avissawella:10700",
-"Gampaha":"Gampaha:11000,Negombo:11500,Wattala:11300,Ja-Ela:11350,Kelaniya:11600,Kiribathgoda:11600,Kadawatha:11850,Ragama:11010,Minuwangoda:11550,Veyangoda:11100,Divulapitiya:11250",
-"Kalutara":"Kalutara:12000,Panadura:12500,Horana:12400,Beruwala:12070,Aluthgama:12080,Bandaragama:12530,Matugama:12100",
-"Kandy":"Kandy:20000,Peradeniya:20400,Katugastota:20800,Gampola:20500,Nawalapitiya:20650,Kadugannawa:20300",
-"Matale":"Matale:21000,Dambulla:21100",
-"Nuwara Eliya":"Nuwara Eliya:22200,Hatton:22000,Talawakele:22100",
-"Galle":"Galle:80000,Hikkaduwa:80240,Ambalangoda:80300,Elpitiya:80400,Baddegama:80200,Unawatuna:80600",
-"Matara":"Matara:81000,Weligama:81700,Dikwella:81200,Hakmana:81300,Akuressa:81400,Kamburupitiya:81100",
-"Hambantota":"Hambantota:82000,Tangalle:82200,Tissamaharama:82600,Ambalantota:82100",
-"Jaffna":"Jaffna:40000,Chavakachcheri:40100,Point Pedro:40400",
-"Kilinochchi":"Kilinochchi:44000","Mannar":"Mannar:41000","Vavuniya":"Vavuniya:43000","Mullaitivu":"Mullaitivu:42000",
-"Batticaloa":"Batticaloa:30000,Kattankudy:30100,Eravur:30300",
-"Ampara":"Ampara:32000,Kalmunai:32300,Akkaraipattu:32400",
-"Trincomalee":"Trincomalee:31000,Kantale:31200",
-"Kurunegala":"Kurunegala:60000,Kuliyapitiya:60200,Narammala:60100",
-"Puttalam":"Puttalam:61300,Chilaw:61000",
-"Anuradhapura":"Anuradhapura:50000,Kekirawa:50100",
-"Polonnaruwa":"Polonnaruwa:51000,Hingurakgoda:51400",
-"Badulla":"Badulla:90000,Bandarawela:90100,Haputale:90160,Hali-Ela:90060",
-"Monaragala":"Monaragala:91000,Wellawaya:91700",
-"Ratnapura":"Ratnapura:70000,Embilipitiya:70200,Balangoda:70100",
-"Kegalle":"Kegalle:71000,Mawanella:71500,Warakapola:71600"};
+</script><style id="zyra-runway-guarantee">
+#zr{--zr:#e9e1d6;position:relative;min-height:calc(100svh - 110px);overflow:hidden;background:var(--zr);transition:background .7s;color:#1d1a19;display:grid;grid-template-columns:1fr minmax(0,1.3fr) 1fr;align-items:center;gap:20px;padding:30px 4% 90px}
+#zr[hidden]{display:none}
+#zr *{color:inherit}
+#zr .zr-giant{position:absolute;left:0;right:0;top:12%;text-align:center;font:900 clamp(70px,17vw,250px)/1 Arial,sans-serif;text-transform:uppercase;white-space:nowrap;opacity:.13;pointer-events:none}
+#zr .zr-info,#zr .zr-look{position:relative;z-index:2}
+#zr h2{font:900 clamp(30px,4vw,58px)/1 Arial,sans-serif;text-transform:uppercase;margin:8px 0}
+#zr .zr-price{font-weight:bold;font-size:18px;margin:12px 0}
+#zr .zr-stage{position:relative;height:min(68vh,620px);z-index:1}
+#zr .zr-model{position:absolute;inset:0;margin:auto;height:100%;width:auto;max-width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 0 0;box-shadow:0 30px 60px #0003;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .6s}
+#zr .zr-in{transform:translateX(90%);opacity:0}#zr .zr-out{transform:translateX(-90%);opacity:0}
+#zr .zr-look{background:#ffffffa6;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:16px;border-radius:14px}
+#zr .zr-item{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;margin-top:10px;font-size:12px}
+#zr .zr-item img{width:52px;height:52px;object-fit:cover}
+#zr button{background:#1d1a19;color:#fff;border:0;padding:10px 16px;border-radius:30px}
+#zr .zr-nav{position:absolute;bottom:22px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:16px;z-index:3;font-weight:bold;font-size:12px}
+@media(max-width:800px){#zr{grid-template-columns:1fr;text-align:center;padding:24px 16px 84px}#zr .zr-stage{height:52svh;order:-1}#zr .zr-look{text-align:left}#zr .zr-giant{top:18%}}
+@media(prefers-reduced-motion:reduce){#zr,#zr .zr-model{transition:none}}
+.zg-card{margin-top:16px;padding:22px;border:2px solid #c6a76a;border-radius:14px;background:linear-gradient(130deg,#842d40,#3d1420);color:#fff8e9;line-height:1.7}
+.zg-card *{color:#fff8e9!important}.zg-card h3{font:24px Georgia,serif;margin:4px 0}
+.zg-badge{display:inline-block;border:1px solid #d7b875;padding:4px 12px;border-radius:20px;font-size:11px;letter-spacing:1px}
+</style>
+<script id="zyra-runway-guarantee-js">
 (()=>{
-const form=document.getElementById("checkoutForm"),district=document.getElementById("districtInput"),old=document.getElementById("cityInput"),postal=document.getElementById("postalCodeInput"),hint=document.getElementById("postalHint");
-if(!form||!district||!old||!postal)return;
-const sel=document.createElement("select");sel.id="cityInput";sel.name="city";sel.required=true;
-const other=document.createElement("input");other.placeholder="Type your town";other.hidden=true;other.maxLength=120;other.setAttribute("aria-label","Your town");
-const note=old.parentElement.querySelector("small");if(note)note.textContent="Choose your district first, then your town.";
-old.replaceWith(sel);sel.after(other);
-const opt=(v,t,p)=>{const o=document.createElement("option");o.value=v;o.textContent=t;if(p)o.dataset.p=p;return o;};
-function fill(){
- sel.replaceChildren(opt("",district.value?"Select city / town":"Select district first"));
- String(ZDATA[district.value]||"").split(",").filter(Boolean).forEach(x=>{const k=x.lastIndexOf(":"),n=x.slice(0,k),c=n.match(/^Colombo 0?(\d+)/);sel.append(opt(c?"Colombo "+c[1]:n,n,x.slice(k+1)));});
- if(district.value)sel.append(opt("__other","My town is not listed"));
- other.hidden=true;other.required=false;other.value="";postal.value="";
+/* RUNWAY: built from the live product list */
+const colors=["#e9e1d6","#cfd3d8","#f3cf52","#f4bfd0","#b9d2ea","#b7d9bd"];
+const home=document.getElementById("home"),zr=document.createElement("section");
+zr.id="zr";zr.hidden=true;zr.setAttribute("aria-label","Featured looks");
+zr.innerHTML='<div class="zr-giant" aria-hidden="true"></div><div class="zr-info"></div><div class="zr-stage"></div><div class="zr-look"></div><div class="zr-nav"><button type="button" data-go="-1" aria-label="Previous look">←</button><span></span><button type="button" data-go="1" aria-label="Next look">→</button></div>';
+home.before(zr);
+const q=s=>zr.querySelector(s);let list=[],at=0,timer,pause=0,sig="";
+const price=p=>zyraProductPricing(p).price;
+function show(i){
+ at=(i+list.length)%list.length;const p=list[at],stage=q(".zr-stage");
+ zr.style.setProperty("--zr",colors[at%colors.length]);
+ q(".zr-giant").textContent=String(p.category||p.name||"Zyra").split(" ")[0];
+ q(".zr-info").innerHTML=`<small>${String(at+1).padStart(2,"0")} / ${String(list.length).padStart(2,"0")} · ${escapeHtml(p.category||"Zyra Collection")}</small><h2>${escapeHtml(p.name)}</h2><p>${escapeHtml(String(p.description||"").slice(0,300))}</p><div class="zr-price">LKR ${money(price(p))}</div><button type="button" data-add="${escapeHtml(p.id)}">ADD TO BAG</button>`;
+ const look=[p,...list.filter(x=>x!==p&&x.category===p.category),...list.filter(x=>x!==p&&x.category!==p.category)].slice(0,4);
+ q(".zr-look").innerHTML="<strong>SHOP THE LOOK</strong>"+look.map(x=>`<div class="zr-item"><img src="${escapeHtml(imageUrlForProduct(x))}" alt=""><span>${escapeHtml(x.name)}<br><b>LKR ${money(price(x))}</b></span><button type="button" data-add="${escapeHtml(x.id)}" aria-label="Add ${escapeHtml(x.name)}">+</button></div>`).join("");
+ const img=document.createElement("img");img.className="zr-model zr-in";img.src=imageUrlForProduct(p);img.alt=p.name||"";
+ stage.querySelectorAll("img").forEach(o=>{o.className="zr-model zr-out";setTimeout(()=>o.remove(),800)});
+ stage.append(img);img.getBoundingClientRect();img.classList.remove("zr-in");
+ q(".zr-nav span").textContent=String(p.name||"").toUpperCase().slice(0,28);
 }
-district.addEventListener("change",()=>{fill();updateDeliveryDisplay();});
-sel.addEventListener("change",()=>{
- const o=sel.selectedOptions[0],isOther=o&&o.value==="__other";
- other.hidden=!isOther;other.required=isOther;postal.value=(o&&o.dataset.p)||"";
- hint.textContent=isOther?"Type your town and postal code.":"Postal code filled automatically. Please check it matches your address.";
- if(isOther){o.value="__other";other.focus();}
- updateDeliveryDisplay();
-});
-other.addEventListener("input",()=>{const o=sel.selectedOptions[0];o.value=other.value.trim()||"__other";o.textContent=other.value.trim()||"My town is not listed";updateDeliveryDisplay();});
-form.addEventListener("reset",()=>setTimeout(()=>{fill();updateDeliveryDisplay();}));
-fill();
-})();</script>
+function build(){
+ const next=products.filter(p=>imageUrlForProduct(p)).slice(0,10),s=next.map(p=>p.id).join();
+ if(!next.length||s===sig)return;sig=s;list=next;zr.hidden=false;show(0);
+ clearInterval(timer);
+ if(!matchMedia("(prefers-reduced-motion: reduce)").matches)timer=setInterval(()=>{if(Date.now()>pause&&!document.hidden)show(at+1)},5000);
+}
+zr.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;pause=Date.now()+15000;
+ if(b.dataset.go)show(at+Number(b.dataset.go));
+ else if(b.dataset.add){const p=list.find(x=>String(x.id)===b.dataset.add);if(p){addToCart(p.id);openCart();}}});
+let sx=0;zr.addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});
+zr.addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50){pause=Date.now()+15000;show(at+(d<0?1:-1))}},{passive:true});
+new MutationObserver(build).observe(document.getElementById("productList"),{childList:true});build();
+
+/* WARRANTY CARD: description only, no order lookup */
+const sec=document.createElement("section");sec.className="section";sec.id="zyra-warranty";
+sec.innerHTML='<h2 class="section-title">Zyra Warranty Card</h2><div class="tracking"><div class="zg-card"><small>ZYRA.LK</small><h3>6-Month Warranty</h3><p>Any necklace or other jewellery from Zyra is covered for 6 months from delivery.</p><p><b>Free replacement</b> if it tarnishes or its colour fades.</p><small>This warranty covers tarnishing and colour fading only.</small></div></div>';
+document.getElementById("tracking").after(sec);
+const link=document.createElement("a");link.href="#zyra-warranty";link.textContent="WARRANTY";
+document.querySelector('.nav a[href="#tracking"]').after(link);
+})();
+</script>
 </body></html>
